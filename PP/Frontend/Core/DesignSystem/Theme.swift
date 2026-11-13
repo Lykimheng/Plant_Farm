@@ -187,6 +187,7 @@ struct PressableStyle: ButtonStyle {
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     var fullWidth: Bool = true
+    var tint: Color = Theme.brand
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -196,7 +197,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .frame(height: Theme.Size.control)
             .padding(.horizontal, fullWidth ? 0 : Theme.Spacing.xl)
             .background(
-                isEnabled ? Theme.brand : Theme.textTertiary,
+                isEnabled ? tint : Theme.textTertiary,
                 in: RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous)
             )
             .scaleEffect(configuration.isPressed ? 0.98 : 1)

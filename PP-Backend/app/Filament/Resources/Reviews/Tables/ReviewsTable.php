@@ -50,6 +50,14 @@ class ReviewsTable
                     ->color(fn ($state) => $state ? 'danger' : 'success')
                     ->default(null),
 
+                // customers flag reviews from the app; anything above zero needs a look
+                TextColumn::make('reports_count')
+                    ->counts('reports')
+                    ->label('Reports')
+                    ->badge()
+                    ->color(fn (int $state) => $state > 0 ? 'danger' : 'gray')
+                    ->sortable(),
+
                 TextColumn::make('created_at')
                     ->label('Posted')
                     ->dateTime('M j, Y')
@@ -63,6 +71,10 @@ class ReviewsTable
                 Filter::make('hidden')
                     ->label('Hidden only')
                     ->query(fn (Builder $query) => $query->whereNotNull('hidden_at')),
+
+                Filter::make('reported')
+                    ->label('Reported only')
+                    ->query(fn (Builder $query) => $query->has('reports')),
             ])
             ->recordActions([
                 // Moderation only — admins never author or edit review text.

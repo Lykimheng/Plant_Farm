@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Reviews\Schemas;
 
+use App\Models\Review;
+use App\Models\ReviewReport;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -24,6 +26,14 @@ class ReviewForm
                         TextEntry::make('body')
                             ->label('Review text')
                             ->placeholder('— no text —')
+                            ->columnSpanFull(),
+                        TextEntry::make('reports')
+                            ->label('Reported by')
+                            ->state(fn (Review $record) => $record->reports()->with('user')->get()
+                                ->map(fn (ReviewReport $report) => ($report->user?->name ?? 'Someone').' — '.$report->reason)
+                                ->all())
+                            ->listWithLineBreaks()
+                            ->placeholder('— nobody —')
                             ->columnSpanFull(),
                     ]),
             ]);

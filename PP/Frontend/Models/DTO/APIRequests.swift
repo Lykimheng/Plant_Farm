@@ -29,6 +29,15 @@ nonisolated struct ResetPasswordRequest: Encodable {
     let password: String
 }
 
+nonisolated struct ChangePasswordRequest: Encodable {
+    let code: String
+    let password: String
+}
+
+nonisolated struct DeleteAccountRequest: Encodable {
+    let password: String
+}
+
 nonisolated struct UpdateProfileRequest: Encodable {
     let name: String
 }
@@ -126,4 +135,8 @@ nonisolated struct DeleteReviewRequest: Encodable {
         case plantId = "plant_id"
         case reviewId = "review_id"
     }
+}
+
+nonisolated struct ReportReviewRequest: Encodable {
+    let reason: String
 }

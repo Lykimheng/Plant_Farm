@@ -54,6 +54,17 @@ class User extends Authenticatable
         return $this->hasMany(AppNotification::class);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** People whose reviews this user has chosen not to see. */
+    public function blockedUsers()
+    {
+        return $this->belongsToMany(self::class, 'user_blocks', 'user_id', 'blocked_user_id');
+    }
+
     /** Gate for the Filament admin panel. */
     public function canAccessPanel(\Filament\Panel $panel): bool
     {

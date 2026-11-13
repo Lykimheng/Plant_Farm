@@ -9,10 +9,11 @@ import SwiftUI
 
 struct ToastView: View {
     let message: LocalizedStringResource
+    var icon: String = Icons.cartAdd
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(systemName: Icons.cartAdd)
+            Image(systemName: icon)
                 .font(.system(size: 15, weight: .semibold))
             Text(message)
                 .font(.system(size: 14, weight: .semibold))
@@ -31,7 +32,7 @@ extension View {
     func toast(center: ToastCenter) -> some View {
         overlay(alignment: .top) {
             if center.isShowing, let message = center.message {
-                ToastView(message: message)
+                ToastView(message: message, icon: center.icon)
                     .padding(.top, Theme.Spacing.sm)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .onTapGesture { center.dismiss() }

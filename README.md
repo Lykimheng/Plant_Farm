@@ -249,7 +249,7 @@ Open **http://localhost:8001/admin** and sign in with your admin account.
 | **Dashboard** | Revenue (total and this month), order count with pending backlog, customer count, catalog size and average rating. Plus a 30-day revenue line chart, an orders-by-status doughnut, and a best-sellers table. Cancelled and rejected orders are excluded from revenue. |
 | **Plants** | Add, edit, and delete catalog products. Upload a product image, pick a category, set price/discount, and toggle "Show in Popular". Changes appear in the app on next refresh. |
 | **Orders** | Review customer orders and their line items, and change order status. Setting a status to Confirmed / Cancelled / Rejected / Delivered automatically sends the customer an in-app notification. |
-| **Reviews** | Moderate customer reviews — hide or unhide them. Hidden reviews disappear from the app and stop counting toward a plant's rating, but the text is kept and the author can still see it. Admins can't author or edit review text. |
+| **Reviews** | Moderate customer reviews — hide or unhide them. Hidden reviews disappear from the app and stop counting toward a plant's rating, but the text is kept and the author can still see it. Admins can't author or edit review text. The **Reports** column and the red badge in the sidebar count reviews customers have reported from the app; open one to see who reported it and why. |
 | **Users** | View registered customers and their order counts. Create a new admin, or grant/revoke admin access with the "Admin access" toggle. |
 
 Uploaded product images are written to `public/uploads/plants/` and served at
@@ -310,11 +310,15 @@ and signs out when the server answers 401. After pulling this change run
 | `POST` | `/forgot_password`, `/reset_password` | | Email a reset code / set a new password with it |
 | `GET` | `/user` | token | The signed-in user (used to restore a saved session) |
 | `POST` | `/logout` | token | Revoke this device's token |
+| `POST` | `/change_password_code`, `/change_password` | token | Send the signed-in user a code / set a new password with it (`code`, `password`) |
+| `DELETE` | `/user` | token | Delete the account and everything it owns (`password` to confirm) |
 | `PUT` | `/update_profile` | token | Change display name |
 | `POST` | `/upload_avatar` | token | Upload profile photo (base64) |
 | `GET` | `/plants` | | Plant catalog |
 | `GET` | `/reviews` | optional | Plant reviews; with a token, also your own review |
 | `POST` `DELETE` | `/reviews` | token | Post/edit or delete your review |
+| `POST` | `/reviews/{id}/report`, `/reviews/{id}/block` | token | Report a review (`reason`: `spam`, `offensive`, `misleading`, `other`) / block its author |
+| `GET` `DELETE` | `/blocked_users`, `/blocked_users/{id}` | token | The reviewers you blocked / unblock one |
 | `GET` `POST` `DELETE` | `/my_plants` | token | Personal plant tracker |
 | `GET` `POST` | `/orders` | token | Order history, checkout (`payment_method`: `khqr`, `card` or `cod`) |
 | `POST` | `/orders/{id}/cancel` | token | Cancel your own order while it is still pending and unpaid |
@@ -336,9 +340,40 @@ out on every device. With the default `MAIL_MAILER=log` no email is actually
 sent — the message, code included, is written to `storage/logs/laravel.log`.
 Set the `MAIL_*` values in `.env` to a real SMTP server to deliver it.
 
+**Placeholder code.** Until real delivery is set up, `OTP_PLACEHOLDER_CODE`
+makes every password code that fixed value and sends nothing. It defaults to
+`123456` when `APP_ENV=local` and is off otherwise. While it is on, anyone who
+knows an account's email can reset its password, so leave it empty on a public
+server. Changing the password from Profile uses the same codes
+(`change_password_code`, then `change_password`) and signs out every other
+device.
+
+**Deleting an account.** `DELETE /user` checks the password, then removes the
+user with their orders, saved plants, reviews, notifications, tokens and
+profile photo. Orders still pending and unpaid go with the account (an open
+PayWay transaction is closed first). An order that is paid, confirmed or on its
+way blocks the deletion until it is delivered, and admin accounts can only be
+removed in the dashboard.
+
+**Reported reviews and blocks.** A reported review disappears for the person
+who reported it and shows up under Reviews in the dashboard; everyone else
+still sees it until an admin hides it. Blocking hides everything that reviewer
+wrote from the person who blocked them.
+
 Reviews are one-per-customer-per-plant: posting again edits the existing one
 rather than stacking. A plant's `rating` and `counting` are a cache recomputed
 from its visible reviews on every change, so they can't drift.
+
+## Privacy policy, terms and support pages
+
+The app shows its Privacy Policy and Terms of Use from Profile → About, from the
+Help Center and on the sign-up form
+([`LegalDocument.swift`](PP/Frontend/Features/Profile/Legal/LegalDocument.swift)).
+The backend serves the same text at `/privacy` and `/terms`, plus a contact
+page at `/support`, for the App Store listing's Privacy Policy and Support
+URLs; change both copies together. The contact details on those pages come from
+`SUPPORT_EMAIL` and `SUPPORT_PHONE` in `.env`, and in the app from `HelpContact`
+in [`HelpView.swift`](PP/Frontend/Features/Profile/Help/HelpView.swift).
 
 ## Online payment (ABA PayWay)
 

@@ -48,6 +48,11 @@ struct RootView: View {
                 signOutCleanup()
             }
         }
+        .alert("Account deleted", isPresented: $user.didDeleteAccount) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Your account and everything in it have been permanently deleted.")
+        }
     }
     
     private func launch() async {

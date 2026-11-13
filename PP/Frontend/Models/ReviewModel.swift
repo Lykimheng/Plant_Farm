@@ -43,6 +43,21 @@ nonisolated struct ReviewModel: Identifiable, Hashable, Decodable {
     }
 }
 
+nonisolated enum ReviewReportReason: String, CaseIterable, Identifiable {
+    case spam, offensive, misleading, other
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .spam:       return "Spam or advertising"
+        case .offensive:  return "Offensive or abusive"
+        case .misleading: return "False or misleading"
+        case .other:      return "Something else"
+        }
+    }
+}
+
 nonisolated struct ReviewSummary: Decodable, Hashable {
     let rating: Double
     let reviewsCount: Int

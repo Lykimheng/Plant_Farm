@@ -56,6 +56,17 @@ struct HelpView: View {
                         )
                     }
                 }
+
+                VStack(spacing: 0) {
+                    NavigationLink { LegalDocumentView(document: .privacyPolicy) } label: {
+                        SettingsRowLabel(icon: Icons.privacy, title: "Privacy Policy")
+                    }
+                    SettingsDivider()
+                    NavigationLink { LegalDocumentView(document: .termsOfUse) } label: {
+                        SettingsRowLabel(icon: Icons.document, title: "Terms of Use")
+                    }
+                }
+                .cardBackground()
             }
             .padding(Theme.Spacing.lg)
             .readableWidth()

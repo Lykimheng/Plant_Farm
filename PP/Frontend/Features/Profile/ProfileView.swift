@@ -39,7 +39,9 @@ struct ProfileView: View {
                 stats
                 accountSection
                 appSection
+                aboutSection
                 logoutButton
+                deleteAccountLink
                 versionLabel
             }
             .padding(.horizontal, Theme.Spacing.lg)
@@ -129,6 +131,14 @@ struct ProfileView: View {
             NavigationLink { PaymentMethodsView() } label: {
                 SettingsRowLabel(icon: Icons.card, title: "Payment Methods")
             }
+            SettingsDivider()
+            NavigationLink { ChangePasswordView() } label: {
+                SettingsRowLabel(icon: Icons.lock, title: "Change Password")
+            }
+            SettingsDivider()
+            NavigationLink { BlockedUsersView() } label: {
+                SettingsRowLabel(icon: Icons.blocked, title: "Blocked Users")
+            }
         }
     }
 
@@ -188,6 +198,18 @@ struct ProfileView: View {
         }
     }
 
+    private var aboutSection: some View {
+        SettingsGroup(title: "About") {
+            NavigationLink { LegalDocumentView(document: .privacyPolicy) } label: {
+                SettingsRowLabel(icon: Icons.privacy, title: "Privacy Policy")
+            }
+            SettingsDivider()
+            NavigationLink { LegalDocumentView(document: .termsOfUse) } label: {
+                SettingsRowLabel(icon: Icons.document, title: "Terms of Use")
+            }
+        }
+    }
+
     // apps can't grant or revoke their own permission, so anything iOS won't prompt for goes to Settings
     private var locationBinding: Binding<Bool> {
         Binding {
@@ -205,6 +227,17 @@ struct ProfileView: View {
             Label("Log out", systemImage: Icons.logout)
         }
         .buttonStyle(SecondaryButtonStyle(tint: Theme.danger))
+    }
+
+    private var deleteAccountLink: some View {
+        NavigationLink { DeleteAccountView() } label: {
+            Text("Delete account")
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(Theme.danger)
+                .frame(maxWidth: .infinity)
+                .frame(minHeight: Theme.Size.minimumTapTarget)
+                .contentShape(Rectangle())
+        }
     }
 
     private var versionLabel: some View {
@@ -325,5 +358,6 @@ extension Bundle {
             .environmentObject(ThemeManager())
             .environmentObject(CartStore())
             .environmentObject(LocationManager())
+            .environmentObject(ToastCenter())
     }
 }

@@ -42,6 +42,18 @@ nonisolated struct AvatarResponse: APIResponse {
     }
 }
 
+nonisolated struct BlockedUsersResponse: APIResponse {
+    let success: Bool
+    let message: String?
+    let users: [BlockedUser]
+}
+
+nonisolated struct BlockedUser: Decodable, Identifiable, Hashable {
+    let id: Int
+    let name: String
+    let avatar: String
+}
+
 // MARK: - Catalog
 
 nonisolated struct PlantsResponse: APIResponse {

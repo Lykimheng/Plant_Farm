@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BlockedUserController;
 use App\Http\Controllers\Api\MyPlantController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
@@ -40,9 +41,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('update_profile', [AuthController::class, 'updateProfile']);
     Route::post('upload_avatar', [AuthController::class, 'uploadAvatar']);
 
+    // changing the password and deleting the account, rate limited per user
+    Route::middleware('throttle:10,1,account')->group(function () {
+        Route::post('change_password_code', [AuthController::class, 'sendPasswordCode']);
+        Route::post('change_password', [AuthController::class, 'changePassword']);
+        Route::delete('user', [AuthController::class, 'deleteAccount']);
+    });
+
     // reviews
     Route::post('reviews', [ReviewController::class, 'store']);
     Route::delete('reviews', [ReviewController::class, 'destroy']);
+
+    // reporting a review, and blocking or unblocking the person who wrote one
+    Route::post('reviews/{review}/report', [ReviewController::class, 'report'])->whereNumber('review');
+    Route::post('reviews/{review}/block', [ReviewController::class, 'blockAuthor'])->whereNumber('review');
+    Route::get('blocked_users', [BlockedUserController::class, 'index']);
+    Route::delete('blocked_users/{user}', [BlockedUserController::class, 'destroy'])->whereNumber('user');
 
     // personal plant tracker
     Route::get('my_plants', [MyPlantController::class, 'index']);

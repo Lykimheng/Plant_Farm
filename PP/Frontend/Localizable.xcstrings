@@ -295,6 +295,16 @@
         }
       }
     },
+    "About" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អំពី"
+          }
+        }
+      }
+    },
     "Accepted at checkout" : {
       "localizations" : {
         "km" : {
@@ -311,6 +321,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "គណនី"
+          }
+        }
+      }
+    },
+    "Account deleted" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "គណនីត្រូវបានលុប"
           }
         }
       }
@@ -381,6 +401,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "បន្ថែមទៅកន្ត្រក"
+          }
+        }
+      }
+    },
+    "Admin accounts can only be removed from the admin panel." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "គណនីអ្នកគ្រប់គ្រងអាចលុបបានតែពីផ្ទាំងគ្រប់គ្រងប៉ុណ្ណោះ។"
           }
         }
       }
@@ -646,6 +678,56 @@
         }
       }
     },
+    "Block" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទប់ស្កាត់"
+          }
+        }
+      }
+    },
+    "Block this user?" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទប់ស្កាត់អ្នកប្រើនេះ?"
+          }
+        }
+      }
+    },
+    "Block user" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទប់ស្កាត់អ្នកប្រើ"
+          }
+        }
+      }
+    },
+    "Blocked Users" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកប្រើដែលបានទប់ស្កាត់"
+          }
+        }
+      }
+    },
+    "Blocked. You won't see their reviews any more." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "បានទប់ស្កាត់។ អ្នកនឹងមិនឃើញការវាយតម្លៃរបស់ពួកគេទៀតទេ។"
+          }
+        }
+      }
+    },
     "Bright" : {
       "localizations" : {
         "km" : {
@@ -682,6 +764,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ចុងស្លឹកពណ៌ត្នោត និងស្ងួត"
+          }
+        }
+      }
+    },
+    "By creating an account, you agree to our [Terms of Use](plantfarm-legal:terms) and [Privacy Policy](plantfarm-legal:privacy)." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "តាមរយៈការបង្កើតគណនី អ្នកយល់ព្រមនឹង[លក្ខខណ្ឌប្រើប្រាស់](plantfarm-legal:terms) និង[គោលការណ៍ឯកជនភាព](plantfarm-legal:privacy)របស់យើង។"
           }
         }
       }
@@ -886,12 +978,42 @@
         }
       }
     },
+    "Change password" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្ដូរពាក្យសម្ងាត់"
+          }
+        }
+      }
+    },
+    "Change Password" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្ដូរពាក្យសម្ងាត់"
+          }
+        }
+      }
+    },
     "Change profile photo" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ប្ដូររូបប្រវត្តិរូប"
+          }
+        }
+      }
+    },
+    "Changes and contact" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការផ្លាស់ប្ដូរ និងទំនាក់ទំនង"
           }
         }
       }
@@ -912,6 +1034,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ទូទាត់ប្រាក់"
+          }
+        }
+      }
+    },
+    "Children" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "កុមារ"
           }
         }
       }
@@ -1246,12 +1378,62 @@
         }
       }
     },
+    "Delete account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លុបគណនី"
+          }
+        }
+      }
+    },
+    "Delete Account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លុបគណនី"
+          }
+        }
+      }
+    },
+    "Delete my account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លុបគណនីរបស់ខ្ញុំ"
+          }
+        }
+      }
+    },
     "Delete my review" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "លុបការវាយតម្លៃរបស់ខ្ញុំ"
+          }
+        }
+      }
+    },
+    "Delete your account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លុបគណនីរបស់អ្នក"
+          }
+        }
+      }
+    },
+    "Delete your account permanently?" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លុបគណនីរបស់អ្នកជាអចិន្ត្រៃយ៍?"
           }
         }
       }
@@ -1322,6 +1504,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ល្បឿនដឹកជញ្ជូន"
+          }
+        }
+      }
+    },
+    "Delivery times are estimates. Plants are living things and can look a little different from their photos. If a plant arrives damaged, send us a photo within 48 hours of delivery and we'll replace it." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ពេលវេលាដឹកជញ្ជូនគឺជាការប៉ាន់ស្មាន។ រុក្ខជាតិជាវត្ថុមានជីវិត ហើយអាចមើលទៅខុសពីរូបថតបន្តិចបន្តួច។ ប្រសិនបើរុក្ខជាតិមកដល់ដោយខូចខាត សូមផ្ញើរូបថតមកយើងក្នុងរយៈពេល 48 ម៉ោងបន្ទាប់ពីទទួលបាន ហើយយើងនឹងប្ដូរជូនថ្មី។"
           }
         }
       }
@@ -1542,6 +1734,16 @@
         }
       }
     },
+    "Ending your account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ចប់គណនីរបស់អ្នក"
+          }
+        }
+      }
+    },
     "Enter a valid email address." : {
       "localizations" : {
         "km" : {
@@ -1588,6 +1790,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "បញ្ចូលអ៊ីមែលរបស់អ្នក ហើយយើងនឹងផ្ញើលេខកូដសម្រាប់កំណត់ពាក្យសម្ងាត់របស់អ្នកឡើងវិញ។"
+          }
+        }
+      }
+    },
+    "Enter your password to confirm" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "បញ្ចូលពាក្យសម្ងាត់របស់អ្នកដើម្បីបញ្ជាក់"
           }
         }
       }
@@ -1734,6 +1946,16 @@
         }
       }
     },
+    "False or misleading" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនពិត ឬបំភាន់"
+          }
+        }
+      }
+    },
     "Fiddle Leaf Fig" : {
       "localizations" : {
         "km" : {
@@ -1820,6 +2042,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ពន្លឺថ្ងៃពេញ"
+          }
+        }
+      }
+    },
+    "Give accurate details when you sign up and keep your password to yourself; you're responsible for what happens in your account. If you're under 18, use Plant Farm with a parent or guardian's permission." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមផ្ដល់ព័ត៌មានត្រឹមត្រូវពេលចុះឈ្មោះ ហើយរក្សាពាក្យសម្ងាត់របស់អ្នកជាសម្ងាត់ អ្នកជាអ្នកទទួលខុសត្រូវចំពោះអ្វីដែលកើតឡើងក្នុងគណនីរបស់អ្នក។ ប្រសិនបើអ្នកមានអាយុក្រោម 18 ឆ្នាំ សូមប្រើ Plant Farm ដោយមានការអនុញ្ញាតពីឪពុកម្ដាយ ឬអាណាព្យាបាល។"
           }
         }
       }
@@ -1934,6 +2166,16 @@
         }
       }
     },
+    "How we use your information" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "របៀបដែលយើងប្រើព័ត៌មានរបស់អ្នក"
+          }
+        }
+      }
+    },
     "Identify" : {
       "localizations" : {
         "km" : {
@@ -1960,6 +2202,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "កំពុងកំណត់អត្តសញ្ញាណ…"
+          }
+        }
+      }
+    },
+    "If this policy changes we'll update this page and the date above. For any question or request about your information, contact us at %@." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្រសិនបើគោលការណ៍នេះផ្លាស់ប្ដូរ យើងនឹងធ្វើបច្ចុប្បន្នភាពទំព័រនេះ និងកាលបរិច្ឆេទខាងលើ។ សម្រាប់សំណួរ ឬសំណើណាមួយអំពីព័ត៌មានរបស់អ្នក សូមទាក់ទងមកយើងតាម %@។"
+          }
+        }
+      }
+    },
+    "If you allow location access, we use it to suggest your delivery address at checkout. Only the address you confirm is saved with your order, and we never track your location in the background. The camera and photo library are used to identify plants and to set a profile photo; only a profile photo you choose is uploaded." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្រសិនបើអ្នកអនុញ្ញាតឱ្យចូលប្រើទីតាំង យើងប្រើវាដើម្បីស្នើអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នកនៅពេលទូទាត់ប្រាក់។ មានតែអាសយដ្ឋានដែលអ្នកបញ្ជាក់ប៉ុណ្ណោះ ដែលត្រូវបានរក្សាទុកជាមួយការបញ្ជាទិញរបស់អ្នក ហើយយើងមិនដែលតាមដានទីតាំងរបស់អ្នកនៅផ្ទៃខាងក្រោយឡើយ។ កាមេរ៉ា និងបណ្ណាល័យរូបថតត្រូវបានប្រើដើម្បីកំណត់ប្រភេទរុក្ខជាតិ និងដាក់រូបប្រវត្តិរូប មានតែរូបប្រវត្តិរូបដែលអ្នកជ្រើសរើសប៉ុណ្ណោះ ដែលត្រូវបានបង្ហោះឡើង។"
           }
         }
       }
@@ -2010,6 +2272,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "រុក្ខជាតិក្នុងផ្ទះ"
+          }
+        }
+      }
+    },
+    "Information that stays on your device" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ព័ត៌មានដែលនៅលើឧបករណ៍របស់អ្នក"
+          }
+        }
+      }
+    },
+    "Information you give us" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ព័ត៌មានដែលអ្នកផ្ដល់ឱ្យយើង"
           }
         }
       }
@@ -2120,6 +2402,16 @@
         }
       }
     },
+    "Keep my account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រក្សាគណនីរបស់ខ្ញុំ"
+          }
+        }
+      }
+    },
     "Keep order" : {
       "localizations" : {
         "km" : {
@@ -2146,6 +2438,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ទុកឫសក្នុងទឹកស្អាតជម្រៅ 1–2 អ៊ីញ ហើយប្ដូរទឹករៀងរាល់សប្ដាហ៍"
+          }
+        }
+      }
+    },
+    "Keeping and deleting your information" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការរក្សាទុក និងការលុបព័ត៌មានរបស់អ្នក"
           }
         }
       }
@@ -2180,12 +2482,32 @@
         }
       }
     },
+    "Last updated %@" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ %@"
+          }
+        }
+      }
+    },
     "Let the top few centimetres of soil dry out before watering again, make sure the pot drains, and move it somewhere brighter." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ទុកឱ្យស្រទាប់ដីផ្នែកខាងលើកម្រាស់ពីរបីសង់ទីម៉ែត្រស្ងួតសិនមុននឹងស្រោចទឹកម្តងទៀត ត្រូវប្រាកដថាកូនផើងអាចបង្ហូរទឹកចេញបានល្អ ហើយផ្លាស់ទីវាទៅដាក់នៅកន្លែងដែលមានពន្លឺភ្លឺជាងមុន។"
+          }
+        }
+      }
+    },
+    "Liability" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការទទួលខុសត្រូវ"
           }
         }
       }
@@ -2236,6 +2558,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ទីតាំងត្រូវបានបិទ — សូមវាយអាសយដ្ឋានរបស់អ្នកខាងក្រោម។"
+          }
+        }
+      }
+    },
+    "Location, camera and photos" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទីតាំង កាមេរ៉ា និងរូបថត"
           }
         }
       }
@@ -2516,6 +2848,18 @@
         }
       }
     },
+    "Name, email or city is too long." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ឈ្មោះ អ៊ីមែល ឬទីក្រុង វែងពេក។"
+          }
+        }
+      }
+    },
     "New password" : {
       "localizations" : {
         "km" : {
@@ -2574,6 +2918,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "មិនទាន់មានអាសយដ្ឋាន"
+          }
+        }
+      }
+    },
+    "No blocked users" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនមានអ្នកប្រើដែលបានទប់ស្កាត់"
           }
         }
       }
@@ -2778,6 +3132,26 @@
         }
       }
     },
+    "Offensive or abusive" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្រមាថ ឬរំលោភបំពាន"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យល់ព្រម"
+          }
+        }
+      }
+    },
     "Okay" : {
       "localizations" : {
         "km" : {
@@ -2804,6 +3178,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "កំពុងធ្វើដំណើរ"
+          }
+        }
+      }
+    },
+    "Online payments are processed by ABA Bank through ABA PayWay. Card details are entered on ABA's secure page and go directly to ABA; Plant Farm never sees or stores them. To take a payment we send ABA your name, email address, the items in the order and the amount." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការទូទាត់តាមអនឡាញត្រូវបានដំណើរការដោយធនាគារ ABA តាមរយៈ ABA PayWay។ ព័ត៌មានកាតត្រូវបានបញ្ចូលនៅលើទំព័រសុវត្ថិភាពរបស់ ABA ហើយទៅដល់ ABA ដោយផ្ទាល់ Plant Farm មិនដែលឃើញ ឬរក្សាទុកព័ត៌មាននោះទេ។ ដើម្បីទទួលការទូទាត់ យើងផ្ញើឈ្មោះ អាសយដ្ឋានអ៊ីមែល ទំនិញក្នុងការបញ្ជាទិញ និងចំនួនទឹកប្រាក់របស់អ្នកទៅ ABA។"
           }
         }
       }
@@ -2968,6 +3352,26 @@
         }
       }
     },
+    "Orders and payment" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញ និងការទូទាត់"
+          }
+        }
+      }
+    },
+    "Orders still waiting for confirmation are cancelled. An order that's paid or on its way has to be delivered first." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញដែលកំពុងរង់ចាំការបញ្ជាក់ នឹងត្រូវបោះបង់ចោល។ ការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន ត្រូវតែដឹកដល់ជាមុនសិន។"
+          }
+        }
+      }
+    },
     "Orders you place will appear here with live delivery status." : {
       "localizations" : {
         "km" : {
@@ -2984,6 +3388,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ផ្សេងៗ"
+          }
+        }
+      }
+    },
+    "Our content" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ខ្លឹមសាររបស់យើង"
           }
         }
       }
@@ -3148,6 +3562,16 @@
         }
       }
     },
+    "Payments" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការទូទាត់"
+          }
+        }
+      }
+    },
     "Peace Lily" : {
       "localizations" : {
         "km" : {
@@ -3174,6 +3598,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការចូលប្រើរូបថតត្រូវបានបិទសម្រាប់ Plant Farm។ នៅក្នុងការកំណត់ សូមចុច រូបថត ហើយជ្រើសរើស ការចូលប្រើពេញលេញ ឬ ការចូលប្រើមានកំណត់ ដើម្បីអ្នកអាចជ្រើសរើសរូបថតបាន។"
+          }
+        }
+      }
+    },
+    "Photos you take or choose for plant identification are analysed on your device and are never uploaded. Your scan history, cart, wishlist and app settings are kept on your device only." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រូបថតដែលអ្នកថត ឬជ្រើសរើសសម្រាប់កំណត់ប្រភេទរុក្ខជាតិ ត្រូវបានវិភាគនៅលើឧបករណ៍របស់អ្នក ហើយមិនដែលត្រូវបានបង្ហោះឡើងទេ។ ប្រវត្តិស្កេន កន្ត្រក បញ្ជីចំណូលចិត្ត និងការកំណត់កម្មវិធីរបស់អ្នក ត្រូវបានរក្សាទុកតែនៅលើឧបករណ៍របស់អ្នកប៉ុណ្ណោះ។"
           }
         }
       }
@@ -3250,12 +3684,42 @@
         }
       }
     },
+    "Plant Farm is a plant shop and plant-care app. This policy explains what information we collect when you use it, why, and the choices you have." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plant Farm ជាកម្មវិធីហាងលក់រុក្ខជាតិ និងថែទាំរុក្ខជាតិ។ គោលការណ៍នេះពន្យល់ពីព័ត៌មានដែលយើងប្រមូលនៅពេលអ្នកប្រើវា មូលហេតុ និងជម្រើសដែលអ្នកមាន។"
+          }
+        }
+      }
+    },
+    "Plant Farm is not directed at children under 13, and we don't knowingly collect information from them." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plant Farm មិនមែនសម្រាប់កុមារអាយុក្រោម 13 ឆ្នាំទេ ហើយយើងមិនប្រមូលព័ត៌មានពីពួកគេដោយចេតនាឡើយ។"
+          }
+        }
+      }
+    },
     "Plant Farm never stores card numbers. Payment is completed in your bank's own app or page when you place an order." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plant Farm មិនដែលរក្សាទុកលេខកាតទេ។ ការទូទាត់ត្រូវបានបញ្ចប់នៅក្នុងកម្មវិធី ឬទំព័ររបស់ធនាគារអ្នក ពេលអ្នកបញ្ជាទិញ។"
+          }
+        }
+      }
+    },
+    "Plant identification" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការកំណត់ប្រភេទរុក្ខជាតិ"
           }
         }
       }
@@ -3368,6 +3832,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "មើលជាមុន"
+          }
+        }
+      }
+    },
+    "Prices are in US dollars, and the delivery fee is shown at checkout before you place an order. You can pay with ABA KHQR, a card through ABA PayWay, or cash on delivery. An order is accepted once the shop confirms it. You can cancel an order yourself while it is pending and unpaid; after that, contact us and we'll help." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "តម្លៃគិតជាដុល្លារអាមេរិក ហើយថ្លៃដឹកជញ្ជូនត្រូវបានបង្ហាញនៅពេលទូទាត់ប្រាក់ មុនពេលអ្នកបញ្ជាទិញ។ អ្នកអាចបង់ប្រាក់តាម ABA KHQR តាមកាតតាមរយៈ ABA PayWay ឬទូទាត់សាច់ប្រាក់ពេលទទួល។ ការបញ្ជាទិញត្រូវបានទទួលយក នៅពេលហាងបញ្ជាក់។ អ្នកអាចបោះបង់ចោលការបញ្ជាទិញដោយខ្លួនឯង ខណៈពេលដែលវានៅរង់ចាំ និងមិនទាន់បង់ប្រាក់ បន្ទាប់ពីនោះ សូមទាក់ទងមកយើង យើងនឹងជួយ។"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "គោលការណ៍ឯកជនភាព"
           }
         }
       }
@@ -3538,6 +4022,26 @@
         }
       }
     },
+    "Report or block" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រាយការណ៍ ឬទប់ស្កាត់"
+          }
+        }
+      }
+    },
+    "Report review" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រាយការណ៍ការវាយតម្លៃ"
+          }
+        }
+      }
+    },
     "Reset password" : {
       "localizations" : {
         "km" : {
@@ -3554,6 +4058,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "កំណត់ពាក្យសម្ងាត់របស់អ្នកឡើងវិញ"
+          }
+        }
+      }
+    },
+    "Reviews and community rules" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការវាយតម្លៃ និងវិធានសហគមន៍"
+          }
+        }
+      }
+    },
+    "Reviews must be honest and about the plant. We don't tolerate objectionable content or abusive behaviour: no hate speech, harassment, threats, sexual content, spam or anything illegal. You can report a review or block its author from the menu on the review. We look at reports within 24 hours, remove reviews that break these rules and may suspend or delete the accounts behind them." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការវាយតម្លៃត្រូវតែស្មោះត្រង់ និងនិយាយអំពីរុក្ខជាតិ។ យើងមិនអត់ឱនចំពោះខ្លឹមសារមិនសមរម្យ ឬអាកប្បកិរិយារំលោភបំពានឡើយ៖ គ្មានពាក្យសម្ដីស្អប់ខ្ពើម ការបៀតបៀន ការគំរាមកំហែង ខ្លឹមសារផ្លូវភេទ សារឥតបានការ ឬអ្វីដែលខុសច្បាប់។ អ្នកអាចរាយការណ៍ការវាយតម្លៃ ឬទប់ស្កាត់អ្នកសរសេរ ពីម៉ឺនុយនៅលើការវាយតម្លៃនោះ។ យើងពិនិត្យរបាយការណ៍ក្នុងរយៈពេល 24 ម៉ោង លុបការវាយតម្លៃដែលបំពានវិធានទាំងនេះ ហើយអាចផ្អាក ឬលុបគណនីដែលពាក់ព័ន្ធ។"
           }
         }
       }
@@ -3618,6 +4142,16 @@
         }
       }
     },
+    "Scan gives a best guess at a plant's name and health from a photo. It can be wrong, so don't rely on it to decide whether a plant is safe to eat or safe around children and pets." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មុខងារស្កេនផ្ដល់ការប៉ាន់ស្មានល្អបំផុតអំពីឈ្មោះ និងសុខភាពរបស់រុក្ខជាតិពីរូបថត។ វាអាចខុស ដូច្នេះសូមកុំពឹងផ្អែកលើវា ដើម្បីសម្រេចថារុក្ខជាតិមួយមានសុវត្ថិភាពសម្រាប់បរិភោគ ឬមានសុវត្ថិភាពចំពោះកុមារ និងសត្វចិញ្ចឹម។"
+          }
+        }
+      }
+    },
     "Scan history" : {
       "localizations" : {
         "km" : {
@@ -3678,6 +4212,16 @@
         }
       }
     },
+    "Security" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សុវត្ថិភាព"
+          }
+        }
+      }
+    },
     "See all" : {
       "localizations" : {
         "km" : {
@@ -3724,6 +4268,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ផ្ញើលេខកូដ"
+          }
+        }
+      }
+    },
+    "Send report" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ផ្ញើរបាយការណ៍"
           }
         }
       }
@@ -3876,6 +4430,16 @@
         }
       }
     },
+    "Sign in to report a review or block its author." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ចូលគណនី ដើម្បីរាយការណ៍ការវាយតម្លៃ ឬទប់ស្កាត់អ្នកសរសេរ។"
+          }
+        }
+      }
+    },
     "Sign in to track and care for your plants." : {
       "localizations" : {
         "km" : {
@@ -3926,6 +4490,16 @@
         }
       }
     },
+    "Something else" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ផ្សេងទៀត"
+          }
+        }
+      }
+    },
     "Something went wrong while looking at the photo. Please try again." : {
       "localizations" : {
         "km" : {
@@ -3954,6 +4528,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "សូមអភ័យទោស ការបញ្ជាទិញរបស់អ្នកត្រូវបានបដិសេធ។"
+          }
+        }
+      }
+    },
+    "Spam or advertising" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សារឥតបានការ ឬការផ្សាយពាណិជ្ជកម្ម"
           }
         }
       }
@@ -4134,6 +4718,38 @@
         }
       }
     },
+    "Terms of Use" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លក្ខខណ្ឌប្រើប្រាស់"
+          }
+        }
+      }
+    },
+    "Thanks. We'll look at this review within 24 hours." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមអរគុណ។ យើងនឹងពិនិត្យការវាយតម្លៃនេះក្នុងរយៈពេល 24 ម៉ោង។"
+          }
+        }
+      }
+    },
+    "That code is wrong or has expired." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លេខកូដនោះមិនត្រឹមត្រូវ ឬផុតកំណត់ហើយ។"
+          }
+        }
+      }
+    },
     "That image couldn't be prepared for upload." : {
       "localizations" : {
         "km" : {
@@ -4144,12 +4760,58 @@
         }
       }
     },
+    "That name is too long." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ឈ្មោះនោះវែងពេក។"
+          }
+        }
+      }
+    },
+    "That password is incorrect." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ពាក្យសម្ងាត់នោះមិនត្រឹមត្រូវទេ។"
+          }
+        }
+      }
+    },
+    "That password is too long." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ពាក្យសម្ងាត់នោះវែងពេក។"
+          }
+        }
+      }
+    },
     "That photo couldn't be read. Try another one." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "មិនអាចអានរូបថតនោះបានទេ។ សូមសាកល្បងរូបផ្សេង។"
+          }
+        }
+      }
+    },
+    "The app, its design and its content belong to Plant Farm. You may use them for your own personal, non-commercial purposes." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "កម្មវិធី ការរចនា និងខ្លឹមសាររបស់វា ជាកម្មសិទ្ធិរបស់ Plant Farm។ អ្នកអាចប្រើវាសម្រាប់គោលបំណងផ្ទាល់ខ្លួន ដែលមិនមែនជាពាណិជ្ជកម្ម។"
           }
         }
       }
@@ -4221,6 +4883,16 @@
         }
       }
     },
+    "These terms apply when you use Plant Farm. By creating an account or placing an order you agree to them." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "លក្ខខណ្ឌទាំងនេះអនុវត្តនៅពេលអ្នកប្រើ Plant Farm។ តាមរយៈការបង្កើតគណនី ឬការបញ្ជាទិញ អ្នកយល់ព្រមនឹងលក្ខខណ្ឌទាំងនេះ។"
+          }
+        }
+      }
+    },
     "This order is already being processed and can no longer be cancelled." : {
       "localizations" : {
         "km" : {
@@ -4261,6 +4933,16 @@
         }
       }
     },
+    "This removes your account from Plant Farm for good. It can't be undone." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "វានឹងលុបគណនីរបស់អ្នកចេញពី Plant Farm ជារៀងរហូត។ មិនអាចត្រឡប់វិញបានទេ។"
+          }
+        }
+      }
+    },
     "This removes your rating from %@." : {
       "localizations" : {
         "km" : {
@@ -4271,12 +4953,46 @@
         }
       }
     },
+    "To block someone, open the menu on one of their reviews. Their reviews are then hidden from you." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ដើម្បីទប់ស្កាត់នរណាម្នាក់ សូមបើកម៉ឺនុយនៅលើការវាយតម្លៃណាមួយរបស់ពួកគេ។ បន្ទាប់មក ការវាយតម្លៃរបស់ពួកគេនឹងត្រូវលាក់ពីអ្នក។"
+          }
+        }
+      }
+    },
     "Today's routine" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ទម្លាប់ថ្ងៃនេះ"
+          }
+        }
+      }
+    },
+    "Too many attempts. Please wait a minute and try again." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំមួយនាទី រួចព្យាយាមម្ដងទៀត។"
+          }
+        }
+      }
+    },
+    "Too many wrong codes. Request a new code later." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "បញ្ចូលលេខកូដខុសច្រើនដងពេក។ សូមស្នើលេខកូដថ្មីនៅពេលក្រោយ។"
           }
         }
       }
@@ -4387,6 +5103,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ពីរដងក្នុងមួយសប្ដាហ៍"
+          }
+        }
+      }
+    },
+    "Unblock" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ឈប់ទប់ស្កាត់"
           }
         }
       }
@@ -4551,6 +5277,18 @@
         }
       }
     },
+    "We couldn't cancel your open payment with ABA PayWay. Please try again." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងមិនអាចបោះបង់ការទូទាត់ដែលកំពុងបើករបស់អ្នកជាមួយ ABA PayWay បានទេ។ សូមព្យាយាមម្ដងទៀត។"
+          }
+        }
+      }
+    },
     "We couldn't place your order. Please try again." : {
       "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
       "extractionState" : "manual",
@@ -4563,12 +5301,74 @@
         }
       }
     },
+    "We couldn't send the reset email right now. Please try again later." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងមិនអាចផ្ញើអ៊ីមែលកំណត់ឡើងវិញបានទេនៅពេលនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។"
+          }
+        }
+      }
+    },
     "We don't have %@ in the shop right now — here are some popular picks instead." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ហាងយើងមិនទាន់មាន %@ នៅពេលនេះទេ — នេះជារុក្ខជាតិពេញនិយមមួយចំនួនជំនួសវិញ។"
+          }
+        }
+      }
+    },
+    "We keep your information for as long as you have an account. You can delete your account at any time from Profile → Delete account. That permanently removes your profile, photo, orders, reviews, saved plants and notifications from our servers. An order that is paid or on its way has to be delivered first." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងរក្សាទុកព័ត៌មានរបស់អ្នក ដរាបណាអ្នកនៅមានគណនី។ អ្នកអាចលុបគណនីរបស់អ្នកបានគ្រប់ពេលពី ប្រវត្តិរូប → លុបគណនី។ វានឹងលុបប្រវត្តិរូប រូបថត ការបញ្ជាទិញ ការវាយតម្លៃ រុក្ខជាតិដែលបានរក្សាទុក និងការជូនដំណឹងរបស់អ្នក ចេញពីម៉ាស៊ីនមេរបស់យើងជាអចិន្ត្រៃយ៍។ ការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន ត្រូវតែដឹកដល់ជាមុនសិន។"
+          }
+        }
+      }
+    },
+    "We may update these terms from time to time; the date above shows the latest version. Questions? Contact us at %@." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងអាចធ្វើបច្ចុប្បន្នភាពលក្ខខណ្ឌទាំងនេះពីពេលមួយទៅពេលមួយ កាលបរិច្ឆេទខាងលើបង្ហាញពីកំណែចុងក្រោយ។ មានសំណួរ? សូមទាក់ទងមកយើងតាម %@។"
+          }
+        }
+      }
+    },
+    "We use your information to run your account, deliver your orders, show your reviews, send you updates about your orders and answer your questions. We don't sell your information, show ads or track you across other apps and websites." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងប្រើព័ត៌មានរបស់អ្នក ដើម្បីដំណើរការគណនីរបស់អ្នក ដឹកជញ្ជូនការបញ្ជាទិញ បង្ហាញការវាយតម្លៃរបស់អ្នក ផ្ញើព័ត៌មានថ្មីៗអំពីការបញ្ជាទិញ និងឆ្លើយសំណួររបស់អ្នក។ យើងមិនលក់ព័ត៌មានរបស់អ្នក មិនបង្ហាញការផ្សាយពាណិជ្ជកម្ម និងមិនតាមដានអ្នកនៅលើកម្មវិធី និងគេហទំព័រផ្សេងទៀតឡើយ។"
+          }
+        }
+      }
+    },
+    "We work to keep Plant Farm accurate and available, but it is provided as it is, without guarantees. As far as the law allows, Plant Farm is not liable for indirect losses that result from using the app." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងខិតខំរក្សា Plant Farm ឱ្យត្រឹមត្រូវ និងអាចប្រើបាន ប៉ុន្តែវាត្រូវបានផ្ដល់ជូនតាមស្ថានភាពជាក់ស្ដែង ដោយគ្មានការធានា។ ក្នុងកម្រិតដែលច្បាប់អនុញ្ញាត Plant Farm មិនទទួលខុសត្រូវចំពោះការខាតបង់ដោយប្រយោល ដែលកើតចេញពីការប្រើកម្មវិធីនេះទេ។"
+          }
+        }
+      }
+    },
+    "We'll send a 6-digit code to %@ to confirm it's you." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងនឹងផ្ញើលេខកូដ 6 ខ្ទង់ទៅ %@ ដើម្បីបញ្ជាក់ថាជាអ្នក។"
           }
         }
       }
@@ -4663,6 +5463,16 @@
         }
       }
     },
+    "What gets deleted" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្វីដែលនឹងត្រូវលុប"
+          }
+        }
+      }
+    },
     "What to do" : {
       "localizations" : {
         "km" : {
@@ -4673,12 +5483,42 @@
         }
       }
     },
+    "What's wrong with this review by %@? We look at every report within 24 hours, and you won't see the review again." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "តើការវាយតម្លៃនេះរបស់ %@ មានបញ្ហាអ្វី? យើងពិនិត្យរាល់របាយការណ៍ក្នុងរយៈពេល 24 ម៉ោង ហើយអ្នកនឹងមិនឃើញការវាយតម្លៃនេះទៀតទេ។"
+          }
+        }
+      }
+    },
+    "When you create an account we store your name, email address, city and, if you add one, a profile photo. Your password is stored only in a hashed form that nobody can read. When you order we store the plants you bought, your delivery address, how you chose to pay and whether the order has been paid. We also store the reviews and ratings you post and the plants you save to My Plants." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "នៅពេលអ្នកបង្កើតគណនី យើងរក្សាទុកឈ្មោះ អាសយដ្ឋានអ៊ីមែល ទីក្រុង និងរូបប្រវត្តិរូបរបស់អ្នក ប្រសិនបើអ្នកបានដាក់។ ពាក្យសម្ងាត់របស់អ្នកត្រូវបានរក្សាទុកតែក្នុងទម្រង់បំប្លែងកូដ ដែលគ្មាននរណាអាចអានបានឡើយ។ នៅពេលអ្នកបញ្ជាទិញ យើងរក្សាទុករុក្ខជាតិដែលអ្នកបានទិញ អាសយដ្ឋានដឹកជញ្ជូន វិធីទូទាត់ដែលអ្នកជ្រើសរើស និងថាតើការបញ្ជាទិញបានបង់ប្រាក់ហើយឬនៅ។ យើងក៏រក្សាទុកការវាយតម្លៃ និងពិន្ទុដែលអ្នកបង្ហោះ ព្រមទាំងរុក្ខជាតិដែលអ្នករក្សាទុកក្នុង រុក្ខជាតិរបស់ខ្ញុំ ផងដែរ។"
+          }
+        }
+      }
+    },
     "Who can leave a review?" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "តើអ្នកណាអាចវាយតម្លៃបាន?"
+          }
+        }
+      }
+    },
+    "Who can see it" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកណាអាចមើលឃើញ"
           }
         }
       }
@@ -4753,12 +5593,44 @@
         }
       }
     },
+    "You can delete your account at any time from Profile → Delete account. We may suspend or close accounts that break these terms." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកអាចលុបគណនីរបស់អ្នកបានគ្រប់ពេលពី ប្រវត្តិរូប → លុបគណនី។ យើងអាចផ្អាក ឬបិទគណនីដែលបំពានលក្ខខណ្ឌទាំងនេះ។"
+          }
+        }
+      }
+    },
     "You can follow this order from Profile → My Orders." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "អ្នកអាចតាមដានការបញ្ជាទិញនេះពី ប្រវត្តិរូប → ការបញ្ជាទិញរបស់ខ្ញុំ។"
+          }
+        }
+      }
+    },
+    "You don't see reviews from people you've blocked. They aren't told." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកមិនឃើញការវាយតម្លៃពីអ្នកដែលអ្នកបានទប់ស្កាត់ទេ។ ពួកគេមិនត្រូវបានជូនដំណឹងឡើយ។"
+          }
+        }
+      }
+    },
+    "You have an order that's paid or on its way. You can delete your account once it has been delivered, or contact us and we'll help." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកមានការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន។ អ្នកអាចលុបគណនីបាន នៅពេលវាត្រូវបានដឹកដល់ ឬទាក់ទងមកយើង យើងនឹងជួយ។"
           }
         }
       }
@@ -4783,6 +5655,16 @@
         }
       }
     },
+    "You won't see reviews from %@ any more. You can unblock them in Profile → Blocked Users." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកនឹងមិនឃើញការវាយតម្លៃពី %@ ទៀតទេ។ អ្នកអាចឈប់ទប់ស្កាត់ពួកគេបាននៅក្នុង ប្រវត្តិរូប → អ្នកប្រើដែលបានទប់ស្កាត់។"
+          }
+        }
+      }
+    },
     "You'll need to sign in again to see your orders and saved plants." : {
       "localizations" : {
         "km" : {
@@ -4799,6 +5681,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "អ្នកនឹងបញ្ចូលលេខកាត កាលបរិច្ឆេទផុតកំណត់ និង CVV នៅលើទម្រង់សុវត្ថិភាពរបស់ ABA PayWay។ Plant Farm មិនដែលឃើញព័ត៌មានកាតរបស់អ្នកទេ។"
+          }
+        }
+      }
+    },
+    "Your account" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "គណនីរបស់អ្នក"
+          }
+        }
+      }
+    },
+    "Your account and everything in it have been permanently deleted." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "គណនីរបស់អ្នក និងអ្វីៗទាំងអស់នៅក្នុងនោះ ត្រូវបានលុបជាអចិន្ត្រៃយ៍។"
           }
         }
       }
@@ -4853,12 +5755,42 @@
         }
       }
     },
+    "Your information travels over an encrypted connection, passwords are hashed, and your sign-in is stored in your device's Keychain. No system is perfectly secure, so please use a password you don't use anywhere else." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ព័ត៌មានរបស់អ្នកត្រូវបានបញ្ជូនតាមការតភ្ជាប់ដែលបានអ៊ិនគ្រីប ពាក្យសម្ងាត់ត្រូវបានបំប្លែងកូដ ហើយការចូលគណនីរបស់អ្នកត្រូវបានរក្សាទុកក្នុង Keychain នៃឧបករណ៍របស់អ្នក។ គ្មានប្រព័ន្ធណាមានសុវត្ថិភាពឥតខ្ចោះទេ ដូច្នេះសូមប្រើពាក្យសម្ងាត់ដែលអ្នកមិនប្រើនៅកន្លែងផ្សេង។"
+          }
+        }
+      }
+    },
     "Your name" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ឈ្មោះរបស់អ្នក"
+          }
+        }
+      }
+    },
+    "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery address so they can fulfil them. Apart from ABA Bank for payments, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ឈ្មោះ រូបប្រវត្តិរូប និងការវាយតម្លៃរបស់អ្នក អាចមើលឃើញដោយអ្នកផ្សេងទៀតដែលប្រើកម្មវិធីនេះ។ បុគ្គលិកហាងអាចមើលឃើញការបញ្ជាទិញ និងអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នក ដើម្បីរៀបចំដឹកជញ្ជូន។ ក្រៅពីធនាគារ ABA សម្រាប់ការទូទាត់ យើងមិនចែករំលែកព័ត៌មានរបស់អ្នកជាមួយនរណាឡើយ លើកលែងតែច្បាប់តម្រូវ ហើយយើងធ្វើការតែជាមួយដៃគូដែលការពារព័ត៌មាននោះ យ៉ាងហោចណាស់ស្មើនឹងគោលការណ៍នេះ។"
+          }
+        }
+      }
+    },
+    "Your notifications" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការជូនដំណឹងរបស់អ្នក"
           }
         }
       }
@@ -4929,6 +5861,46 @@
         }
       }
     },
+    "Your orders and their payment records" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញ និងកំណត់ត្រាទូទាត់របស់អ្នក"
+          }
+        }
+      }
+    },
+    "Your password has been changed." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ពាក្យសម្ងាត់របស់អ្នកត្រូវបានប្ដូរ។"
+          }
+        }
+      }
+    },
+    "Your profile, orders, saved plants and reviews will be removed right away." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្រវត្តិរូប ការបញ្ជាទិញ រុក្ខជាតិដែលបានរក្សាទុក និងការវាយតម្លៃរបស់អ្នក នឹងត្រូវលុបភ្លាមៗ។"
+          }
+        }
+      }
+    },
+    "Your profile, photo and sign-in" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្រវត្តិរូប រូបថត និងការចូលគណនីរបស់អ្នក"
+          }
+        }
+      }
+    },
     "Your rating" : {
       "localizations" : {
         "km" : {
@@ -4945,6 +5917,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការវាយតម្លៃរបស់អ្នក"
+          }
+        }
+      }
+    },
+    "Your saved plants and reviews" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រុក្ខជាតិដែលបានរក្សាទុក និងការវាយតម្លៃរបស់អ្នក"
           }
         }
       }

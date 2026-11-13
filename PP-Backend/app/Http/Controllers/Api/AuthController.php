@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\OrderPayments;
+use App\Services\PayWayException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -179,24 +181,7 @@ class AuthController extends Controller
             return $sent;
         }
 
-        $code    = (string) random_int(100000, 999999);
-        $minutes = $this->resetMinutes();
-
-        DB::table('password_reset_tokens')->updateOrInsert(
-            ['email' => $user->email],
-            ['token' => Hash::make($code), 'created_at' => now()]
-        );
-
-        try {
-            Mail::raw(
-                "Your Plant Farm password reset code is {$code}. It expires in {$minutes} minutes.\n\n"
-                ."If you didn't ask to reset your password, you can ignore this email.",
-                fn ($message) => $message->to($user->email)->subject('Your Plant Farm reset code')
-            );
-        } catch (Throwable $e) {
-            Log::error('Password reset email failed', ['exception' => $e]);
-            DB::table('password_reset_tokens')->where('email', $user->email)->delete();
-
+        if (! $this->issueCode($user)) {
             return $this->fail("We couldn't send the reset email right now. Please try again later.", 503);
         }
 
@@ -221,26 +206,13 @@ class AuthController extends Controller
             return $this->fail($problem);
         }
 
-        $attempts = 'password-reset:'.mb_strtolower($email);
-
-        if (RateLimiter::tooManyAttempts($attempts, self::RESET_ATTEMPTS)) {
-            return $this->fail('Too many wrong codes. Request a new code later.', 429);
-        }
-
-        $row  = DB::table('password_reset_tokens')->where('email', $email)->first();
         $user = User::where('email', $email)->first();
 
-        $valid = $row && $user
-            && Carbon::parse($row->created_at)->addMinutes($this->resetMinutes())->isFuture()
-            && Hash::check($code, $row->token);
+        if ($refusal = $this->rejectCode($email, $code)) {
+            return $refusal;
+        }
 
-        if (! $valid) {
-            RateLimiter::hit($attempts, $this->resetMinutes() * 60);
-
-            if (RateLimiter::tooManyAttempts($attempts, self::RESET_ATTEMPTS)) {
-                DB::table('password_reset_tokens')->where('email', $email)->delete();
-            }
-
+        if (! $user) {
             return $this->fail('That code is wrong or has expired.');
         }
 
@@ -249,12 +221,120 @@ class AuthController extends Controller
 
         // a reset signs every device out
         $user->tokens()->delete();
-        DB::table('password_reset_tokens')->where('email', $email)->delete();
-        RateLimiter::clear($attempts);
+        $this->forgetCode($email);
 
         return response()->json([
             'success' => true,
             'message' => 'Password updated. You can sign in with it now.',
+        ]);
+    }
+
+    /** Sends the signed-in user a code for changing their password. */
+    public function sendPasswordCode(Request $request)
+    {
+        if (! $this->issueCode($request->user())) {
+            return $this->fail("We couldn't send the reset email right now. Please try again later.", 503);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => "We've sent a code to your email.",
+        ]);
+    }
+
+    public function changePassword(Request $request)
+    {
+        $user     = $request->user();
+        $code     = trim((string) $request->input('code', ''));
+        $password = trim((string) $request->input('password', ''));
+
+        if ($code === '' || $password === '') {
+            return $this->fail('Code and new password are required.');
+        }
+
+        if (strlen($code) > 6) {
+            return $this->fail('That code is wrong or has expired.');
+        }
+
+        if ($problem = $this->newPasswordProblem($password)) {
+            return $this->fail($problem);
+        }
+
+        if ($refusal = $this->rejectCode($user->email, $code)) {
+            return $refusal;
+        }
+
+        $user->password = $password;   // hashed by the model cast
+        $user->save();
+
+        // other devices have to sign in again; this one stays signed in
+        $user->tokens()->whereKeyNot($user->currentAccessToken()->id)->delete();
+        $this->forgetCode($user->email);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Password updated.',
+        ]);
+    }
+
+    /**
+     * Removes the account and everything that belongs to it. Orders the shop
+     * is already working on, or has been paid for, have to be finished first;
+     * ones still waiting for confirmation go with the account.
+     */
+    public function deleteAccount(Request $request, OrderPayments $payments)
+    {
+        $user     = $request->user();
+        $password = trim((string) $request->input('password', ''));
+
+        if (mb_strlen($password) > self::MAX_PASSWORD_LENGTH || ! Hash::check($password, $user->password)) {
+            return $this->fail('That password is incorrect.');
+        }
+
+        // or the only way back into the dashboard could be deleted from a phone
+        if ($user->is_admin) {
+            return $this->fail('Admin accounts can only be removed from the admin panel.', 403);
+        }
+
+        // close open PayWay transactions first, so a saved QR code can't be paid for an order that's gone
+        try {
+            foreach ($user->orders()->where('status', 'pending')->where('payment_status', '!=', 'paid')->get() as $order) {
+                $payments->settle($order);
+            }
+        } catch (PayWayException $e) {
+            Log::error('PayWay close failed while deleting an account', ['user_id' => $user->id, 'error' => $e->getMessage()]);
+
+            return $this->fail("We couldn't cancel your open payment with ABA PayWay. Please try again.", 502);
+        }
+
+        $inProgress = $user->orders()
+            ->whereIn('status', ['pending', 'confirmed', 'preparing', 'inTransit'])
+            ->where(fn ($query) => $query->where('status', '!=', 'pending')->orWhere('payment_status', 'paid'))
+            ->exists();
+
+        if ($inProgress) {
+            return $this->fail("You have an order that's paid or on its way. You can delete your account once it has been delivered, or contact us and we'll help.");
+        }
+
+        $avatar = $user->avatar;
+
+        DB::transaction(function () use ($user) {
+            // one at a time, so each plant's cached rating is recalculated
+            $user->reviews()->get()->each->delete();
+            $user->tokens()->delete();
+            DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+
+            // orders, saved plants, notifications, reports and blocks cascade from the row
+            $user->delete();
+        });
+
+        if (filled($avatar)) {
+            @unlink(public_path('uploads/avatars/'.basename($avatar)));
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Your account has been deleted.',
         ]);
     }
 
@@ -312,6 +392,80 @@ class AuthController extends Controller
             'message'    => 'Avatar updated.',
             'avatar_url' => url('uploads/avatars/'.rawurlencode($filename)),
         ]);
+    }
+
+    /**
+     * Stores a fresh 6-digit code for the user (hashed) and emails it. While
+     * `auth.otp_placeholder` is set, that code is used and nothing is sent.
+     */
+    private function issueCode(User $user): bool
+    {
+        $placeholder = (string) config('auth.otp_placeholder');
+        $code        = $placeholder !== '' ? $placeholder : (string) random_int(100000, 999999);
+        $minutes     = $this->resetMinutes();
+
+        DB::table('password_reset_tokens')->updateOrInsert(
+            ['email' => $user->email],
+            ['token' => Hash::make($code), 'created_at' => now()]
+        );
+
+        if ($placeholder !== '') {
+            return true;
+        }
+
+        try {
+            Mail::raw(
+                "Your Plant Farm password reset code is {$code}. It expires in {$minutes} minutes.\n\n"
+                ."If you didn't ask to reset your password, you can ignore this email.",
+                fn ($message) => $message->to($user->email)->subject('Your Plant Farm reset code')
+            );
+        } catch (Throwable $e) {
+            Log::error('Password reset email failed', ['exception' => $e]);
+            DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /** Null when the code is the one last issued for this email, otherwise the refusal to return. */
+    private function rejectCode(string $email, string $code)
+    {
+        $attempts = $this->attemptsKey($email);
+
+        if (RateLimiter::tooManyAttempts($attempts, self::RESET_ATTEMPTS)) {
+            return $this->fail('Too many wrong codes. Request a new code later.', 429);
+        }
+
+        $row = DB::table('password_reset_tokens')->where('email', $email)->first();
+
+        $valid = $row
+            && Carbon::parse($row->created_at)->addMinutes($this->resetMinutes())->isFuture()
+            && Hash::check($code, $row->token);
+
+        if ($valid) {
+            return null;
+        }
+
+        RateLimiter::hit($attempts, $this->resetMinutes() * 60);
+
+        if (RateLimiter::tooManyAttempts($attempts, self::RESET_ATTEMPTS)) {
+            DB::table('password_reset_tokens')->where('email', $email)->delete();
+        }
+
+        return $this->fail('That code is wrong or has expired.');
+    }
+
+    private function forgetCode(string $email): void
+    {
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
+        RateLimiter::clear($this->attemptsKey($email));
+    }
+
+    private function attemptsKey(string $email): string
+    {
+        return 'password-reset:'.mb_strtolower($email);
     }
 
     private function resetMinutes(): int

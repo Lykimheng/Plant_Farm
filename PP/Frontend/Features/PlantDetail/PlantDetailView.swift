@@ -306,5 +306,6 @@ struct PlantDetailView: View {
             .environmentObject(CartStore())
             .environmentObject(WishlistStore())
             .environmentObject(UserStore())
+            .environmentObject(ToastCenter())
     }
 }

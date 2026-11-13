@@ -18,6 +18,7 @@ final class UserStore: ObservableObject {
     @Published private(set) var isLoggedIn: Bool = false
     @Published private(set) var isLoading: Bool = false
     @Published var errorMessage: LocalizedStringResource?
+    @Published var didDeleteAccount = false
 
     private let client: APIClient
     private var sessionExpiry: AnyCancellable?
@@ -90,6 +91,38 @@ final class UserStore: ObservableObject {
                 body: ResetPasswordRequest(email: email.trimmed, code: code.trimmed, password: newPassword)
             )
         }
+    }
+
+    func requestPasswordChangeCode() async -> Bool {
+        await submit {
+            try await self.client.send(API.Path.changePasswordCode, method: .post)
+        }
+    }
+
+    func changePassword(code: String, newPassword: String) async -> Bool {
+        await submit {
+            try await self.client.send(
+                API.Path.changePassword,
+                method: .post,
+                body: ChangePasswordRequest(code: code.trimmed, password: newPassword)
+            )
+        }
+    }
+
+    func deleteAccount(password: String) async -> Bool {
+        let deleted = await submit {
+            try await self.client.send(
+                API.Path.currentUser,
+                method: .delete,
+                body: DeleteAccountRequest(password: password)
+            )
+        }
+        guard deleted else { return false }
+
+        AuthToken.clear()
+        endSession()
+        didDeleteAccount = true
+        return true
     }
 
     func logout() {

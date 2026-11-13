@@ -114,4 +114,18 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | One-Time Code Placeholder
+    |--------------------------------------------------------------------------
+    |
+    | Stands in for real one-time codes until email or SMS delivery is set up.
+    | While this is set, password codes are always this value and nothing is
+    | sent, so anyone who knows an account's email can reset its password.
+    | It is on by default only for APP_ENV=local; leave it empty in production.
+    |
+    */
+
+    'otp_placeholder' => env('OTP_PLACEHOLDER_CODE', env('APP_ENV') === 'local' ? '123456' : null),
+
 ];

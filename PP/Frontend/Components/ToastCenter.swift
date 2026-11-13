@@ -11,12 +11,14 @@ import Combine
 @MainActor
 final class ToastCenter: ObservableObject {
     @Published private(set) var message: LocalizedStringResource?
+    @Published private(set) var icon: String = Icons.cartAdd
     @Published var isShowing: Bool = false
 
     private var dismissTask: Task<Void, Never>?
 
-    func show(_ message: LocalizedStringResource, duration: TimeInterval = 2) {
+    func show(_ message: LocalizedStringResource, icon: String = Icons.cartAdd, duration: TimeInterval = 2) {
         self.message = message
+        self.icon = icon
 
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
             isShowing = true

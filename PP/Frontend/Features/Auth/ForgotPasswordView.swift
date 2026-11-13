@@ -19,8 +19,6 @@ struct ForgotPasswordView: View {
     @State private var codeSent = false
     @State private var didSucceed = false
 
-    private static let minimumPasswordLength = 6
-    private static let codeLength = 6
     private var message: LocalizedStringResource? {
         validationMessage ?? user.errorMessage
     }
@@ -77,30 +75,7 @@ struct ForgotPasswordView: View {
                     .buttonStyle(.primary)
                     .disabled(email.isBlank || user.isLoading)
                 } else {
-                    VStack(spacing: Theme.Spacing.md) {
-                        AppTextField(
-                            placeholder: "6-digit code",
-                            text: $code,
-                            icon: "number",
-                            kind: .number,
-                            textContentType: .oneTimeCode
-                        )
-                        AppTextField(
-                            placeholder: "New password",
-                            text: $newPassword,
-                            icon: Icons.lock,
-                            kind: .secure,
-                            textContentType: .newPassword
-                        )
-                        AppTextField(
-                            placeholder: "Confirm new password",
-                            text: $confirmPassword,
-                            icon: Icons.lock,
-                            kind: .secure,
-                            textContentType: .newPassword,
-                            submitLabel: .go
-                        )
-                    }
+                    NewPasswordFields(code: $code, newPassword: $newPassword, confirmPassword: $confirmPassword)
 
                     InlineError(message: message)
 
@@ -150,20 +125,8 @@ struct ForgotPasswordView: View {
     }
 
     private func submit() {
-        validationMessage = nil
-
-        guard code.trimmed.count == Self.codeLength, code.trimmed.allSatisfy(\.isNumber) else {
-            validationMessage = "Enter the 6-digit code from the email."
-            return
-        }
-        guard newPassword.count >= Self.minimumPasswordLength else {
-            validationMessage = "Use at least \(Self.minimumPasswordLength) characters."
-            return
-        }
-        guard newPassword == confirmPassword else {
-            validationMessage = "The passwords don't match."
-            return
-        }
+        validationMessage = NewPasswordFields.problem(code: code, newPassword: newPassword, confirmPassword: confirmPassword)
+        guard validationMessage == nil else { return }
 
         Task {
             if await user.resetPassword(email: email, code: code, newPassword: newPassword) {

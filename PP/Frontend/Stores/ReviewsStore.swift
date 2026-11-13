@@ -71,6 +71,22 @@ final class ReviewsStore: ObservableObject {
         }
     }
 
+    func report(_ review: ReviewModel, reason: ReviewReportReason) async -> Bool {
+        await write {
+            try await self.client.send(
+                API.Path.reportReview(review.id),
+                method: .post,
+                body: ReportReviewRequest(reason: reason.rawValue)
+            )
+        }
+    }
+
+    func blockAuthor(of review: ReviewModel) async -> Bool {
+        await write {
+            try await self.client.send(API.Path.blockReviewAuthor(review.id), method: .post)
+        }
+    }
+
     private func write(_ request: () async throws -> ReviewsPayload) async -> Bool {
         isSubmitting = true
         defer { isSubmitting = false }

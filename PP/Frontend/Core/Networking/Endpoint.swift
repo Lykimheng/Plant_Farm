@@ -36,10 +36,16 @@ nonisolated enum API {
         static let currentUser = "user"
         static let forgotPassword = "forgot_password"
         static let resetPassword = "reset_password"
+        static let changePasswordCode = "change_password_code"
+        static let changePassword = "change_password"
         static let updateProfile = "update_profile"
         static let uploadAvatar = "upload_avatar"
         static let plants = "plants"
         static let reviews = "reviews"
+        static func reportReview(_ id: Int) -> String { "reviews/\(id)/report" }
+        static func blockReviewAuthor(_ id: Int) -> String { "reviews/\(id)/block" }
+        static let blockedUsers = "blocked_users"
+        static func blockedUser(_ id: Int) -> String { "blocked_users/\(id)" }
         static let myPlants = "my_plants"
         static let orders = "orders"
         static func cancelOrder(_ id: Int) -> String { "orders/\(id)/cancel" }

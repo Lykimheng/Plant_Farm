@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Plant;
 use App\Models\Review;
+use App\Models\ReviewReport;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Customer reviews. Ratings only originate here — the admin panel can moderate
@@ -87,6 +89,45 @@ class ReviewController extends Controller
     }
 
     /**
+     * Flags a review for the admins. The reporter stops seeing it straight
+     * away; everyone else still does until an admin hides it.
+     */
+    public function report(Request $request, Review $review)
+    {
+        $userId = (int) $request->user()->id;
+        $reason = (string) $request->input('reason', '');
+
+        if (! in_array($reason, ReviewReport::REASONS, true)) {
+            return response()->json(['success' => false, 'message' => 'Choose a reason for the report.'], 422);
+        }
+
+        if ((int) $review->user_id === $userId) {
+            return response()->json(['success' => false, 'message' => "You can't report your own review."], 422);
+        }
+
+        ReviewReport::updateOrCreate(
+            ['review_id' => $review->id, 'user_id' => $userId],
+            ['reason' => $reason]
+        );
+
+        return $this->payload($review->plant, $userId);
+    }
+
+    /** Hides everything this review's author has written from the person blocking them. */
+    public function blockAuthor(Request $request, Review $review)
+    {
+        $userId = (int) $request->user()->id;
+
+        if ((int) $review->user_id === $userId) {
+            return response()->json(['success' => false, 'message' => "You can't block yourself."], 422);
+        }
+
+        $request->user()->blockedUsers()->syncWithoutDetaching([$review->user_id]);
+
+        return $this->payload($review->plant, $userId);
+    }
+
+    /**
      * Every endpoint returns this same shape so the client can replace its state
      * wholesale after any change instead of re-fetching the plant too.
      */
@@ -94,6 +135,10 @@ class ReviewController extends Controller
     {
         $reviews = $plant->reviews()
             ->visible()
+            // what this viewer reported, and anyone they blocked, stays out of their list
+            ->when($userId !== 0, fn ($query) => $query
+                ->whereNotIn('id', DB::table('review_reports')->where('user_id', $userId)->select('review_id'))
+                ->whereNotIn('user_id', DB::table('user_blocks')->where('user_id', $userId)->select('blocked_user_id')))
             ->with('user')
             ->latest()
             ->limit(100)

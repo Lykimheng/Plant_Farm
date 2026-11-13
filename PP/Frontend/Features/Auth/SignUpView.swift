@@ -19,6 +19,7 @@ struct SignUpView: View {
     @State private var confirmPassword = ""
     @State private var location = "Phnom Penh"
     @State private var validationMessage: LocalizedStringResource?
+    @State private var legalDocument: LegalDocument?
 
     private static let minimumPasswordLength = 6
 
@@ -100,6 +101,17 @@ struct SignUpView: View {
                 .buttonStyle(.primary)
                 .disabled(!canSubmit)
 
+                Text("By creating an account, you agree to our [Terms of Use](plantfarm-legal:terms) and [Privacy Policy](plantfarm-legal:privacy).")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.textTertiary)
+                    .multilineTextAlignment(.center)
+                    .tint(Theme.brand)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .environment(\.openURL, OpenURLAction { url in
+                        legalDocument = url.absoluteString.hasSuffix("terms") ? .termsOfUse : .privacyPolicy
+                        return .handled
+                    })
+
                 if let onSwitchToSignIn {
                     HStack(spacing: 5) {
                         Text("Already have an account?")
@@ -117,6 +129,9 @@ struct SignUpView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
+        .sheet(item: $legalDocument) { document in
+            NavigationStack { LegalDocumentView(document: document, isModal: true) }
+        }
         .onDisappear { user.errorMessage = nil }
     }
 

@@ -28,6 +28,8 @@ nonisolated enum Icons {
     static let trash = "trash"
     static let camera = "camera"
     static let logout = "rectangle.portrait.and.arrow.right"
+    static let more = "ellipsis"
+    static let flag = "flag"
 
     // Status & content
     static let favorite = "heart"
@@ -48,6 +50,9 @@ nonisolated enum Icons {
     static let eyeOff = "eye.slash"
     static let user = "person"
     static let userCircle = "person.crop.circle"
+    static let blocked = "person.crop.circle.badge.xmark"
+    static let privacy = "hand.raised"
+    static let document = "doc.text"
     static let location = "mappin.circle.fill"
     static let appearance = "circle.lefthalf.filled"
     static let language = "globe"

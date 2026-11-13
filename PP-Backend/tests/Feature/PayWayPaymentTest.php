@@ -356,6 +356,36 @@ class PayWayPaymentTest extends TestCase
         $this->startPayment($orderId, 'khqr')->assertStatus(422);
     }
 
+    public function test_deleting_the_account_closes_its_open_payment(): void
+    {
+        $orderId = $this->placeOrder('khqr');
+        $this->startPayment($orderId, 'khqr');
+        $tranId = Payment::sole()->tran_id;
+
+        $this->deleteJson('/api/user', ['password' => 'secret123'])->assertOk();
+
+        $this->assertSame([$tranId], $this->closes);
+        $this->assertSame(0, Order::count());
+        $this->assertSame(0, Payment::count());
+        $this->assertFalse(User::whereKey($this->user->id)->exists());
+    }
+
+    public function test_an_account_whose_payment_just_went_through_is_kept(): void
+    {
+        $orderId = $this->placeOrder('khqr');
+        $this->startPayment($orderId, 'khqr');
+
+        $this->paywayStatus = 'APPROVED';
+
+        $this->deleteJson('/api/user', ['password' => 'secret123'])
+            ->assertStatus(422)
+            ->assertJson(['success' => false]);
+
+        $this->assertSame([], $this->closes);
+        $this->assertSame('paid', Order::find($orderId)->payment_status);
+        $this->assertTrue(User::whereKey($this->user->id)->exists());
+    }
+
     public function test_cash_on_delivery_orders_never_reach_payway(): void
     {
         $orderId = $this->placeOrder('cod');

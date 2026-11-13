@@ -13,6 +13,11 @@ struct ReviewsSection: View {
     @Binding var showWriteSheet: Bool
 
     @EnvironmentObject private var user: UserStore
+    @EnvironmentObject private var toast: ToastCenter
+
+    @State private var reportTarget: ReviewModel?
+    @State private var blockTarget: ReviewModel?
+    @State private var showSignInNotice = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
@@ -22,7 +27,7 @@ struct ReviewsSection: View {
 
             if store.isLoading && store.isEmpty {
                 loadingPlaceholder
-            } else if store.isEmpty {
+            } else if store.isEmpty && !store.summary.hasRating {
                 firstReviewInvite
             } else {
                 scoreBlock
@@ -32,6 +37,45 @@ struct ReviewsSection: View {
             actionButton
         }
         .padding(.horizontal, Theme.Spacing.lg)
+        .sheet(item: $reportTarget) { review in
+            ReportReviewSheet(review: review, store: store) {
+                toast.show("Thanks. We'll look at this review within 24 hours.", icon: Icons.flag, duration: 3)
+            }
+            .presentationDetents([.height(460), .large])
+            .presentationDragIndicator(.visible)
+        }
+        .alert("Block this user?", isPresented: isBlockAlertPresented, presenting: blockTarget) { review in
+            Button("Block", role: .destructive) { block(review) }
+            Button("Cancel", role: .cancel) {}
+        } message: { review in
+            Text("You won't see reviews from \(review.authorName) any more. You can unblock them in Profile → Blocked Users.")
+        }
+        .alert("Sign in required", isPresented: $showSignInNotice) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Sign in to report a review or block its author.")
+        }
+    }
+
+    private var isBlockAlertPresented: Binding<Bool> {
+        Binding(
+            get: { blockTarget != nil },
+            set: { if !$0 { blockTarget = nil } }
+        )
+    }
+
+    private func moderate(_ action: () -> Void) {
+        if user.isLoggedIn { action() } else { showSignInNotice = true }
+    }
+
+    private func block(_ review: ReviewModel) {
+        Task {
+            if await store.blockAuthor(of: review) {
+                toast.show("Blocked. You won't see their reviews any more.", icon: Icons.blocked, duration: 3)
+            } else if let message = store.errorMessage {
+                toast.show(message, icon: Icons.warning, duration: 3)
+            }
+        }
     }
 
     // MARK: - Nobody has reviewed it yet
@@ -79,13 +123,15 @@ struct ReviewsSection: View {
     private var reviewList: some View {
         VStack(spacing: Theme.Spacing.sm) {
             if let mine = store.myReview {
-                ReviewRow(review: mine, isHidden: store.myReviewHidden) {
-                    showWriteSheet = true
-                }
+                ReviewRow(review: mine, isHidden: store.myReviewHidden, onEdit: { showWriteSheet = true })
             }
 
             ForEach(store.othersReviews) { review in
-                ReviewRow(review: review, isHidden: false, onEdit: nil)
+                ReviewRow(
+                    review: review,
+                    onReport: { moderate { reportTarget = review } },
+                    onBlock: { moderate { blockTarget = review } }
+                )
             }
         }
     }
@@ -133,6 +179,8 @@ struct ReviewRow: View {
     let review: ReviewModel
     var isHidden: Bool = false
     var onEdit: (() -> Void)?
+    var onReport: (() -> Void)?
+    var onBlock: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -176,6 +224,26 @@ struct ReviewRow: View {
                     }
                     .buttonStyle(.pressable)
                     .accessibilityLabel("Edit your review")
+                }
+
+                if let onReport, let onBlock {
+                    Menu {
+                        Button(action: onReport) {
+                            Label("Report review", systemImage: Icons.flag)
+                        }
+                        Button(role: .destructive, action: onBlock) {
+                            Label("Block user", systemImage: Icons.blocked)
+                        }
+                    } label: {
+                        Image(systemName: Icons.more)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.textTertiary)
+                            .frame(width: 26, height: 26)
+                            .background(Theme.surfaceAlt, in: Circle())
+                            .frame(width: Theme.Size.minimumTapTarget, height: Theme.Size.minimumTapTarget, alignment: .trailing)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("Report or block")
                 }
             }
 

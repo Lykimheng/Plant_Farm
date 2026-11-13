@@ -34,6 +34,24 @@ class ReviewResource extends Resource
         return false;   // reviews are authored by customers in the app
     }
 
+    /** Reported reviews that are still showing in the app. */
+    public static function getNavigationBadge(): ?string
+    {
+        $reported = Review::visible()->has('reports')->count();
+
+        return $reported > 0 ? (string) $reported : null;
+    }
+
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'danger';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'Reported by customers';
+    }
+
     public static function getRelations(): array
     {
         return [
