@@ -84,22 +84,20 @@ curl http://localhost:8001/api/plants
 
 ### 5. Point the iOS app at your machine
 
-Find your Mac's LAN IP:
+The address is set in [`PP/Frontend/Core/Networking/Endpoint.swift`](PP/Frontend/Core/Networking/Endpoint.swift):
+
+- **Simulator:** `http://127.0.0.1:8001`
+- **Physical iPhone:** `http://MacBook-Pro-16inch.local:8001`, the Mac's name on the local network, which stays the same when its IP changes
+
+On a different Mac, put that Mac's name there instead. This prints it:
 
 ```bash
-ipconfig getifaddr en0
+echo "$(scutil --get LocalHostName).local"
 ```
 
-Open [`PP/Frontend/Core/Networking/Endpoint.swift`](PP/Frontend/Core/Networking/Endpoint.swift) and set the
-fallback host:
-
-```swift
-return URL(string: "http://<YOUR_LOCAL_IP>:8001")!
-```
-
-You can also override it at launch without editing code — handy when switching
-between the simulator and a device. In Xcode, *Product → Scheme → Edit Scheme →
-Run → Arguments*, add:
+You can also override the address at launch without editing code, for example to use an IP
+(`ipconfig getifaddr en0`) on a network where the name doesn't work. In Xcode, *Product → Scheme →
+Edit Scheme → Run → Arguments*, add:
 
 ```
 -APIBaseURL http://<YOUR_LOCAL_IP>:8001
@@ -107,7 +105,7 @@ Run → Arguments*, add:
 
 (or set an `API_BASE_URL` environment variable to the same value).
 
-> Your device/simulator must be on the **same Wi-Fi network** as your Mac.
+> A physical iPhone must be on the **same Wi-Fi network** as your Mac.
 
 ### 6. Run the iOS app
 

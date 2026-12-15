@@ -22,7 +22,11 @@ nonisolated enum API {
         if let override, let url = URL(string: override) {
             return url
         }
-        return URL(string: "http://172.20.10.13:8001")! //MARK: Machin IP here
+        #if targetEnvironment(simulator)
+        return URL(string: "http://127.0.0.1:8001")!
+        #else
+        return URL(string: "http://MacBook-Pro-16inch.local:8001")!
+        #endif
     }()
 
     static var apiURL: URL { baseURL.appendingPathComponent("api") }
