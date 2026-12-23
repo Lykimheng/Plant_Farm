@@ -117,7 +117,8 @@ final class OrdersStore: ObservableObject {
             NotificationModel(
                 title: "Order Placed",
                 message: "Your order #\(orderNumber) is pending confirmation.",
-                type: .orderPlaced
+                type: .orderPlaced,
+                orderNumber: orderNumber
             )
         )
         return order
@@ -158,7 +159,8 @@ final class OrdersStore: ObservableObject {
                 NotificationModel(
                     title: "Payment Received",
                     message: "We received your payment for order #\(order.orderNumber).",
-                    type: .paymentReceived
+                    type: .paymentReceived,
+                    orderNumber: order.orderNumber
                 )
             )
         }
@@ -175,7 +177,8 @@ final class OrdersStore: ObservableObject {
             NotificationModel(
                 title: "Order Cancelled",
                 message: "You cancelled order #\(order.orderNumber).",
-                type: .orderCancelled
+                type: .orderCancelled,
+                orderNumber: order.orderNumber
             )
         )
     }

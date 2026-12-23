@@ -41,6 +41,7 @@ struct HomeHeader: View {
         }
         .sheet(isPresented: $showNotifications) {
             NavigationStack { NotificationsView() }
+                .toast(center: toast)
         }
         .task(id: user.id) {
             await notifications.load(userId: user.id)

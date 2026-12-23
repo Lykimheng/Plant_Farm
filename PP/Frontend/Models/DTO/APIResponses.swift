@@ -375,11 +375,13 @@ nonisolated struct NotificationDTO: Decodable {
     let type: String
     let isRead: Int
     let createdAt: String?
+    let orderNumber: String?
 
     enum CodingKeys: String, CodingKey {
         case id, title, message, type
         case isRead = "is_read"
         case createdAt = "created_at"
+        case orderNumber = "order_number"
     }
 
     var notification: NotificationModel {
@@ -389,7 +391,8 @@ nonisolated struct NotificationDTO: Decodable {
             message: message,
             date: OrderDateFormat.parse(createdAt),
             type: NotificationModel.NotificationType(apiValue: type),
-            isRead: isRead == 1
+            isRead: isRead == 1,
+            orderNumber: orderNumber
         )
     }
 }

@@ -60,10 +60,11 @@ class OrderObserver
     {
         // the order owns the user id — never trust a client-supplied one
         $notification = AppNotification::create([
-            'user_id' => $order->user_id,
-            'title'   => $title,
-            'message' => __($message, ['number' => $order->order_number], 'en'),
-            'type'    => $type,
+            'user_id'  => $order->user_id,
+            'order_id' => $order->id,
+            'title'    => $title,
+            'message'  => __($message, ['number' => $order->order_number], 'en'),
+            'type'     => $type,
         ]);
 
         // only once the order is saved for good, and a problem here never undoes that

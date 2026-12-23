@@ -9,8 +9,10 @@ import SwiftUI
 
 struct NotificationsView: View {
     @EnvironmentObject private var notifications: NotificationsStore
+    @EnvironmentObject private var orders: OrdersStore
     @EnvironmentObject private var user: UserStore
     @Environment(\.dismiss) private var dismiss
+    @State private var opened: NotificationModel?
 
     var body: some View {
         Group {
@@ -24,7 +26,7 @@ struct NotificationsView: View {
                     title: "Couldn't load your notifications",
                     message: problem,
                     actionTitle: "Try again",
-                    action: { Task { await notifications.load(userId: user.id) } }
+                    action: { Task { await load() } }
                 )
                 .frame(maxHeight: .infinity)
             } else if notifications.isEmpty {
@@ -38,21 +40,24 @@ struct NotificationsView: View {
                 ScrollView {
                     LazyVStack(spacing: Theme.Spacing.md) {
                         ForEach(notifications.notifications) { notification in
-                            NotificationCard(notification: notification)
-                                .onTapGesture {
-                                    Task { await notifications.markAsRead(notification) }
-                                }
+                            Button {
+                                open(notification)
+                            } label: {
+                                NotificationCard(notification: notification)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                     .padding(Theme.Spacing.lg)
                     .readableWidth()
                 }
-                .refreshable { await notifications.load(userId: user.id) }
+                .refreshable { await load() }
             }
         }
         .background(Theme.background)
         .navigationTitle("Notifications")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $opened) { NotificationOrder(number: $0.orderNumber) }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button("Done") { dismiss() }
@@ -74,7 +79,34 @@ struct NotificationsView: View {
                 .disabled(notifications.isEmpty)
             }
         }
-        .task { await notifications.load(userId: user.id) }
+        .task { await load() }
+    }
+
+    // the orders too, so the one that gets tapped has its latest status
+    private func load() async {
+        async let ordersLoaded: Void = orders.load(userId: user.id)
+        await notifications.load(userId: user.id)
+        await ordersLoaded
+    }
+
+    private func open(_ notification: NotificationModel) {
+        opened = notification
+        Task { await notifications.markAsRead(notification) }
+    }
+}
+
+private struct NotificationOrder: View {
+    let number: String?
+
+    @EnvironmentObject private var orders: OrdersStore
+
+    var body: some View {
+        if let number, let order = orders.order(withNumber: number) {
+            OrderDetailView(order: order)
+        } else {
+            // still loading, or an older notification that doesn't say which order it is about
+            MyOrdersView()
+        }
     }
 }
 
@@ -82,6 +114,7 @@ struct NotificationsView: View {
     NavigationStack {
         NotificationsView()
             .environmentObject(NotificationsStore())
+            .environmentObject(OrdersStore())
             .environmentObject(UserStore())
     }
 }

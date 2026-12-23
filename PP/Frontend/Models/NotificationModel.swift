@@ -15,6 +15,7 @@ nonisolated struct NotificationModel: Identifiable, Hashable {
     var date: Date = Date()
     let type: NotificationType
     var isRead: Bool = false
+    var orderNumber: String?
     enum NotificationType: String {
         case orderPlaced
         case orderConfirmed

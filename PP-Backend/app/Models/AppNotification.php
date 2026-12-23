@@ -13,7 +13,7 @@ class AppNotification extends Model
     protected $table = 'notifications';
 
     protected $fillable = [
-        'user_id', 'title', 'message', 'type', 'is_read',
+        'user_id', 'order_id', 'title', 'message', 'type', 'is_read',
     ];
 
     public $timestamps = false;
@@ -24,5 +24,10 @@ class AppNotification extends Model
             'user_id' => 'integer',
             'is_read' => 'boolean',
         ];
+    }
+
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
     }
 }

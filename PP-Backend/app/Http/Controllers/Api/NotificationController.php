@@ -11,16 +11,18 @@ class NotificationController extends Controller
     public function index(Request $request)
     {
         $notifications = $request->user()->appNotifications()
+            ->with('order:id,order_number')
             ->orderByDesc('created_at')
             ->get()
             ->map(fn (AppNotification $n) => [
-                'id'         => (int) $n->id,
-                'user_id'    => (int) $n->user_id,
-                'title'      => $n->title,
-                'message'    => $n->message,
-                'type'       => $n->type,
-                'is_read'    => $n->is_read ? 1 : 0,
-                'created_at' => $n->getRawOriginal('created_at'),
+                'id'           => (int) $n->id,
+                'user_id'      => (int) $n->user_id,
+                'order_number' => $n->order?->order_number,
+                'title'        => $n->title,
+                'message'      => $n->message,
+                'type'         => $n->type,
+                'is_read'      => $n->is_read ? 1 : 0,
+                'created_at'   => $n->getRawOriginal('created_at'),
             ]);
 
         return response()->json([
