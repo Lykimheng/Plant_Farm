@@ -43,6 +43,12 @@ final class LanguageManager: ObservableObject {
     }
 
     var locale: Locale { language.locale }
+
+    /// The language the app shows its texts in: "en" or "km".
+    var code: String {
+        let shown = language == .system ? Bundle.main.preferredLocalizations.first : locale.identifier
+        return shown == "km" ? "km" : "en"
+    }
 }
 
 nonisolated extension LocalizedStringResource {

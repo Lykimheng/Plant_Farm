@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PlantController;
+use App\Http\Controllers\Api\PushDeviceController;
 use App\Http\Controllers\Api\ReviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -79,4 +80,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('notifications', [NotificationController::class, 'index']);
     Route::put('notifications', [NotificationController::class, 'markRead']);
     Route::delete('notifications', [NotificationController::class, 'destroy']);
+
+    // push notifications for the phone that asks; signing out turns them off again
+    Route::put('push_device', [PushDeviceController::class, 'update']);
+    Route::delete('push_device', [PushDeviceController::class, 'destroy']);
 });

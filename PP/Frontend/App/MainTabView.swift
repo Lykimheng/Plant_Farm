@@ -8,11 +8,14 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @EnvironmentObject private var user: UserStore
     @EnvironmentObject private var cart: CartStore
+    @EnvironmentObject private var orders: OrdersStore
     @EnvironmentObject private var catalog: PlantsStore
     @EnvironmentObject private var toast: ToastCenter
     @EnvironmentObject private var location: LocationManager
     @EnvironmentObject private var router: AppRouter
+    @EnvironmentObject private var push: PushNotifications
 
     private var tabSelection: Binding<AppTab> {
         Binding(
@@ -55,6 +58,23 @@ struct MainTabView: View {
         .tint(Theme.brand)
         .toast(center: toast)
         .task { location.requestPermissionIfNeeded() }
+        .task(id: user.isLoggedIn ? push.tappedOrder : nil) { await openTappedOrder() }
+    }
+
+    private func openTappedOrder() async {
+        guard user.isLoggedIn, let number = push.tappedOrder else { return }
+
+        // a known order opens at once and updates by itself: arriving news and opening the app reload them all
+        if orders.order(withNumber: number) == nil { await orders.load(userId: user.id) }
+        guard push.tappedOrder == number else { return }
+        push.tappedOrder = nil
+
+        await router.clearScreen()
+        if let order = orders.order(withNumber: number) {
+            router.open(order)
+        } else if let problem = orders.errorMessage {
+            toast.show(problem, icon: Icons.warning)
+        }
     }
 
     @ViewBuilder
@@ -68,6 +88,7 @@ struct MainTabView: View {
                 onPaid: { router.replaceTop(with: .orderPlaced($0)) },
                 onLater: {
                     router.cartPath = [.orderDetail(order)]
+                    push.askAfterOrder()
                     toast.show("Your order is saved. You can pay for it any time from My Orders.", duration: 3)
                 }
             )
@@ -93,4 +114,5 @@ struct MainTabView: View {
         .environmentObject(ThemeManager())
         .environmentObject(AppRouter())
         .environmentObject(ScanHistoryStore())
+        .environmentObject(PushNotifications())
 }

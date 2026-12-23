@@ -44,4 +44,11 @@ return [
         'lifetime' => (int) env('PAYWAY_LIFETIME', 15),
     ],
 
+    // push notifications to the iPhone app; without both ids nothing is sent
+    'apns' => [
+        'key_id' => env('APNS_KEY_ID'),
+        'team_id' => env('APNS_TEAM_ID'),
+        'bundle_id' => env('APNS_BUNDLE_ID', 'com.lykimheng.plantfarm'),
+    ],
+
 ];

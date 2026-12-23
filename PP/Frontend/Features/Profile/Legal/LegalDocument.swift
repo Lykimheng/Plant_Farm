@@ -38,7 +38,7 @@ struct LegalDocument: Identifiable {
             ),
             Section(
                 heading: "Information that stays on your device",
-                body: "Photos you take or choose for plant identification are analysed on your device and are never uploaded. Your scan history, cart, wishlist and app settings are kept on your device only."
+                body: "Photos you take or choose for plant identification are analysed on your device and are never uploaded. Your scan history, cart, wishlist and app settings are kept on your device only, except for your language if you allow notifications."
             ),
             Section(
                 heading: "Location, camera and photos",
@@ -53,12 +53,16 @@ struct LegalDocument: Identifiable {
                 body: "Online payments are processed by ABA Bank through ABA PayWay. Card details are entered on ABA's secure page and go directly to ABA; Plant Farm never sees or stores them. To take a payment we send ABA your name, email address, the items in the order and the amount."
             ),
             Section(
+                heading: "Notifications",
+                body: "If you allow notifications, we store a code that Apple gives your phone and the language you use in the app, so we can tell you when something happens with your order. These messages go through Apple and contain your order number and what happened, but not your name, your address or what you bought. We delete the code when you log out or delete your account, or the next time you open the app after turning notifications off in Settings."
+            ),
+            Section(
                 heading: "How we use your information",
                 body: "We use your information to run your account, deliver your orders, show your reviews, send you updates about your orders and answer your questions. We don't sell your information, show ads or track you across other apps and websites."
             ),
             Section(
                 heading: "Who can see it",
-                body: "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery details so they can fulfil them, and a driver can see what they need to bring you an order. Apart from ABA Bank for payments and the map services above, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does."
+                body: "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery details so they can fulfil them, and a driver can see what they need to bring you an order. Apart from ABA Bank for payments, Apple for notifications and the map services above, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does."
             ),
             Section(
                 heading: "Keeping and deleting your information",

@@ -12,6 +12,7 @@ struct OrderSuccessView: View {
 
     @EnvironmentObject private var user: UserStore
     @EnvironmentObject private var router: AppRouter
+    @EnvironmentObject private var push: PushNotifications
 
     @State private var animateCheck = false
     @State private var animateContent = false
@@ -58,6 +59,8 @@ struct OrderSuccessView: View {
             withAnimation(.easeOut(duration: 0.45).delay(0.4)) {
                 animateContent = true
             }
+            try? await Task.sleep(for: .seconds(1.2))
+            push.askAfterOrder()
         }
     }
 
@@ -175,5 +178,6 @@ struct OrderSuccessView: View {
         .environmentObject(UserStore())
         .environmentObject(LocationManager())
         .environmentObject(AppRouter())
+        .environmentObject(PushNotifications())
     }
 }

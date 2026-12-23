@@ -303,9 +303,9 @@ and saves the location only if they confirm it. Without a location, the
 driver's map buttons search for the typed address.
 
 The dashboard and the portal show times in `SHOP_TIMEZONE` (`Asia/Phnom_Penh`).
-The customer sees the driver's first name, the times and the photo in the app,
-but there are no push notifications yet: news about an order only shows once
-they open the app.
+The customer sees the driver's first name, the times and the photo in the app.
+Until [push notifications](#push-notifications) are switched on, news about an
+order only shows once they open it.
 
 ## Where data lives
 
@@ -372,6 +372,7 @@ and signs out when the server answers 401. After pulling this change run
 | `POST` | `/orders/{id}/payment/cancel` | token | Close the open PayWay transaction; the order stays unpaid |
 | `POST` | `/payway/callback` | | PayWay's pushback; the server re-checks the transaction with PayWay |
 | `GET` `PUT` `DELETE` | `/notifications` | token | Notifications, mark read, clear |
+| `PUT` `DELETE` | `/push_device` | token | Turn push notifications on for this phone (`token` from Apple, `environment`: `sandbox` or `production`, `language`: `en` or `km`) / off |
 
 Customers can only cancel a pending order; every other status change is made
 by an admin in the dashboard or a driver in the portal. The old `<name>.php` aliases were removed — those
@@ -473,6 +474,53 @@ transaction first. A paid order can no longer be cancelled from the app.
 Sandbox test cards are on PayWay's
 [resources page](https://developer.payway.com.kh/resources-3305682f0.md).
 
+## Push notifications
+
+When an order is placed, confirmed, on its way, delivered, paid, rejected or
+cancelled, the news also appears on the customer's lock screen, in the language
+they use in the app. Tapping it opens the order. Drivers don't get any, because
+their portal is a web page.
+
+This needs a paid [Apple Developer Program](https://developer.apple.com/programs/)
+membership. Until it's switched on, nothing is sent and the app never asks about
+notifications.
+
+1. In Xcode, open the **PP** target → **Signing & Capabilities**, choose the paid
+   team, then **+ Capability → Push Notifications**.
+2. On [developer.apple.com](https://developer.apple.com/account/resources/authkeys/list),
+   under **Certificates, Identifiers & Profiles → Keys**, create a key with
+   **Apple Push Notifications service (APNs)** and the environment **Sandbox &
+   Production**, so it works for builds from Xcode and from the App Store. The
+   file can only be downloaded once, so keep a copy somewhere safe.
+3. Put the file (`AuthKey_<key id>.p8`) in `PP-Backend/storage/app/private/`,
+   which git ignores, and both ids in `PP-Backend/.env`:
+
+   ```
+   APNS_KEY_ID=<the 10 characters in the file's name>
+   APNS_TEAM_ID=<Team ID, under Membership details>
+   ```
+4. Run `php artisan migrate` once (adds the `push_devices` table), and keep this
+   running next to the server. It does the sending:
+
+   ```bash
+   php artisan queue:work
+   ```
+
+   Restart it after changing code or `.env`. If you'd rather not run it, set
+   `QUEUE_CONNECTION=background` in `.env`: pushes then go out without it, but
+   aren't tried again when Apple's server has a problem.
+
+If nothing arrives, `storage/logs/laravel.log` says why.
+
+**How it works.** The app asks for permission right after an order, not at
+launch, and sends the server the token Apple gave the phone. `push_devices` has
+one row per signed-in phone. It goes when the customer logs out, changes the
+password on another phone, deletes the account or turns notifications off, and
+when Apple says the app is gone. The wording is in
+[`OrderObserver.php`](PP-Backend/app/Observers/OrderObserver.php) and the Khmer
+in [`lang/km.json`](PP-Backend/lang/km.json); a sentence that isn't there arrives
+in English.
+
 ## Project Structure
 
 ```
@@ -499,13 +547,14 @@ Plant_Farm/
 │       │   ├── MyPlants/        # Personal plant tracker
 │       │   ├── Scan/            # Camera capture, Core ML plant identification, results
 │       │   └── Profile/         # Account, orders, wishlist, notifications
-│       └── Platform/        # Camera, photo library, location, MapKit wrappers
+│       └── Platform/        # Camera, photo library, location, push notifications, MapKit wrappers
 └── PP-Backend/              # Laravel API + Filament admin + driver portal
     ├── app/
     │   ├── Http/Controllers/Api/   # API endpoints
+    │   ├── Jobs/                   # Push notifications, sent by the queue worker
     │   ├── Models/                 # Eloquent models
     │   ├── Observers/              # Order → notification rules
-    │   ├── Services/               # ABA PayWay payments, deliveries
+    │   ├── Services/               # ABA PayWay payments, deliveries, Apple's push server
     │   ├── Filament/Resources/     # Admin dashboard
     │   └── Filament/Driver/        # Driver portal
     ├── database/migrations/

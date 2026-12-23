@@ -57,4 +57,23 @@ final class AppRouter: ObservableObject {
         if !cartPath.isEmpty { cartPath.removeLast() }
         cartPath.append(route)
     }
+
+    /// From a tapped notification. A checkout that was open stays underneath.
+    func open(_ order: OrderModel) {
+        if case .orderDetail = cartPath.last { cartPath.removeLast() }
+        cartPath.append(.orderDetail(order))
+        selectedTab = .cart
+    }
+
+    /// Closes the keyboard, sheets and alerts. They belong to the views that opened them, so only UIKit can close them all.
+    /// Wait for this before opening a page: one that appears while an alert is closing stays blank.
+    func clearScreen() async {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            scene.keyWindow?.endEditing(true)
+            guard let root = scene.keyWindow?.rootViewController, root.presentedViewController != nil else { continue }
+            await withCheckedContinuation { closed in
+                root.dismiss(animated: true) { closed.resume() }
+            }
+        }
+    }
 }

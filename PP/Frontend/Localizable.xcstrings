@@ -2278,6 +2278,16 @@
         }
       }
     },
+    "If you allow notifications, we store a code that Apple gives your phone and the language you use in the app, so we can tell you when something happens with your order. These messages go through Apple and contain your order number and what happened, but not your name, your address or what you bought. We delete the code when you log out or delete your account, or the next time you open the app after turning notifications off in Settings." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ប្រសិនបើអ្នកអនុញ្ញាតការជូនដំណឹង យើងរក្សាទុកលេខកូដដែល Apple ផ្តល់ឱ្យទូរស័ព្ទរបស់អ្នក និងភាសាដែលអ្នកប្រើក្នុងកម្មវិធី ដើម្បីប្រាប់អ្នកនៅពេលមានព័ត៌មានថ្មីអំពីការបញ្ជាទិញរបស់អ្នក។ សារទាំងនេះឆ្លងកាត់ Apple ហើយមានលេខការបញ្ជាទិញ និងអ្វីដែលបានកើតឡើង ប៉ុន្តែមិនមានឈ្មោះ អាសយដ្ឋាន ឬអ្វីដែលអ្នកបានទិញឡើយ។ យើងលុបលេខកូដនេះ នៅពេលអ្នកចាកចេញ ឬលុបគណនីរបស់អ្នក ឬនៅពេលអ្នកបើកកម្មវិធីលើកក្រោយ បន្ទាប់ពីបិទការជូនដំណឹងក្នុងការកំណត់។"
+          }
+        }
+      }
+    },
     "In our shop" : {
       "localizations" : {
         "km" : {
@@ -3718,12 +3728,12 @@
         }
       }
     },
-    "Photos you take or choose for plant identification are analysed on your device and are never uploaded. Your scan history, cart, wishlist and app settings are kept on your device only." : {
+    "Photos you take or choose for plant identification are analysed on your device and are never uploaded. Your scan history, cart, wishlist and app settings are kept on your device only, except for your language if you allow notifications." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "រូបថតដែលអ្នកថត ឬជ្រើសរើសសម្រាប់កំណត់ប្រភេទរុក្ខជាតិ ត្រូវបានវិភាគនៅលើឧបករណ៍របស់អ្នក ហើយមិនដែលត្រូវបានបង្ហោះឡើងទេ។ ប្រវត្តិស្កេន កន្ត្រក បញ្ជីចំណូលចិត្ត និងការកំណត់កម្មវិធីរបស់អ្នក ត្រូវបានរក្សាទុកតែនៅលើឧបករណ៍របស់អ្នកប៉ុណ្ណោះ។​"
+            "state" : "needs_review",
+            "value" : "រូបថតដែលអ្នកថត ឬជ្រើសរើសសម្រាប់កំណត់ប្រភេទរុក្ខជាតិ ត្រូវបានវិភាគនៅលើឧបករណ៍របស់អ្នក ហើយមិនដែលត្រូវបានបង្ហោះឡើងទេ។ ប្រវត្តិស្កេន កន្ត្រក បញ្ជីចំណូលចិត្ត និងការកំណត់កម្មវិធីរបស់អ្នក ត្រូវបានរក្សាទុកតែនៅលើឧបករណ៍របស់អ្នកប៉ុណ្ណោះ លើកលែងតែភាសារបស់អ្នក ប្រសិនបើអ្នកអនុញ្ញាតការជូនដំណឹង។"
           }
         }
       }
@@ -5965,12 +5975,12 @@
         }
       }
     },
-    "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery details so they can fulfil them, and a driver can see what they need to bring you an order. Apart from ABA Bank for payments and the map services above, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does." : {
+    "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery details so they can fulfil them, and a driver can see what they need to bring you an order. Apart from ABA Bank for payments, Apple for notifications and the map services above, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ឈ្មោះ រូបប្រវត្តិរូប និងការវាយតម្លៃរបស់អ្នក អាចមើលឃើញដោយអ្នកផ្សេងទៀតដែលប្រើកម្មវិធីនេះ។ បុគ្គលិកហាងអាចមើលឃើញការបញ្ជាទិញ និងព័ត៌មានដឹកជញ្ជូនរបស់អ្នក ដើម្បីរៀបចំដឹកជញ្ជូន ហើយអ្នកដឹកជញ្ជូនអាចមើលឃើញអ្វីដែលពួកគេត្រូវការ ដើម្បីនាំការបញ្ជាទិញមកឱ្យអ្នក។ ក្រៅពីធនាគារ ABA សម្រាប់ការទូទាត់ និងសេវាកម្មផែនទីខាងលើ យើងមិនចែករំលែកព័ត៌មានរបស់អ្នកជាមួយនរណាឡើយ លើកលែងតែច្បាប់តម្រូវ ហើយយើងធ្វើការតែជាមួយដៃគូដែលការពារព័ត៌មាននោះ យ៉ាងហោចណាស់ស្មើនឹងគោលការណ៍នេះ។"
+            "value" : "ឈ្មោះ រូបប្រវត្តិរូប និងការវាយតម្លៃរបស់អ្នក អាចមើលឃើញដោយអ្នកផ្សេងទៀតដែលប្រើកម្មវិធីនេះ។ បុគ្គលិកហាងអាចមើលឃើញការបញ្ជាទិញ និងព័ត៌មានដឹកជញ្ជូនរបស់អ្នក ដើម្បីរៀបចំដឹកជញ្ជូន ហើយអ្នកដឹកជញ្ជូនអាចមើលឃើញអ្វីដែលពួកគេត្រូវការ ដើម្បីនាំការបញ្ជាទិញមកឱ្យអ្នក។ ក្រៅពីធនាគារ ABA សម្រាប់ការទូទាត់ Apple សម្រាប់ការជូនដំណឹង និងសេវាកម្មផែនទីខាងលើ យើងមិនចែករំលែកព័ត៌មានរបស់អ្នកជាមួយនរណាឡើយ លើកលែងតែច្បាប់តម្រូវ ហើយយើងធ្វើការតែជាមួយដៃគូដែលការពារព័ត៌មាននោះ យ៉ាងហោចណាស់ស្មើនឹងគោលការណ៍នេះ។"
           }
         }
       }

@@ -15,6 +15,8 @@ struct RootView: View {
     @EnvironmentObject private var myPlants: MyPlantsStore
     @EnvironmentObject private var notifications: NotificationsStore
     @EnvironmentObject private var catalog: PlantsStore
+    @EnvironmentObject private var language: LanguageManager
+    @EnvironmentObject private var push: PushNotifications
     @Environment(\.scenePhase) private var scenePhase
 
     private enum Phase { case launching, ready }
@@ -51,8 +53,13 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, scenePhase in
             // the shop or a driver may have moved an order along in the meantime
-            if scenePhase == .active { reloadOrders() }
+            if scenePhase == .active {
+                reloadOrders()
+                Task { await updatePush() }
+            }
         }
+        .onChange(of: push.arrivals) { reloadOrders() }
+        .task(id: user.isLoggedIn ? language.code : nil) { await updatePush() }
         .alert("Account deleted", isPresented: $user.didDeleteAccount) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -79,7 +86,13 @@ struct RootView: View {
         Task { await notifications.load(userId: user.id) }
     }
 
+    private func updatePush() async {
+        guard user.isLoggedIn else { return }
+        await push.update(language: language.code)
+    }
+
     private func signOutCleanup() {
+        push.signOut()
         cart.clear()
         wishlist.clear()
         orders.clearLocally()

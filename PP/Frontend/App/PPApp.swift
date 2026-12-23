@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct PPApp: App {
+    @UIApplicationDelegateAdaptor private var push: PushNotifications
     @StateObject private var user = UserStore()
     @StateObject private var cart = CartStore()
     @StateObject private var wishlist = WishlistStore()
@@ -39,6 +40,7 @@ struct PPApp: App {
                 .environmentObject(router)
                 .environmentObject(language)
                 .environmentObject(scanHistory)
+                .environmentObject(push)
                 .environment(\.locale, language.locale)
                 .preferredColorScheme(theme.colorScheme)
                 .task {

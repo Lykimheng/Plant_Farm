@@ -57,6 +57,7 @@ nonisolated enum API {
         static func payment(_ orderId: Int) -> String { "orders/\(orderId)/payment" }
         static func cancelPayment(_ orderId: Int) -> String { "orders/\(orderId)/payment/cancel" }
         static let notifications = "notifications"
+        static let pushDevice = "push_device"
     }
 
     // MARK: - Static assets served by the backend

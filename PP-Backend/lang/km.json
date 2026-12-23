@@ -1,0 +1,16 @@
+{
+    "Order Placed": "បានបញ្ជាទិញ",
+    "Your order #:number is pending confirmation.": "ការបញ្ជាទិញ #:number របស់អ្នកកំពុងរង់ចាំការបញ្ជាក់។",
+    "Order Confirmed": "ការបញ្ជាទិញត្រូវបានបញ្ជាក់",
+    "Your order has been confirmed!": "ការបញ្ជាទិញរបស់អ្នកត្រូវបានបញ្ជាក់ហើយ!",
+    "Order on the Way": "ការបញ្ជាទិញកំពុងធ្វើដំណើរ",
+    "Your order is on the way!": "ការបញ្ជាទិញរបស់អ្នកកំពុងធ្វើដំណើរមកហើយ!",
+    "Order Delivered": "ការបញ្ជាទិញត្រូវបានដឹកដល់",
+    "Your order has been delivered!": "ការបញ្ជាទិញរបស់អ្នកត្រូវបានដឹកជញ្ជូនរួចរាល់ហើយ!",
+    "Payment Received": "បានទទួលការទូទាត់",
+    "We received your payment for order #:number.": "យើងបានទទួលការទូទាត់របស់អ្នកសម្រាប់ការបញ្ជាទិញ #:number។",
+    "Order Rejected": "ការបញ្ជាទិញត្រូវបានបដិសេធ",
+    "Sorry, your order was rejected.": "សូមអភ័យទោស ការបញ្ជាទិញរបស់អ្នកត្រូវបានបដិសេធ។",
+    "Order Cancelled": "ការបញ្ជាទិញត្រូវបានលុបចោល",
+    "Your order has been cancelled.": "ការបញ្ជាទិញរបស់អ្នកត្រូវបានលុបចោល។"
+}

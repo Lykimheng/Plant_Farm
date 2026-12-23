@@ -146,3 +146,9 @@ nonisolated struct DeleteReviewRequest: Encodable {
 nonisolated struct ReportReviewRequest: Encodable {
     let reason: String
 }
+
+nonisolated struct PushDeviceRequest: Encodable, Equatable {
+    let token: String
+    let environment: String
+    let language: String
+}
