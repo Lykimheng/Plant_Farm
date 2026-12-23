@@ -14,6 +14,7 @@ final class OrdersStore: ObservableObject {
     @Published private(set) var orders: [OrderModel] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: LocalizedStringResource?
+    @Published private(set) var loadError: LocalizedStringResource?
 
     private let client: APIClient
     private weak var notifications: NotificationsStore?
@@ -37,6 +38,7 @@ final class OrdersStore: ObservableObject {
 
     func clearLocally() {
         orders.removeAll()
+        loadError = nil
     }
 
     // MARK: - Server
@@ -51,8 +53,10 @@ final class OrdersStore: ObservableObject {
             let response: OrdersResponse = try await Task { try await client.get(API.Path.orders) }.value
             orders = response.orders.map(\.order)
             errorMessage = nil
+            loadError = nil
         } catch {
             errorMessage = error.userMessage
+            loadError = error.userMessage
             AppLog.network("load orders", error)
         }
     }

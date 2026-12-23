@@ -62,7 +62,11 @@ struct MyPlantsView: View {
         }
         .refreshable { await myPlants.load(userId: user.id) }
         .overlay(alignment: .bottomTrailing) { addButton }
-        .sheet(isPresented: $showAddPlant) {
+        .sheet(
+            isPresented: $showAddPlant,
+            // if the list couldn't be loaded before, it would show only the new plant
+            onDismiss: { Task { await myPlants.loadIfNeeded(userId: user.id) } }
+        ) {
             AddMyPlantView()
         }
         .task { await myPlants.loadIfNeeded(userId: user.id) }
@@ -73,6 +77,14 @@ struct MyPlantsView: View {
         if myPlants.isLoading && myPlants.isEmpty {
             SkeletonList(count: 2, height: 240)
                 .padding(.horizontal, Theme.Spacing.lg)
+        } else if myPlants.isEmpty, let problem = myPlants.loadError {
+            EmptyStateView(
+                icon: "wifi.exclamationmark",
+                title: "Couldn't load your plants",
+                message: problem,
+                actionTitle: "Try again",
+                action: { Task { await myPlants.load(userId: user.id) } }
+            )
         } else if myPlants.isEmpty {
             EmptyStateView(
                 icon: Icons.leaf,

@@ -1278,6 +1278,36 @@
         }
       }
     },
+    "Couldn't load your notifications" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនអាចផ្ទុកការជូនដំណឹងរបស់អ្នកបានទេ"
+          }
+        }
+      }
+    },
+    "Couldn't load your orders" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនអាចផ្ទុកការបញ្ជាទិញរបស់អ្នកបានទេ"
+          }
+        }
+      }
+    },
+    "Couldn't load your plants" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនអាចផ្ទុករុក្ខជាតិរបស់អ្នកបានទេ"
+          }
+        }
+      }
+    },
     "Couldn't save the KHQR code. Please try again." : {
       "localizations" : {
         "km" : {
@@ -4932,6 +4962,18 @@
         }
       }
     },
+    "That request couldn't be completed. Please check your details and try again." : {
+      "comment" : "Set by APIClient; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សំណើនោះមិនអាចបញ្ចប់បានទេ។ សូមពិនិត្យព័ត៌មានរបស់អ្នក ហើយព្យាយាមម្ដងទៀត។"
+          }
+        }
+      }
+    },
     "The app, its design and its content belong to Plant Farm. You may use them for your own personal, non-commercial purposes." : {
       "localizations" : {
         "km" : {
@@ -5010,6 +5052,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ពេលវេលាទូទាត់បានផុតកំណត់។ ការបញ្ជាទិញរបស់អ្នកត្រូវបានរក្សាទុក ប៉ុន្តែមិនទាន់បានបង់ប្រាក់ទេ។ ចុច ព្យាយាមម្ដងទៀត ដើម្បីទទួលបានកូដថ្មី។"
+          }
+        }
+      }
+    },
+    "The server ran into a problem. Please try again in a moment." : {
+      "comment" : "Set by APIClient; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ម៉ាស៊ីនមេជួបបញ្ហា។ សូមព្យាយាមម្ដងទៀតក្នុងពេលបន្តិចទៀត។"
           }
         }
       }

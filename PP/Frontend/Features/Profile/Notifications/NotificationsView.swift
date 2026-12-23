@@ -17,6 +17,16 @@ struct NotificationsView: View {
             if notifications.isLoading && notifications.isEmpty {
                 SkeletonList(count: 4, height: 78)
                     .padding(Theme.Spacing.lg)
+                    .frame(maxHeight: .infinity, alignment: .top)
+            } else if notifications.isEmpty, let problem = notifications.loadError {
+                EmptyStateView(
+                    icon: "wifi.exclamationmark",
+                    title: "Couldn't load your notifications",
+                    message: problem,
+                    actionTitle: "Try again",
+                    action: { Task { await notifications.load(userId: user.id) } }
+                )
+                .frame(maxHeight: .infinity)
             } else if notifications.isEmpty {
                 EmptyStateView(
                     icon: Icons.notificationOff,

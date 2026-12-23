@@ -12,6 +12,7 @@ import Combine
 final class NotificationsStore: ObservableObject {
     @Published private(set) var notifications: [NotificationModel] = []
     @Published private(set) var isLoading = false
+    @Published private(set) var loadError: LocalizedStringResource?
 
     private let client: APIClient
 
@@ -29,6 +30,7 @@ final class NotificationsStore: ObservableObject {
 
     func clearLocally() {
         notifications.removeAll()
+        loadError = nil
     }
 
     // MARK: - Server
@@ -42,7 +44,9 @@ final class NotificationsStore: ObservableObject {
             // in its own task: isLoading redraws the page, which would cancel a pull to refresh
             let response: NotificationsResponse = try await Task { try await client.get(API.Path.notifications) }.value
             notifications = response.notifications.map(\.notification)
+            loadError = nil
         } catch {
+            loadError = error.userMessage
             AppLog.network("load notifications", error)
         }
     }

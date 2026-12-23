@@ -13,6 +13,7 @@ final class MyPlantsStore: ObservableObject {
     @Published private(set) var plants: [MyPlantModel] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: LocalizedStringResource?
+    @Published private(set) var loadError: LocalizedStringResource?
 
     private let client: APIClient
     private var loadedForUser: Int?
@@ -35,6 +36,7 @@ final class MyPlantsStore: ObservableObject {
     func clearLocally() {
         plants.removeAll()
         loadedForUser = nil
+        loadError = nil
     }
 
     // MARK: - Server
@@ -55,8 +57,9 @@ final class MyPlantsStore: ObservableObject {
             plants = response.plants.map(\.myPlant)
             loadedForUser = userId
             errorMessage = nil
+            loadError = nil
         } catch {
-            errorMessage = error.userMessage
+            loadError = error.userMessage
             AppLog.network("load my plants", error)
         }
     }

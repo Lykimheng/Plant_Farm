@@ -16,6 +16,16 @@ struct MyOrdersView: View {
             if orders.isLoading && orders.orders.isEmpty {
                 SkeletonList(count: 3, height: 132)
                     .padding(Theme.Spacing.lg)
+                    .frame(maxHeight: .infinity, alignment: .top)
+            } else if orders.orders.isEmpty, let problem = orders.loadError {
+                EmptyStateView(
+                    icon: "wifi.exclamationmark",
+                    title: "Couldn't load your orders",
+                    message: problem,
+                    actionTitle: "Try again",
+                    action: { Task { await orders.load(userId: user.id) } }
+                )
+                .frame(maxHeight: .infinity)
             } else if orders.orders.isEmpty {
                 EmptyStateView(
                     icon: Icons.bag,
