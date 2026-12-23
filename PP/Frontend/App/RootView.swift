@@ -15,6 +15,7 @@ struct RootView: View {
     @EnvironmentObject private var myPlants: MyPlantsStore
     @EnvironmentObject private var notifications: NotificationsStore
     @EnvironmentObject private var catalog: PlantsStore
+    @Environment(\.scenePhase) private var scenePhase
 
     private enum Phase { case launching, ready }
     private static let minimumLaunchDuration: Duration = .seconds(1.3)
@@ -48,6 +49,10 @@ struct RootView: View {
                 signOutCleanup()
             }
         }
+        .onChange(of: scenePhase) { _, scenePhase in
+            // the shop or a driver may have moved an order along in the meantime
+            if scenePhase == .active { reloadOrders() }
+        }
         .alert("Account deleted", isPresented: $user.didDeleteAccount) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -67,6 +72,11 @@ struct RootView: View {
             group.cancelAll()
         }
         phase = .ready
+    }
+
+    private func reloadOrders() {
+        Task { await orders.load(userId: user.id) }
+        Task { await notifications.load(userId: user.id) }
     }
 
     private func signOutCleanup() {

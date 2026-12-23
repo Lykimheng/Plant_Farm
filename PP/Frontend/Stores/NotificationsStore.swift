@@ -39,7 +39,8 @@ final class NotificationsStore: ObservableObject {
         defer { isLoading = false }
 
         do {
-            let response: NotificationsResponse = try await client.get(API.Path.notifications)
+            // in its own task: isLoading redraws the page, which would cancel a pull to refresh
+            let response: NotificationsResponse = try await Task { try await client.get(API.Path.notifications) }.value
             notifications = response.notifications.map(\.notification)
         } catch {
             AppLog.network("load notifications", error)

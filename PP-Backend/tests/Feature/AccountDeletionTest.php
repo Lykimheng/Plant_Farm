@@ -9,13 +9,15 @@ use App\Models\OrderItem;
 use App\Models\Plant;
 use App\Models\Review;
 use App\Models\User;
+use App\Services\Deliveries;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\MakesDeliveries;
 use Tests\TestCase;
 
 class AccountDeletionTest extends TestCase
 {
-    use RefreshDatabase;
+    use MakesDeliveries, RefreshDatabase;
 
     private User $user;
     private string $token;
@@ -136,9 +138,27 @@ class AccountDeletionTest extends TestCase
         $this->assertFalse(User::whereKey($this->user->id)->exists());
     }
 
+    public function test_a_driver_settles_with_the_shop_before_leaving(): void
+    {
+        $driver = $this->person('Dara Sok', 'driver');
+        $token = $driver->createToken('ios-app')->plainTextToken;
+        $delete = fn () => $this->withToken($token)->deleteJson('/api/user', ['password' => 'secret123']);
+
+        $delivery = $this->deliveryOf($this->orderFrom($this->user), $driver, 'pickedUp');
+        $delete()->assertStatus(422)->assertJsonFragment(['success' => false]);
+
+        app(Deliveries::class)->deliver($delivery, $driver, cashCollected: true);
+        $delete()->assertStatus(422);
+
+        app(Deliveries::class)->receiveCash($driver, 19.50);
+        $delete()->assertOk();
+
+        $this->assertSame([null, 'Dara Sok'], array_values($delivery->fresh()->only('driver_id', 'driver_name')));
+    }
+
     public function test_an_admin_account_is_not_deleted_from_the_app(): void
     {
-        $this->user->forceFill(['is_admin' => true])->save();
+        $this->user->forceFill(['role' => 'admin'])->save();
 
         $this->withToken($this->token)->deleteJson('/api/user', ['password' => 'secret123'])
             ->assertForbidden()

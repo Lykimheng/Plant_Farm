@@ -28,8 +28,8 @@ class StoreOverview extends StatsOverviewWidget
         $orderCount = Order::count();
         $pending = Order::where('status', 'pending')->count();
 
-        $customers = User::where('is_admin', false)->count();
-        $newCustomers = User::where('is_admin', false)
+        $customers = User::where('role', 'customer')->count();
+        $newCustomers = User::where('role', 'customer')
             ->where('created_at', '>=', Carbon::now()->startOfMonth())
             ->count();
 

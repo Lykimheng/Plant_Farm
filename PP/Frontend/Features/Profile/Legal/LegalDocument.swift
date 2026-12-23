@@ -17,22 +17,24 @@ struct LegalDocument: Identifiable {
     let id: String
     let title: LocalizedStringResource
     let icon: String
+    let lastUpdated: Date
     let intro: LocalizedStringResource
     let sections: [Section]
 
-    static let lastUpdated = DateComponents(
-        calendar: Calendar(identifier: .gregorian), year: 2026, month: 11, day: 11
-    ).date ?? .now
+    private static func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        DateComponents(calendar: Calendar(identifier: .gregorian), year: year, month: month, day: day).date ?? .now
+    }
 
     static let privacyPolicy = LegalDocument(
         id: "privacy",
         title: "Privacy Policy",
         icon: Icons.privacy,
+        lastUpdated: date(2026, 12, 23),
         intro: "Plant Farm is a plant shop and plant-care app. This policy explains what information we collect when you use it, why, and the choices you have.",
         sections: [
             Section(
                 heading: "Information you give us",
-                body: "When you create an account we store your name, email address, city and, if you add one, a profile photo. Your password is stored only in a hashed form that nobody can read. When you order we store the plants you bought, your delivery address, how you chose to pay and whether the order has been paid. We also store the reviews and ratings you post and the plants you save to My Plants."
+                body: "When you create an account we store your name, email address, city and, if you add one, a profile photo. Your password is stored only in a hashed form that nobody can read. When you order we store the plants you bought, your delivery address, phone number and delivery notes, how you chose to pay and whether the order has been paid. We also store the reviews and ratings you post and the plants you save to My Plants."
             ),
             Section(
                 heading: "Information that stays on your device",
@@ -40,7 +42,11 @@ struct LegalDocument: Identifiable {
             ),
             Section(
                 heading: "Location, camera and photos",
-                body: "If you allow location access, we use it to suggest your delivery address at checkout. Only the address you confirm is saved with your order, and we never track your location in the background. The camera and photo library are used to identify plants and to set a profile photo; only a profile photo you choose is uploaded."
+                body: "If you allow location access, we use it to suggest your delivery address at checkout. When you order to that address, your phone's position is saved with the order so the driver can find you. An address you type yourself is looked up on Apple Maps instead, and that location is saved only if you confirm it. We never track your location in the background. The camera and photo library are used to identify plants and to set a profile photo; only a profile photo you choose is uploaded."
+            ),
+            Section(
+                heading: "Your delivery",
+                body: "The driver who accepts your order can see your name, phone number, address, location and notes until the delivery is finished, and not after that. The driver's map comes from OpenStreetMap, and directions open in Google Maps or Apple Maps. Those services receive the location or address, but not your name or phone number. The driver may take a photo of the plants where they left them, which only you and the shop can see."
             ),
             Section(
                 heading: "Payments",
@@ -52,11 +58,11 @@ struct LegalDocument: Identifiable {
             ),
             Section(
                 heading: "Who can see it",
-                body: "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery address so they can fulfil them. Apart from ABA Bank for payments, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does."
+                body: "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery details so they can fulfil them, and a driver can see what they need to bring you an order. Apart from ABA Bank for payments and the map services above, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does."
             ),
             Section(
                 heading: "Keeping and deleting your information",
-                body: "We keep your information for as long as you have an account. You can delete your account at any time from Profile → Delete account. That permanently removes your profile, photo, orders, reviews, saved plants and notifications from our servers. An order that is paid or on its way has to be delivered first."
+                body: "We keep your information for as long as you have an account. You can delete your account at any time from Profile → Delete account. That permanently removes your profile, photo, orders, delivery photos, reviews, saved plants and notifications from our servers. For the driver's records we keep only that a delivery was made, when, and any cash collected, with nothing that says it was yours. An order that is paid or on its way has to be delivered first."
             ),
             Section(
                 heading: "Security",
@@ -77,6 +83,7 @@ struct LegalDocument: Identifiable {
         id: "terms",
         title: "Terms of Use",
         icon: Icons.document,
+        lastUpdated: date(2026, 11, 11),
         intro: "These terms apply when you use Plant Farm. By creating an account or placing an order you agree to them.",
         sections: [
             Section(

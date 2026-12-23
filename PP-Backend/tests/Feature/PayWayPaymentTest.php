@@ -3,19 +3,23 @@
 namespace Tests\Feature;
 
 use App\Models\AppNotification;
+use App\Models\Delivery;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Plant;
 use App\Models\User;
+use App\Services\Deliveries;
+use App\Services\DeliveryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Laravel\Sanctum\Sanctum;
+use Tests\MakesDeliveries;
 use Tests\TestCase;
 
 class PayWayPaymentTest extends TestCase
 {
-    use RefreshDatabase;
+    use MakesDeliveries, RefreshDatabase;
 
     private const API_KEY = 'test-api-key';
 
@@ -386,6 +390,52 @@ class PayWayPaymentTest extends TestCase
         $this->assertTrue(User::whereKey($this->user->id)->exists());
     }
 
+    public function test_paying_the_driver_closes_a_qr_code_the_customer_still_has(): void
+    {
+        [$delivery, $driver] = $this->onItsWay($orderId = $this->placeOrder('khqr'));
+        $this->startPayment($orderId, 'khqr')->assertOk();
+
+        app(Deliveries::class)->deliver($delivery, $driver, cashCollected: true);
+
+        $this->assertCount(1, $this->closes);
+        $this->assertSame('cancelled', Payment::sole()->status);
+        $order = Order::find($orderId);
+        $this->assertSame(['delivered', 'paid', 'cod'], [$order->status, $order->payment_status, $order->payment_method]);
+
+        // and no new one can be opened
+        $this->startPayment($orderId, 'khqr')->assertOk()->assertJsonPath('payment_status', 'paid');
+        $this->assertCount(1, $this->purchases);
+    }
+
+    public function test_cash_is_not_taken_for_an_order_paid_online_a_moment_ago(): void
+    {
+        [$delivery, $driver] = $this->onItsWay($orderId = $this->placeOrder('khqr'));
+        $this->startPayment($orderId, 'khqr')->assertOk();
+        $this->paywayStatus = 'APPROVED';
+
+        try {
+            app(Deliveries::class)->deliver($delivery, $driver, cashCollected: true);
+            $this->fail('The driver took cash for an order that was already paid.');
+        } catch (DeliveryException $e) {
+            $this->assertStringContainsString('already paid online', $e->getMessage());
+        }
+
+        $this->assertSame(['inTransit', 'paid'], [Order::find($orderId)->status, Order::find($orderId)->payment_status]);
+        app(Deliveries::class)->deliver($delivery, $driver);
+        $this->assertNull($delivery->fresh()->cash_collected);
+    }
+
+    public function test_a_delivery_is_finished_even_when_payway_does_not_answer(): void
+    {
+        [$delivery, $driver] = $this->onItsWay($orderId = $this->placeOrder('khqr'));
+        $this->startPayment($orderId, 'khqr')->assertOk();
+        $this->paywayRejection = ['code' => 99, 'message' => 'Service unavailable'];
+
+        app(Deliveries::class)->deliver($delivery, $driver, cashCollected: true);
+
+        $this->assertSame(['delivered', 'paid'], [Order::find($orderId)->status, Order::find($orderId)->payment_status]);
+    }
+
     public function test_cash_on_delivery_orders_never_reach_payway(): void
     {
         $orderId = $this->placeOrder('cod');
@@ -439,11 +489,22 @@ class PayWayPaymentTest extends TestCase
         return [
             'order_number' => 'PF-PAY-'.random_int(1000, 9999),
             'delivery_address' => 'No. 42, St. 271, Phnom Penh',
+            'contact_phone' => '012 345 678',
             'delivery_option' => 'standard',
             'payment_method' => $method,
             'total' => $claimedTotal,
             'items' => [['plant_id' => $this->monstera->id, 'plant_name' => 'Monstera', 'price' => 18.00, 'quantity' => 2]],
         ];
+    }
+
+    /** @return array{0: Delivery, 1: User} */
+    private function onItsWay(int $orderId): array
+    {
+        $driver = $this->person('Dara Sok', 'driver');
+        $order = Order::find($orderId);
+        $order->update(['status' => 'confirmed']);
+
+        return [$this->deliveryOf($order, $driver, 'pickedUp'), $driver];
     }
 
     private function startPayment(int $orderId, string $method)

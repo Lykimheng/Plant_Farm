@@ -11,7 +11,7 @@ struct OrderDetailView: View {
     let order: OrderModel
 
     @EnvironmentObject private var orders: OrdersStore
-    @EnvironmentObject private var location: LocationManager
+    @EnvironmentObject private var user: UserStore
     @EnvironmentObject private var toast: ToastCenter
 
     @State private var showCancelAlert = false
@@ -24,6 +24,7 @@ struct OrderDetailView: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
                 statusHeader
+                deliveryPhoto
                 paymentCard
                 addressCard
                 timeline
@@ -34,6 +35,7 @@ struct OrderDetailView: View {
             .padding(.vertical, Theme.Spacing.lg)
             .readableWidth()
         }
+        .refreshable { await orders.load(userId: user.id) }
         .background(Theme.background)
         .navigationTitle("Order #\(current.orderNumber)")
         .navigationBarTitleDisplayMode(.inline)
@@ -70,7 +72,7 @@ struct OrderDetailView: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(headlineText)
+                    headline
                         .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("Placed \(current.placedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened))")
@@ -81,13 +83,30 @@ struct OrderDetailView: View {
                 OrderStatusBadge(status: current.status, size: 12.5)
             }
 
-            if let coordinate = location.userLocation, !current.status.isTerminated {
+            if current.isWaitingForNewDelivery {
+                Text(current.delivery?.status == .failed
+                     ? "The driver couldn't deliver your order this time. The shop will arrange a new delivery."
+                     : "Your order is about to leave the shop.")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if let coordinate = current.coordinate, !current.status.isTerminated {
                 AppleMapView(coordinate: coordinate)
                     .frame(height: 150)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
             }
         }
         .cardSurface(padding: Theme.Spacing.lg)
+    }
+
+    private var headline: Text {
+        if current.isWaitingForNewDelivery { return Text("Not delivered yet") }
+        if current.status == .inTransit, let driver = current.delivery?.driverName {
+            return Text("On the way with \(driver)")
+        }
+        return Text(headlineText)
     }
 
     private var headlineText: LocalizedStringResource {
@@ -104,6 +123,21 @@ struct OrderDetailView: View {
 
     private var terminationNote: LocalizedStringResource {
         current.status == .rejected ? "This order was rejected." : "This order was cancelled."
+    }
+
+    // MARK: - Photo
+
+    @ViewBuilder
+    private var deliveryPhoto: some View {
+        if let photoURL = current.currentDelivery?.photoURL {
+            SectionCard(title: "Delivery photo", icon: Icons.camera) {
+                RemoteImage(urlString: photoURL)
+                    .scaledToFit()
+                    .frame(maxWidth: .infinity, minHeight: 180, maxHeight: 320)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
+                    .accessibilityLabel("Delivery photo")
+            }
+        }
     }
 
     // MARK: - Payment
@@ -137,11 +171,24 @@ struct OrderDetailView: View {
 
     private var addressCard: some View {
         SectionCard(title: "Delivery Address", icon: Icons.location) {
-            (current.deliveryAddress.isBlank ? Text("No address recorded") : Text(current.deliveryAddress))
-                .font(.system(size: 14))
-                .foregroundStyle(current.deliveryAddress.isBlank ? Theme.textTertiary : Theme.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                (current.deliveryAddress.isBlank ? Text("No address recorded") : Text(current.deliveryAddress))
+                    .font(.system(size: 14))
+                    .foregroundStyle(current.deliveryAddress.isBlank ? Theme.textTertiary : Theme.textPrimary)
+
+                Group {
+                    if !current.contactPhone.isBlank {
+                        Label(current.contactPhone, systemImage: Icons.phone)
+                    }
+                    if !current.deliveryNotes.isBlank {
+                        Label(current.deliveryNotes, systemImage: Icons.edit)
+                    }
+                }
+                .font(.system(size: 12.5))
+                .foregroundStyle(Theme.textSecondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -172,7 +219,7 @@ struct OrderDetailView: View {
 
         if status.isTerminated {
             return [
-                Step(title: Text("Order placed"), subtitle: Text(current.placedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened)), isDone: true, isCurrent: false),
+                Step(title: Text("Order placed"), subtitle: timeText(current.placedAt), isDone: true, isCurrent: false),
                 Step(
                     title: Text(status.label),
                     subtitle: Text(terminationNote),
@@ -183,18 +230,51 @@ struct OrderDetailView: View {
         }
 
         let all = OrderModel.OrderStatus.fulfilmentSteps
-        let currentIndex = all.firstIndex(of: status) ?? 0
+        let onTheWay = all.firstIndex(of: .inTransit) ?? 0
+        let delivery = current.currentDelivery.flatMap { $0.isUnderWay ? $0 : nil }
+        // a driver has it but hasn't left the shop yet
+        let isBeingCollected = delivery?.status == .accepted
+        let currentIndex = isBeingCollected ? onTheWay : all.firstIndex(of: status) ?? 0
 
-        return all.enumerated().map { index, step in
-            Step(
+        var steps = all.enumerated().map { index, step in
+            let isDone = index < currentIndex || status == .delivered
+            let isCurrent = index == currentIndex && !isDone && !isBeingCollected
+            return Step(
                 title: Text(step.label),
-                subtitle: index < currentIndex ? Text("Done")
-                        : index == currentIndex ? Text("In progress")
-                        : Text("Upcoming"),
-                isDone: index < currentIndex,
-                isCurrent: index == currentIndex
+                subtitle: subtitle(of: step, isDone: isDone, isCurrent: isCurrent),
+                isDone: isDone,
+                isCurrent: isCurrent
             )
         }
+
+        if let driver = delivery?.driverName, let acceptedAt = delivery?.acceptedAt {
+            steps.insert(
+                Step(
+                    title: Text("Accepted by \(driver)"),
+                    subtitle: timeText(acceptedAt),
+                    isDone: !isBeingCollected,
+                    isCurrent: isBeingCollected
+                ),
+                at: onTheWay
+            )
+        }
+        return steps
+    }
+
+    private func subtitle(of step: OrderModel.OrderStatus, isDone: Bool, isCurrent: Bool) -> Text {
+        guard isDone || isCurrent else { return Text("Upcoming") }
+
+        let time: Date? = switch step {
+        case .pending:   current.placedAt
+        case .inTransit: current.delivery?.pickedUpAt
+        case .delivered: current.delivery?.deliveredAt
+        default:         nil
+        }
+        return time.map { timeText($0) } ?? Text(isDone ? "Done" : "In progress")
+    }
+
+    private func timeText(_ date: Date) -> Text {
+        Text(date, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
     }
 
     private struct TimelineRow: View {
@@ -322,7 +402,6 @@ struct OrderDetailView: View {
             total: 63, deliveryAddress: "No. 42, St. 271, Phnom Penh"
         ))
         .environmentObject(OrdersStore())
-        .environmentObject(LocationManager())
         .environmentObject(UserStore())
         .environmentObject(ToastCenter())
     }

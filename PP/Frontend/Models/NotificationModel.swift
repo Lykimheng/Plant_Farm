@@ -18,6 +18,7 @@ nonisolated struct NotificationModel: Identifiable, Hashable {
     enum NotificationType: String {
         case orderPlaced
         case orderConfirmed
+        case orderOnTheWay
         case orderCancelled
         case orderRejected
         case orderDelivered
@@ -31,6 +32,7 @@ nonisolated struct NotificationModel: Identifiable, Hashable {
             switch self {
             case .orderPlaced:    return "bag.fill"
             case .orderConfirmed: return "checkmark.circle.fill"
+            case .orderOnTheWay:  return "truck.box.fill"
             case .orderCancelled: return "xmark.circle.fill"
             case .orderRejected:  return "exclamationmark.triangle.fill"
             case .orderDelivered: return "shippingbox.fill"
@@ -42,6 +44,7 @@ nonisolated struct NotificationModel: Identifiable, Hashable {
             switch self {
             case .orderPlaced:    return Theme.info
             case .orderConfirmed: return Theme.brand
+            case .orderOnTheWay:  return Theme.brandAccent
             case .orderCancelled: return Theme.danger
             case .orderRejected:  return Theme.danger
             case .orderDelivered: return Theme.success

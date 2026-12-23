@@ -33,6 +33,7 @@ struct AppleMapView: UIViewRepresentable {
     }
 
     func updateUIView(_ mapView: MKMapView, context: Context) {
+        mapView.annotations.lazy.compactMap { $0 as? MKPointAnnotation }.first?.coordinate = coordinate
         let region = MKCoordinateRegion(
             center: coordinate,
             span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)

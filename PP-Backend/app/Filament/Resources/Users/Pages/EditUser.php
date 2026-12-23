@@ -4,7 +4,9 @@ namespace App\Filament\Resources\Users\Pages;
 
 use App\Filament\Resources\Users\UserResource;
 use App\Models\User;
+use App\Services\Deliveries;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditUser extends EditRecord
@@ -17,7 +19,14 @@ class EditUser extends EditRecord
             DeleteAction::make()
                 // deleting a customer now cascades to their orders, notifications,
                 // saved plants and reviews, so spell that out before confirming
-                ->modalDescription(fn (User $record) => $this->deletionSummary($record)),
+                ->modalDescription(fn (User $record) => $this->deletionSummary($record))
+                ->databaseTransaction()
+                ->before(function (User $record, DeleteAction $action) {
+                    if ($problem = app(Deliveries::class)->unfinishedBusiness($record)) {
+                        Notification::make()->danger()->title("{$record->name} can't be deleted yet")->body($problem)->send();
+                        $action->halt();
+                    }
+                }),
         ];
     }
 
@@ -29,8 +38,15 @@ class EditUser extends EditRecord
             'notification' => $record->appNotifications()->count(),
         ]);
 
+        $delivered = $record->deliveries()->count();
+        $kept = match ($delivered) {
+            0       => '',
+            1       => " The delivery {$record->name} made stays in the delivery history.",
+            default => " The {$delivered} deliveries {$record->name} made stay in the delivery history.",
+        };
+
         if ($counts === []) {
-            return "Delete {$record->name}? This can't be undone.";
+            return "Delete {$record->name}? This can't be undone.{$kept}";
         }
 
         $parts = [];
@@ -41,6 +57,6 @@ class EditUser extends EditRecord
         $last = array_pop($parts);
         $list = $parts ? implode(', ', $parts).' and '.$last : $last;
 
-        return "Deleting {$record->name} also removes their {$list}. This can't be undone.";
+        return "Deleting {$record->name} also removes their {$list}. This can't be undone.{$kept}";
     }
 }

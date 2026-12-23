@@ -80,13 +80,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Plant Farm uses your location to fill in your delivery address at checkout."
+            "value" : "Plant Farm uses your location to fill in your delivery address at checkout and show the driver where to deliver."
           }
         },
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plant Farm ប្រើប្រាស់ទីតាំងរបស់អ្នកដើម្បីបំពេញអាសយដ្ឋានដឹកជញ្ជូននៅពេលទូទាត់ប្រាក់។"
+            "state" : "needs_review",
+            "value" : "Plant Farm ប្រើប្រាស់ទីតាំងរបស់អ្នកដើម្បីបំពេញអាសយដ្ឋានដឹកជញ្ជូននៅពេលទូទាត់ប្រាក់ និងបង្ហាញអ្នកដឹកជញ្ជូនពីកន្លែងដែលត្រូវដឹកទៅ។"
           }
         }
       }

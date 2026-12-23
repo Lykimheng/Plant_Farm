@@ -5,6 +5,7 @@
 //  Created by Ly Kimheng on 26/12/25.
 //
 
+import CoreLocation
 import SwiftUI
 
 struct CheckoutView: View {
@@ -26,6 +27,15 @@ struct CheckoutView: View {
         viewModel.deliveryAddress(from: resolvedAddress)
     }
 
+    // the phone's position only belongs to the address suggested from it
+    private var suggestedCoordinate: CLLocationCoordinate2D? {
+        viewModel.addressOverride.isBlank && !location.userAddress.isBlank ? location.userLocation : nil
+    }
+
+    private var typedAddress: String {
+        suggestedCoordinate == nil ? deliveryAddress : ""
+    }
+
     var body: some View {
         Group {
             if !user.isLoggedIn {
@@ -44,7 +54,12 @@ struct CheckoutView: View {
         .navigationTitle("Checkout")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
-        .task { location.requestPermissionIfNeeded() }
+        .task {
+            location.requestPermissionIfNeeded()
+            if orders.orders.isEmpty { await orders.load(userId: user.id) }
+            viewModel.suggestPhone(from: orders.orders)
+        }
+        .task(id: typedAddress) { await viewModel.findOnMap { typedAddress } }
         .locationSettingsAlert(isPresented: $showLocationSettings)
         .onChange(of: viewModel.placedOrder) { _, order in
             guard let order else { return }
@@ -81,17 +96,39 @@ struct CheckoutView: View {
 
     @ViewBuilder
     private var mapPreview: some View {
-        if let coordinate = location.userLocation {
-            AppleMapView(coordinate: coordinate)
-                .frame(height: 180)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous))
+        let typedPlace = viewModel.typedPlace?.address == typedAddress ? viewModel.typedPlace : nil
+        let phonePosition = deliveryAddress.isBlank ? location.userLocation : nil
+
+        if let coordinate = suggestedCoordinate ?? typedPlace?.coordinate ?? phonePosition {
+            VStack(spacing: Theme.Spacing.xs) {
+                AppleMapView(coordinate: coordinate)
+                    .frame(height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous))
+
+                if typedPlace?.isConfirmed == false { placeQuestion }
+            }
         } else {
             RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous)
                 .fill(Theme.surfaceAlt)
                 .frame(height: 180)
                 .overlay {
                     VStack(spacing: Theme.Spacing.sm) {
-                        if location.isDenied {
+                        if !viewModel.addressOverride.isBlank || location.userLocation != nil {
+                            if typedPlace == nil {
+                                ProgressView()
+                                Text("Finding this address on the map…")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(Theme.textTertiary)
+                            } else {
+                                Image(systemName: "mappin.slash")
+                                    .font(.system(size: 22))
+                                    .foregroundStyle(Theme.textTertiary)
+                                Text("We couldn't find this address on the map. The driver will go by what you typed.")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(Theme.textTertiary)
+                                    .multilineTextAlignment(.center)
+                            }
+                        } else if location.isDenied {
                             Image(systemName: "location.slash")
                                 .font(.system(size: 22))
                                 .foregroundStyle(Theme.textTertiary)
@@ -114,11 +151,36 @@ struct CheckoutView: View {
         }
     }
 
+    private var placeQuestion: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            Text("Is this the right place?")
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.textSecondary)
+            Spacer()
+            Button { answer(isRight: false) } label: { answerLabel("No") }
+                .foregroundStyle(Theme.textSecondary)
+            Button { answer(isRight: true) } label: { answerLabel("Yes") }
+                .foregroundStyle(Theme.brand)
+        }
+        .padding(.horizontal, Theme.Spacing.sm)
+    }
+
+    private func answerLabel(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .font(.system(size: 13, weight: .semibold))
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+    }
+
+    private func answer(isRight: Bool) {
+        withAnimation(.easeInOut(duration: 0.2)) { viewModel.confirmTypedPlace(isRight: isRight) }
+    }
+
     // MARK: - Address
 
     private var addressCard: some View {
         SectionCard(title: "Delivery Address", icon: Icons.location) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 if isEditingAddress {
                     AppTextField(
                         placeholder: "Street, house, floor",
@@ -127,25 +189,20 @@ struct CheckoutView: View {
                         textContentType: .fullStreetAddress,
                         submitLabel: .done
                     )
-                    AppTextField(
-                        placeholder: "Contact phone",
-                        text: $viewModel.contactPhone,
-                        icon: Icons.phone,
-                        textContentType: .telephoneNumber,
-                        submitLabel: .done
-                    )
                 } else {
                     (deliveryAddress.isBlank ? Text("No address yet") : Text(deliveryAddress))
                         .font(.system(size: 14))
                         .foregroundStyle(deliveryAddress.isBlank ? Theme.textTertiary : Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
-
-                    if !viewModel.contactPhone.isBlank {
-                        Label(viewModel.contactPhone, systemImage: Icons.phone)
-                            .font(.system(size: 12.5))
-                            .foregroundStyle(Theme.textSecondary)
-                    }
                 }
+
+                AppTextField(
+                    placeholder: "Contact phone",
+                    text: $viewModel.contactPhone,
+                    icon: Icons.phone,
+                    kind: .phone,
+                    textContentType: .telephoneNumber
+                )
             }
         } accessory: {
             Button(isEditingAddress ? "Done" : "Edit") {
@@ -280,7 +337,8 @@ struct CheckoutView: View {
                     await viewModel.placeOrder(
                         cart: cart,
                         orders: orders,
-                        address: resolvedAddress
+                        address: resolvedAddress,
+                        coordinate: suggestedCoordinate
                     )
                 }
             } label: {
@@ -295,10 +353,11 @@ struct CheckoutView: View {
             .buttonStyle(.primary)
             .disabled(!viewModel.canPlaceOrder(cart: cart, address: resolvedAddress))
 
-            if deliveryAddress.isBlank {
-                Text("Add a delivery address to continue")
+            if let missingDetail = viewModel.missingDetail(address: resolvedAddress) {
+                Text(missingDetail)
                     .font(.system(size: 11.5))
                     .foregroundStyle(Theme.textTertiary)
+                    .multilineTextAlignment(.center)
             }
         }
         .padding(Theme.Spacing.lg)

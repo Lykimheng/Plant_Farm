@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\AppNotification;
 use App\Models\Order;
+use App\Services\Deliveries;
 
 /**
  * Single source of truth for customer order notifications, so they fire the
@@ -14,6 +15,7 @@ class OrderObserver
     /** Status transitions that notify the customer. */
     private const STATUS_MESSAGES = [
         'confirmed' => ['Order Confirmed', 'Your order has been confirmed!', 'orderConfirmed'],
+        'inTransit' => ['Order on the Way', 'Your order is on the way!', 'orderOnTheWay'],
         'cancelled' => ['Order Cancelled', 'Your order has been cancelled.', 'orderCancelled'],
         'rejected'  => ['Order Rejected', 'Sorry, your order was rejected.', 'orderRejected'],
         'delivered' => ['Order Delivered', 'Your order has been delivered!', 'orderDelivered'],
@@ -35,7 +37,15 @@ class OrderObserver
             $this->notify($order, 'Payment Received', "We received your payment for order #{$order->order_number}.", 'paymentReceived');
         }
 
-        if (! $order->wasChanged('status') || ! isset(self::STATUS_MESSAGES[$order->status])) {
+        if (! $order->wasChanged('status')) {
+            return;
+        }
+
+        if (in_array($order->status, ['cancelled', 'rejected'], true)) {
+            app(Deliveries::class)->stop($order);
+        }
+
+        if (! isset(self::STATUS_MESSAGES[$order->status])) {
             return;
         }
 

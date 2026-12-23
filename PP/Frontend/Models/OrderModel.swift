@@ -5,6 +5,7 @@
 //  Created by Ly Kimheng on 8/6/26.
 //
 
+import CoreLocation
 import SwiftUI
 
 nonisolated struct OrderModel: Identifiable, Hashable {
@@ -16,6 +17,10 @@ nonisolated struct OrderModel: Identifiable, Hashable {
     let items: [CartItem]
     let total: Double
     let deliveryAddress: String
+    var contactPhone = ""
+    var deliveryNotes = ""
+    var coordinate: CLLocationCoordinate2D?
+    var delivery: Delivery?
     var paymentMethod: PaymentMethod = .cashOnDelivery
     var paymentStatus: PaymentStatus = .unpaid
     var itemCount: Int { items.reduce(0) { $0 + $1.quantity } }
@@ -29,6 +34,30 @@ nonisolated struct OrderModel: Identifiable, Hashable {
     }
 
     var canCancel: Bool { status.isCancellable && !isPaid }
+
+    // a cancelled order keeps its delivery on the server, but there's nothing left to follow
+    var currentDelivery: Delivery? { status.isTerminated ? nil : delivery }
+
+    // it left the shop once, but no driver is on the way with it now
+    var isWaitingForNewDelivery: Bool {
+        guard status == .inTransit, let currentDelivery else { return false }
+        return currentDelivery.pickedUpAt == nil || currentDelivery.status == .failed
+    }
+
+    struct Delivery {
+        enum Status: String {
+            case ready, accepted, pickedUp, delivered, failed
+        }
+
+        let status: Status
+        let driverName: String?
+        let acceptedAt: Date?
+        let pickedUpAt: Date?
+        let deliveredAt: Date?
+        let photoURL: String?
+
+        var isUnderWay: Bool { status == .accepted || status == .pickedUp || status == .delivered }
+    }
 
     enum PaymentStatus: String {
         case unpaid, paid, refunded

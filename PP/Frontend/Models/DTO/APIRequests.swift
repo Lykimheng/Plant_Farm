@@ -90,14 +90,20 @@ nonisolated struct PlaceOrderRequest: Encodable {
     let orderNumber: String
     let total: Double
     let deliveryAddress: String
+    let contactPhone: String
+    let deliveryNotes: String
+    let latitude: Double?
+    let longitude: Double?
     let deliveryOption: String
     let paymentMethod: String
     let items: [Item]
 
     enum CodingKeys: String, CodingKey {
         case orderNumber = "order_number"
-        case total
+        case total, latitude, longitude
         case deliveryAddress = "delivery_address"
+        case contactPhone = "contact_phone"
+        case deliveryNotes = "delivery_notes"
         case deliveryOption = "delivery_option"
         case paymentMethod = "payment_method"
         case items

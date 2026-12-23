@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Delivery;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Plant;
@@ -11,6 +12,7 @@ use App\Services\PayWayException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 class OrderController extends Controller
@@ -20,10 +22,12 @@ class OrderController extends Controller
     // khqr and card are paid through ABA PayWay after the order is placed
     private const PAYMENT_METHODS = ['khqr', 'card', 'cod'];
 
+    private const MAX_NOTES_LENGTH = 500;
+
     public function index(Request $request)
     {
         $orders = $request->user()->orders()
-            ->with('items')
+            ->with(['items', 'delivery.driver'])
             ->orderByDesc('created_at')
             ->get();
 
@@ -38,6 +42,12 @@ class OrderController extends Controller
             'status'           => $order->status,
             'total'            => (float) $order->total,
             'delivery_address' => $order->delivery_address,
+            'contact_phone'    => $order->contact_phone,
+            'delivery_notes'   => $order->delivery_notes,
+            'delivery_option'  => $order->delivery_option,
+            'latitude'         => $order->latitude,
+            'longitude'        => $order->longitude,
+            'delivery'         => $order->delivery ? $this->deliveryPayload($order->delivery) : null,
             'payment_method'   => $order->payment_method,
             'payment_status'   => $order->payment_status,
             'created_at'       => optional($order->created_at)->format('Y-m-d H:i:s'),
@@ -67,6 +77,10 @@ class OrderController extends Controller
         $items       = $request->input('items', []);
         $delivery    = $this->stringInput($request, 'delivery_option') ?: 'standard';
         $payment     = $this->stringInput($request, 'payment_method') ?: 'cod';
+        $phone       = $this->stringInput($request, 'contact_phone');
+        $notes       = $this->stringInput($request, 'delivery_notes');
+        $latitude    = $request->input('latitude');
+        $longitude   = $request->input('longitude');
 
         if ($orderNumber === '' || empty($items) || ! is_array($items)) {
             return response()->json([
@@ -86,6 +100,28 @@ class OrderController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unknown payment method.',
+            ], 422);
+        }
+
+        if (! $this->isPhoneNumber($phone)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Add a phone number the driver can call you on.',
+            ], 422);
+        }
+
+        if (mb_strlen($notes) > self::MAX_NOTES_LENGTH) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Delivery notes can be up to '.self::MAX_NOTES_LENGTH.' characters.',
+            ], 422);
+        }
+
+        // left out when the app couldn't find the address on a map
+        if (! $this->isLocation($latitude, $longitude)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'The delivery location is not valid.',
             ], 422);
         }
 
@@ -115,13 +151,20 @@ class OrderController extends Controller
         $total = round($subtotal + self::DELIVERY_FEES[$delivery], 2);
 
         try {
-            $orderId = DB::transaction(function () use ($userId, $orderNumber, $total, $address, $payment, $lines) {
+            $orderId = DB::transaction(function () use (
+                $userId, $orderNumber, $total, $address, $delivery, $phone, $notes, $latitude, $longitude, $payment, $lines
+            ) {
                 $order = Order::create([
                     'user_id'          => $userId,
                     'order_number'     => $orderNumber,
                     'status'           => 'pending',
                     'total'            => $total,
                     'delivery_address' => $address,
+                    'contact_phone'    => $phone,
+                    'delivery_notes'   => $notes !== '' ? $notes : null,
+                    'delivery_option'  => $delivery,
+                    'latitude'         => $latitude,
+                    'longitude'        => $longitude,
                     'payment_method'   => $payment,
                     'payment_status'   => 'unpaid',
                 ]);
@@ -216,5 +259,41 @@ class OrderController extends Controller
             'success' => $status === 200,
             'message' => $message,
         ], $status);
+    }
+
+    /** What the customer sees of the delivery: never the driver's full name or number. */
+    private function deliveryPayload(Delivery $delivery): array
+    {
+        $time = fn ($value) => $value?->format('Y-m-d H:i:s');
+
+        return [
+            'status'       => $delivery->status,
+            'driver_name'  => $delivery->driverFirstName(),
+            'accepted_at'  => $time($delivery->accepted_at),
+            'picked_up_at' => $time($delivery->picked_up_at),
+            'delivered_at' => $time($delivery->delivered_at),
+            'failed_at'    => $time($delivery->failed_at),
+            // the photo is private; the link changes once a day so the app can keep the picture meanwhile
+            'photo_url'    => filled($delivery->photo)
+                ? Storage::disk(Delivery::PHOTO_DISK)->temporaryUrl($delivery->photo, now()->addDay()->endOfDay())
+                : null,
+        ];
+    }
+
+    private function isPhoneNumber(string $phone): bool
+    {
+        $digits = strlen(preg_replace('/\D/', '', $phone));
+
+        return $digits >= 8 && $digits <= 15 && preg_match('/^\+?[0-9 ().-]{1,19}$/', $phone) === 1;
+    }
+
+    private function isLocation(mixed $latitude, mixed $longitude): bool
+    {
+        if ($latitude === null && $longitude === null) {
+            return true;
+        }
+
+        return is_numeric($latitude) && is_numeric($longitude)
+            && abs((float) $latitude) <= 90 && abs((float) $longitude) <= 180;
     }
 }

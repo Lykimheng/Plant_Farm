@@ -10,6 +10,10 @@ import SwiftUI
 nonisolated extension String {
     var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
     var isBlank: Bool { trimmed.isEmpty }
+    // ០១២ typed on a Khmer keyboard becomes 012
+    var withPlainDigits: String {
+        map { $0.wholeNumberValue.map(String.init) ?? String($0) }.joined()
+    }
     var looksLikeEmail: Bool {
         let pattern = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
         return trimmed.range(of: pattern, options: .regularExpression) != nil

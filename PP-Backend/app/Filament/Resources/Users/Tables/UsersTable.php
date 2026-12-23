@@ -2,10 +2,10 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use App\Models\User;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class UsersTable
@@ -22,9 +22,14 @@ class UsersTable
                     ->counts('orders')
                     ->label('Orders'),
 
-                IconColumn::make('is_admin')
-                    ->label('Admin')
-                    ->boolean()
+                TextColumn::make('role')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state) => User::ROLES[$state] ?? $state)
+                    ->color(fn (string $state) => match ($state) {
+                        'admin'  => 'primary',
+                        'driver' => 'info',
+                        default  => 'gray',
+                    })
                     ->sortable(),
 
                 TextColumn::make('created_at')
@@ -34,7 +39,7 @@ class UsersTable
             ])
             ->defaultSort('id')
             ->filters([
-                TernaryFilter::make('is_admin')->label('Admins'),
+                SelectFilter::make('role')->options(User::ROLES),
             ])
             ->recordActions([
                 EditAction::make(),

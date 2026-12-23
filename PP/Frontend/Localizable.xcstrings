@@ -315,6 +315,16 @@
         }
       }
     },
+    "Accepted by %@" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទទួលយកដោយ %@"
+          }
+        }
+      }
+    },
     "Account" : {
       "localizations" : {
         "km" : {
@@ -361,6 +371,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "បន្ថែមអាសយដ្ឋានដឹកជញ្ជូនដើម្បីបន្ត"
+          }
+        }
+      }
+    },
+    "Add a phone number the driver can call you on." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមបន្ថែមលេខទូរស័ព្ទ ដែលអ្នកដឹកជញ្ជូនអាចហៅទៅអ្នកបាន។"
           }
         }
       }
@@ -1498,6 +1518,28 @@
         }
       }
     },
+    "Delivery notes can be up to 500 characters." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "កំណត់ចំណាំសម្រាប់ការដឹកជញ្ជូនអាចមានរហូតដល់ 500 តួអក្សរ។"
+          }
+        }
+      }
+    },
+    "Delivery photo" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រូបថតការដឹកជញ្ជូន"
+          }
+        }
+      }
+    },
     "Delivery Speed" : {
       "localizations" : {
         "km" : {
@@ -1976,6 +2018,16 @@
         }
       }
     },
+    "Finding this address on the map…" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "កំពុងស្វែងរកអាសយដ្ឋាននេះនៅលើផែនទី…"
+          }
+        }
+      }
+    },
     "Finding your location…" : {
       "localizations" : {
         "km" : {
@@ -2216,12 +2268,12 @@
         }
       }
     },
-    "If you allow location access, we use it to suggest your delivery address at checkout. Only the address you confirm is saved with your order, and we never track your location in the background. The camera and photo library are used to identify plants and to set a profile photo; only a profile photo you choose is uploaded." : {
+    "If you allow location access, we use it to suggest your delivery address at checkout. When you order to that address, your phone's position is saved with the order so the driver can find you. An address you type yourself is looked up on Apple Maps instead, and that location is saved only if you confirm it. We never track your location in the background. The camera and photo library are used to identify plants and to set a profile photo; only a profile photo you choose is uploaded." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "ប្រសិនបើអ្នកអនុញ្ញាតឱ្យចូលប្រើទីតាំង យើងប្រើវាដើម្បីស្នើអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នកនៅពេលទូទាត់ប្រាក់។ មានតែអាសយដ្ឋានដែលអ្នកបញ្ជាក់ប៉ុណ្ណោះ ដែលត្រូវបានរក្សាទុកជាមួយការបញ្ជាទិញរបស់អ្នក ហើយយើងមិនដែលតាមដានទីតាំងរបស់អ្នកនៅផ្ទៃខាងក្រោយឡើយ។ កាមេរ៉ា និងបណ្ណាល័យរូបថតត្រូវបានប្រើដើម្បីកំណត់ប្រភេទរុក្ខជាតិ និងដាក់រូបប្រវត្តិរូប មានតែរូបប្រវត្តិរូបដែលអ្នកជ្រើសរើសប៉ុណ្ណោះ ដែលត្រូវបានបង្ហោះឡើង។"
+            "state" : "needs_review",
+            "value" : "ប្រសិនបើអ្នកអនុញ្ញាតឱ្យចូលប្រើទីតាំង យើងប្រើវាដើម្បីស្នើអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នកនៅពេលទូទាត់ប្រាក់។ នៅពេលអ្នកបញ្ជាទិញទៅអាសយដ្ឋាននោះ ទីតាំងទូរស័ព្ទរបស់អ្នកត្រូវបានរក្សាទុកជាមួយការបញ្ជាទិញ ដើម្បីឱ្យអ្នកដឹកជញ្ជូនអាចរកអ្នកឃើញ។ អាសយដ្ឋានដែលអ្នកវាយបញ្ចូលដោយខ្លួនឯង ត្រូវបានស្វែងរកនៅលើ Apple Maps ជំនួសវិញ ហើយទីតាំងនោះត្រូវបានរក្សាទុកតែនៅពេលអ្នកបញ្ជាក់ប៉ុណ្ណោះ។ យើងមិនដែលតាមដានទីតាំងរបស់អ្នកនៅផ្ទៃខាងក្រោយឡើយ។ កាមេរ៉ា និងបណ្ណាល័យរូបថតត្រូវបានប្រើដើម្បីកំណត់ប្រភេទរុក្ខជាតិ និងដាក់រូបប្រវត្តិរូប មានតែរូបប្រវត្តិរូបដែលអ្នកជ្រើសរើសប៉ុណ្ណោះ ដែលត្រូវបានបង្ហោះឡើង។"
           }
         }
       }
@@ -2338,6 +2390,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iOS គ្រប់គ្រងការចូលប្រើទីតាំង។ នៅក្នុងការកំណត់ សូមចុច ទីតាំង ហើយជ្រើសរើស កុំឲ្យសោះ។"
+          }
+        }
+      }
+    },
+    "Is this the right place?" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "តើនេះជាទីតាំងត្រឹមត្រូវទេ?"
           }
         }
       }
@@ -2890,6 +2952,16 @@
         }
       }
     },
+    "No" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទេ"
+          }
+        }
+      }
+    },
     "No account found with this email." : {
       "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
       "extractionState" : "manual",
@@ -3052,6 +3124,16 @@
         }
       }
     },
+    "Not delivered yet" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនទាន់បានដឹកដល់ទេ"
+          }
+        }
+      }
+    },
     "Not great" : {
       "localizations" : {
         "km" : {
@@ -3182,6 +3264,16 @@
         }
       }
     },
+    "On the way with %@" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ កំពុងដឹកជញ្ជូនមកអ្នក"
+          }
+        }
+      }
+    },
     "Online payments are processed by ABA Bank through ABA PayWay. Card details are entered on ABA's secure page and go directly to ABA; Plant Farm never sees or stores them. To take a payment we send ABA your name, email address, the items in the order and the amount." : {
       "localizations" : {
         "km" : {
@@ -3294,6 +3386,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "លេខការបញ្ជាទិញ"
+          }
+        }
+      }
+    },
+    "Order on the Way" : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញកំពុងធ្វើដំណើរ"
           }
         }
       }
@@ -3548,6 +3652,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "វិធីទូទាត់"
+          }
+        }
+      }
+    },
+    "Payment Received" : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "បានទទួលការទូទាត់"
           }
         }
       }
@@ -4826,6 +4942,38 @@
         }
       }
     },
+    "The delivery location is not valid." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទីតាំងដឹកជញ្ជូនមិនត្រឹមត្រូវទេ។"
+          }
+        }
+      }
+    },
+    "The driver couldn't deliver your order this time. The shop will arrange a new delivery." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកដឹកជញ្ជូនមិនអាចដឹកការបញ្ជាទិញរបស់អ្នកដល់បានទេនៅលើកនេះ។ ហាងនឹងរៀបចំការដឹកជញ្ជូនថ្មី។"
+          }
+        }
+      }
+    },
+    "The driver who accepts your order can see your name, phone number, address, location and notes until the delivery is finished, and not after that. The driver's map comes from OpenStreetMap, and directions open in Google Maps or Apple Maps. Those services receive the location or address, but not your name or phone number. The driver may take a photo of the plants where they left them, which only you and the shop can see." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកដឹកជញ្ជូនដែលទទួលយកការបញ្ជាទិញរបស់អ្នក អាចមើលឃើញឈ្មោះ លេខទូរស័ព្ទ អាសយដ្ឋាន ទីតាំង និងកំណត់ចំណាំរបស់អ្នក រហូតដល់ការដឹកជញ្ជូនបញ្ចប់ ហើយមិនអាចមើលឃើញទៀតទេបន្ទាប់ពីនោះ។ ផែនទីរបស់អ្នកដឹកជញ្ជូនបានមកពី OpenStreetMap ហើយការណែនាំផ្លូវបើកក្នុង Google Maps ឬ Apple Maps។ សេវាកម្មទាំងនោះទទួលបានទីតាំង ឬអាសយដ្ឋាន ប៉ុន្តែមិនទទួលបានឈ្មោះ ឬលេខទូរស័ព្ទរបស់អ្នកទេ។ អ្នកដឹកជញ្ជូនអាចថតរូបរុក្ខជាតិនៅកន្លែងដែលពួកគេបានទុក ដែលមានតែអ្នក និងហាងប៉ុណ្ណោះអាចមើលឃើញ។"
+          }
+        }
+      }
+    },
     "The passwords don't match." : {
       "localizations" : {
         "km" : {
@@ -5289,6 +5437,16 @@
         }
       }
     },
+    "We couldn't find this address on the map. The driver will go by what you typed." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងរកមិនឃើញអាសយដ្ឋាននេះនៅលើផែនទីទេ។ អ្នកដឹកជញ្ជូននឹងធ្វើដំណើរតាមអាសយដ្ឋានដែលអ្នកបានវាយបញ្ចូល។"
+          }
+        }
+      }
+    },
     "We couldn't place your order. Please try again." : {
       "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
       "extractionState" : "manual",
@@ -5323,12 +5481,12 @@
         }
       }
     },
-    "We keep your information for as long as you have an account. You can delete your account at any time from Profile → Delete account. That permanently removes your profile, photo, orders, reviews, saved plants and notifications from our servers. An order that is paid or on its way has to be delivered first." : {
+    "We keep your information for as long as you have an account. You can delete your account at any time from Profile → Delete account. That permanently removes your profile, photo, orders, delivery photos, reviews, saved plants and notifications from our servers. For the driver's records we keep only that a delivery was made, when, and any cash collected, with nothing that says it was yours. An order that is paid or on its way has to be delivered first." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "យើងរក្សាទុកព័ត៌មានរបស់អ្នក ដរាបណាអ្នកនៅមានគណនី។ អ្នកអាចលុបគណនីរបស់អ្នកបានគ្រប់ពេលពី ប្រវត្តិរូប → លុបគណនី។ វានឹងលុបប្រវត្តិរូប រូបថត ការបញ្ជាទិញ ការវាយតម្លៃ រុក្ខជាតិដែលបានរក្សាទុក និងការជូនដំណឹងរបស់អ្នក ចេញពីម៉ាស៊ីនមេរបស់យើងជាអចិន្ត្រៃយ៍។ ការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន ត្រូវតែដឹកដល់ជាមុនសិន។"
+            "state" : "needs_review",
+            "value" : "យើងរក្សាទុកព័ត៌មានរបស់អ្នក ដរាបណាអ្នកនៅមានគណនី។ អ្នកអាចលុបគណនីរបស់អ្នកបានគ្រប់ពេលពី ប្រវត្តិរូប → លុបគណនី។ វានឹងលុបប្រវត្តិរូប រូបថត ការបញ្ជាទិញ រូបថតការដឹកជញ្ជូន ការវាយតម្លៃ រុក្ខជាតិដែលបានរក្សាទុក និងការជូនដំណឹងរបស់អ្នក ចេញពីម៉ាស៊ីនមេរបស់យើងជាអចិន្ត្រៃយ៍។ សម្រាប់កំណត់ត្រារបស់អ្នកដឹកជញ្ជូន យើងរក្សាទុកតែថាមានការដឹកជញ្ជូនមួយ ពេលវេលា និងសាច់ប្រាក់ដែលបានប្រមូល ដោយគ្មានអ្វីបញ្ជាក់ថាវាជារបស់អ្នកឡើយ។ ការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន ត្រូវតែដឹកដល់ជាមុនសិន។"
           }
         }
       }
@@ -5493,12 +5651,12 @@
         }
       }
     },
-    "When you create an account we store your name, email address, city and, if you add one, a profile photo. Your password is stored only in a hashed form that nobody can read. When you order we store the plants you bought, your delivery address, how you chose to pay and whether the order has been paid. We also store the reviews and ratings you post and the plants you save to My Plants." : {
+    "When you create an account we store your name, email address, city and, if you add one, a profile photo. Your password is stored only in a hashed form that nobody can read. When you order we store the plants you bought, your delivery address, phone number and delivery notes, how you chose to pay and whether the order has been paid. We also store the reviews and ratings you post and the plants you save to My Plants." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "នៅពេលអ្នកបង្កើតគណនី យើងរក្សាទុកឈ្មោះ អាសយដ្ឋានអ៊ីមែល ទីក្រុង និងរូបប្រវត្តិរូបរបស់អ្នក ប្រសិនបើអ្នកបានដាក់។ ពាក្យសម្ងាត់របស់អ្នកត្រូវបានរក្សាទុកតែក្នុងទម្រង់បំប្លែងកូដ ដែលគ្មាននរណាអាចអានបានឡើយ។ នៅពេលអ្នកបញ្ជាទិញ យើងរក្សាទុករុក្ខជាតិដែលអ្នកបានទិញ អាសយដ្ឋានដឹកជញ្ជូន វិធីទូទាត់ដែលអ្នកជ្រើសរើស និងថាតើការបញ្ជាទិញបានបង់ប្រាក់ហើយឬនៅ។ យើងក៏រក្សាទុកការវាយតម្លៃ និងពិន្ទុដែលអ្នកបង្ហោះ ព្រមទាំងរុក្ខជាតិដែលអ្នករក្សាទុកក្នុង រុក្ខជាតិរបស់ខ្ញុំ ផងដែរ។"
+            "state" : "needs_review",
+            "value" : "នៅពេលអ្នកបង្កើតគណនី យើងរក្សាទុកឈ្មោះ អាសយដ្ឋានអ៊ីមែល ទីក្រុង និងរូបប្រវត្តិរូបរបស់អ្នក ប្រសិនបើអ្នកបានដាក់។ ពាក្យសម្ងាត់របស់អ្នកត្រូវបានរក្សាទុកតែក្នុងទម្រង់បំប្លែងកូដ ដែលគ្មាននរណាអាចអានបានឡើយ។ នៅពេលអ្នកបញ្ជាទិញ យើងរក្សាទុករុក្ខជាតិដែលអ្នកបានទិញ អាសយដ្ឋានដឹកជញ្ជូន លេខទូរស័ព្ទ កំណត់ចំណាំសម្រាប់ការដឹកជញ្ជូន វិធីទូទាត់ដែលអ្នកជ្រើសរើស និងថាតើការបញ្ជាទិញបានបង់ប្រាក់ហើយឬនៅ។ យើងក៏រក្សាទុកការវាយតម្លៃ និងពិន្ទុដែលអ្នកបង្ហោះ ព្រមទាំងរុក្ខជាតិដែលអ្នករក្សាទុកក្នុង រុក្ខជាតិរបស់ខ្ញុំ ផងដែរ។"
           }
         }
       }
@@ -5569,6 +5727,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ស្លឹកឡើងលឿង"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "បាទ/ចាស"
           }
         }
       }
@@ -5655,6 +5823,18 @@
         }
       }
     },
+    "You still have a delivery to finish or cash to hand in. Please settle that with the shop first." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកនៅមានការដឹកជញ្ជូនដែលត្រូវបញ្ចប់ ឬសាច់ប្រាក់ដែលត្រូវប្រគល់។ សូមដោះស្រាយជាមួយហាងជាមុនសិន។"
+          }
+        }
+      }
+    },
     "You won't see reviews from %@ any more. You can unblock them in Profile → Blocked Users." : {
       "localizations" : {
         "km" : {
@@ -5735,6 +5915,16 @@
         }
       }
     },
+    "Your delivery" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការដឹកជញ្ជូនរបស់អ្នក"
+          }
+        }
+      }
+    },
     "Your details stay with your bank" : {
       "localizations" : {
         "km" : {
@@ -5775,12 +5965,12 @@
         }
       }
     },
-    "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery address so they can fulfil them. Apart from ABA Bank for payments, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does." : {
+    "Your name, profile photo and reviews are visible to other people who use the app. Shop staff can see your orders and delivery details so they can fulfil them, and a driver can see what they need to bring you an order. Apart from ABA Bank for payments and the map services above, we don't share your information with anyone unless the law requires it, and we only work with partners that protect it at least as well as this policy does." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "ឈ្មោះ រូបប្រវត្តិរូប និងការវាយតម្លៃរបស់អ្នក អាចមើលឃើញដោយអ្នកផ្សេងទៀតដែលប្រើកម្មវិធីនេះ។ បុគ្គលិកហាងអាចមើលឃើញការបញ្ជាទិញ និងអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នក ដើម្បីរៀបចំដឹកជញ្ជូន។ ក្រៅពីធនាគារ ABA សម្រាប់ការទូទាត់ យើងមិនចែករំលែកព័ត៌មានរបស់អ្នកជាមួយនរណាឡើយ លើកលែងតែច្បាប់តម្រូវ ហើយយើងធ្វើការតែជាមួយដៃគូដែលការពារព័ត៌មាននោះ យ៉ាងហោចណាស់ស្មើនឹងគោលការណ៍នេះ។"
+            "state" : "needs_review",
+            "value" : "ឈ្មោះ រូបប្រវត្តិរូប និងការវាយតម្លៃរបស់អ្នក អាចមើលឃើញដោយអ្នកផ្សេងទៀតដែលប្រើកម្មវិធីនេះ។ បុគ្គលិកហាងអាចមើលឃើញការបញ្ជាទិញ និងព័ត៌មានដឹកជញ្ជូនរបស់អ្នក ដើម្បីរៀបចំដឹកជញ្ជូន ហើយអ្នកដឹកជញ្ជូនអាចមើលឃើញអ្វីដែលពួកគេត្រូវការ ដើម្បីនាំការបញ្ជាទិញមកឱ្យអ្នក។ ក្រៅពីធនាគារ ABA សម្រាប់ការទូទាត់ និងសេវាកម្មផែនទីខាងលើ យើងមិនចែករំលែកព័ត៌មានរបស់អ្នកជាមួយនរណាឡើយ លើកលែងតែច្បាប់តម្រូវ ហើយយើងធ្វើការតែជាមួយដៃគូដែលការពារព័ត៌មាននោះ យ៉ាងហោចណាស់ស្មើនឹងគោលការណ៍នេះ។"
           }
         }
       }
@@ -5837,6 +6027,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការបញ្ជាទិញរបស់អ្នកត្រូវបានដឹកជញ្ជូនរួចរាល់ហើយ!"
+          }
+        }
+      }
+    },
+    "Your order is about to leave the shop." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញរបស់អ្នកហៀបនឹងចេញពីហាង។"
+          }
+        }
+      }
+    },
+    "Your order is on the way!" : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញរបស់អ្នកកំពុងធ្វើដំណើរមកហើយ!"
           }
         }
       }

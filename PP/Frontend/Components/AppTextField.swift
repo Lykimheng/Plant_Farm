@@ -14,6 +14,7 @@ struct AppTextField: View {
         case email
         case secure
         case number
+        case phone
 
         var isSecure: Bool { self == .secure }
 
@@ -23,6 +24,16 @@ struct AppTextField: View {
             case .email:  return 150
             case .secure: return 128
             case .number: return 6
+            case .phone:  return 20
+            }
+        }
+
+        var keyboardType: UIKeyboardType {
+            switch self {
+            case .plain, .secure: return .default
+            case .email:          return .emailAddress
+            case .number:         return .numberPad
+            case .phone:          return .phonePad
             }
         }
     }
@@ -67,7 +78,7 @@ struct AppTextField: View {
                 placeholder: placeholder.string(in: locale),
                 isSecure: kind.isSecure && !isRevealed,
                 maxLength: maxLength ?? kind.maxLength,
-                keyboardType: kind == .email ? .emailAddress : kind == .number ? .numberPad : .default,
+                keyboardType: kind.keyboardType,
                 contentType: textContentType,
                 capitalization: kind == .plain ? .words : .none,
                 returnKey: submitLabel.uiKitType

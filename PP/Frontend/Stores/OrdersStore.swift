@@ -5,6 +5,7 @@
 //  Created by Ly Kimheng on 12/8/26.
 //
 
+import CoreLocation
 import SwiftUI
 import Combine
 
@@ -46,7 +47,8 @@ final class OrdersStore: ObservableObject {
         defer { isLoading = false }
 
         do {
-            let response: OrdersResponse = try await client.get(API.Path.orders)
+            // in its own task: isLoading redraws the page, which would cancel a pull to refresh
+            let response: OrdersResponse = try await Task { try await client.get(API.Path.orders) }.value
             orders = response.orders.map(\.order)
             errorMessage = nil
         } catch {
@@ -61,6 +63,9 @@ final class OrdersStore: ObservableObject {
         items: [CartItem],
         total: Double,
         deliveryAddress: String,
+        contactPhone: String,
+        deliveryNotes: String,
+        coordinate: CLLocationCoordinate2D?,
         deliveryOption: String,
         paymentMethod: PaymentMethod
     ) async throws -> OrderModel {
@@ -71,6 +76,10 @@ final class OrdersStore: ObservableObject {
                 orderNumber: orderNumber,
                 total: total,
                 deliveryAddress: deliveryAddress,
+                contactPhone: contactPhone,
+                deliveryNotes: deliveryNotes,
+                latitude: coordinate?.latitude,
+                longitude: coordinate?.longitude,
                 deliveryOption: deliveryOption,
                 paymentMethod: paymentMethod.id,
                 items: items.map {
@@ -92,6 +101,9 @@ final class OrdersStore: ObservableObject {
             items: items,
             total: response.total ?? total,
             deliveryAddress: deliveryAddress,
+            contactPhone: contactPhone,
+            deliveryNotes: deliveryNotes,
+            coordinate: coordinate,
             paymentMethod: paymentMethod
         )
 

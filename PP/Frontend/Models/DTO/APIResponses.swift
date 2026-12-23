@@ -5,6 +5,7 @@
 //  Created by Ly Kimheng on 12/8/26.
 //
 
+import CoreLocation
 import Foundation
 
 // MARK: - Generic
@@ -160,11 +161,18 @@ nonisolated struct OrderDTO: Decodable {
     let paymentMethod: String?
     let paymentStatus: String?
     let createdAt: String?
+    let contactPhone: String?
+    let deliveryNotes: String?
+    let latitude: Double?
+    let longitude: Double?
+    let delivery: DeliveryDTO?
     let items: [OrderItemDTO]
 
     enum CodingKeys: String, CodingKey {
-        case id, status, total, items
+        case id, status, total, latitude, longitude, delivery, items
         case orderNumber = "order_number"
+        case contactPhone = "contact_phone"
+        case deliveryNotes = "delivery_notes"
         case deliveryAddress = "delivery_address"
         case paymentMethod = "payment_method"
         case paymentStatus = "payment_status"
@@ -180,8 +188,46 @@ nonisolated struct OrderDTO: Decodable {
             items: items.map(\.cartItem),
             total: total,
             deliveryAddress: deliveryAddress,
+            contactPhone: contactPhone ?? "",
+            deliveryNotes: deliveryNotes ?? "",
+            coordinate: coordinate,
+            delivery: delivery?.delivery,
             paymentMethod: PaymentMethod.with(id: paymentMethod ?? ""),
             paymentStatus: OrderModel.PaymentStatus(apiValue: paymentStatus)
+        )
+    }
+
+    private var coordinate: CLLocationCoordinate2D? {
+        guard let latitude, let longitude else { return nil }
+        return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
+}
+
+nonisolated struct DeliveryDTO: Decodable {
+    let status: String
+    let driverName: String?
+    let acceptedAt: String?
+    let pickedUpAt: String?
+    let deliveredAt: String?
+    let photoURL: String?
+
+    enum CodingKeys: String, CodingKey {
+        case status
+        case driverName = "driver_name"
+        case acceptedAt = "accepted_at"
+        case pickedUpAt = "picked_up_at"
+        case deliveredAt = "delivered_at"
+        case photoURL = "photo_url"
+    }
+
+    var delivery: OrderModel.Delivery {
+        OrderModel.Delivery(
+            status: OrderModel.Delivery.Status(rawValue: status) ?? .ready,
+            driverName: driverName,
+            acceptedAt: acceptedAt.map(OrderDateFormat.parse),
+            pickedUpAt: pickedUpAt.map(OrderDateFormat.parse),
+            deliveredAt: deliveredAt.map(OrderDateFormat.parse),
+            photoURL: photoURL
         )
     }
 }

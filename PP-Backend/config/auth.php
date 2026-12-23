@@ -42,6 +42,13 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // the driver portal signs in separately from the admin panel, so one
+        // browser can have both open
+        'driver' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
     ],
 
     /*

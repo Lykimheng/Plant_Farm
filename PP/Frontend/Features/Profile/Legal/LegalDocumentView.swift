@@ -65,7 +65,7 @@ struct LegalDocumentView: View {
                 .font(.system(size: 19, weight: .bold))
                 .foregroundStyle(Theme.textPrimary)
 
-            Text("Last updated \(LegalDocument.lastUpdated, format: .dateTime.day().month(.wide).year())")
+            Text("Last updated \(document.lastUpdated, format: .dateTime.day().month(.wide).year())")
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.textSecondary)
         }

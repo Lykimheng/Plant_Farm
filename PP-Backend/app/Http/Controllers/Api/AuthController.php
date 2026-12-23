@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Deliveries;
 use App\Services\OrderPayments;
 use App\Services\PayWayException;
 use Illuminate\Http\Request;
@@ -208,6 +209,11 @@ class AuthController extends Controller
 
         $user = User::where('email', $email)->first();
 
+        // anyone can guess the placeholder code, and these accounts open customers' addresses
+        if (filled(config('auth.otp_placeholder')) && ($user?->isAdmin() || $user?->isDriver())) {
+            return $this->fail('That code is wrong or has expired.');
+        }
+
         if ($refusal = $this->rejectCode($email, $code)) {
             return $refusal;
         }
@@ -282,7 +288,7 @@ class AuthController extends Controller
      * is already working on, or has been paid for, have to be finished first;
      * ones still waiting for confirmation go with the account.
      */
-    public function deleteAccount(Request $request, OrderPayments $payments)
+    public function deleteAccount(Request $request, OrderPayments $payments, Deliveries $deliveries)
     {
         $user     = $request->user();
         $password = trim((string) $request->input('password', ''));
@@ -292,8 +298,12 @@ class AuthController extends Controller
         }
 
         // or the only way back into the dashboard could be deleted from a phone
-        if ($user->is_admin) {
+        if ($user->isAdmin()) {
             return $this->fail('Admin accounts can only be removed from the admin panel.', 403);
+        }
+
+        if ($deliveries->unfinishedBusiness($user) !== null) {
+            return $this->fail('You still have a delivery to finish or cash to hand in. Please settle that with the shop first.');
         }
 
         // close open PayWay transactions first, so a saved QR code can't be paid for an order that's gone
@@ -324,7 +334,8 @@ class AuthController extends Controller
             $user->tokens()->delete();
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
 
-            // orders, saved plants, notifications, reports and blocks cascade from the row
+            // orders, saved plants, notifications, reports and blocks cascade from the row;
+            // finished deliveries stay without a name (see User::booted)
             $user->delete();
         });
 

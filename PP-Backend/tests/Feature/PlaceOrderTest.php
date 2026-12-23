@@ -67,6 +67,7 @@ class PlaceOrderTest extends TestCase
         $this->postJson('/api/orders', [
             'order_number' => 'PF-TEST-0002',
             'delivery_address' => 'No. 42, St. 271, Phnom Penh',
+            'contact_phone' => '012 345 678',
             'items' => [['plant_id' => 9999, 'plant_name' => 'Fake', 'price' => 0.01, 'quantity' => 1]],
         ])->assertStatus(422)->assertJson(['success' => false]);
 
@@ -81,6 +82,7 @@ class PlaceOrderTest extends TestCase
             'user_id' => $other->id,
             'order_number' => 'PF-TEST-0003',
             'delivery_address' => 'No. 42, St. 271, Phnom Penh',
+            'contact_phone' => '012 345 678',
             'items' => [['plant_id' => $this->monstera->id, 'quantity' => 1]],
         ])->assertOk();
 
@@ -92,6 +94,7 @@ class PlaceOrderTest extends TestCase
         return $this->postJson('/api/orders', [
             'order_number' => 'PF-TEST-0001',
             'delivery_address' => 'No. 42, St. 271, Phnom Penh',
+            'contact_phone' => '012 345 678',
             'delivery_option' => $delivery,
             'total' => $total,
             'items' => [

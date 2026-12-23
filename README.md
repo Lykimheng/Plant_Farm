@@ -1,19 +1,19 @@
 # Plant Farm
 
-A native iOS plant shopping and plant-care companion app, built with SwiftUI (MVVM), backed by a Laravel REST API and a Filament admin dashboard.
+A native iOS plant shopping and plant-care companion app, built with SwiftUI (MVVM), backed by a Laravel REST API, a Filament admin dashboard and a web portal for delivery drivers.
 
 ## Tech Stack
 
 - **iOS App:** Swift, SwiftUI, MVVM, Combine, async/await networking
 - **Plant recognition & health check:** two Core ML image classifiers (Create ML) run on-device through Vision
 - **Backend:** Laravel 13 (PHP 8.4) REST API
-- **Admin dashboard:** Filament 5
+- **Admin dashboard and driver portal:** Filament 5
 - **Database:** MySQL 8 (via Docker), phpMyAdmin
 
 ## Prerequisites
 
 - [Xcode](https://developer.apple.com/xcode/) (latest version recommended)
-- [PHP 8.2+](https://www.php.net/) and [Composer](https://getcomposer.org/)
+- [PHP 8.2+](https://www.php.net/) with the `gd` and `exif` extensions (for delivery photos), and [Composer](https://getcomposer.org/)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) — runs MySQL
 
 ## Dependencies
@@ -65,7 +65,7 @@ php artisan make:filament-user
 Then mark that user as an admin so they can open the dashboard:
 
 ```bash
-php artisan tinker --execute="App\Models\User::where('email','YOUR_EMAIL')->update(['is_admin' => true]);"
+php artisan tinker --execute="App\Models\User::where('email','YOUR_EMAIL')->update(['role' => 'admin']);"
 ```
 
 ### 4. Run the API server
@@ -248,7 +248,8 @@ Open **http://localhost:8001/admin** and sign in with your admin account.
 | **Plants** | Add, edit, and delete catalog products. Upload a product image, pick a category, set price/discount, and toggle "Show in Popular". Changes appear in the app on next refresh. |
 | **Orders** | Review customer orders and their line items, and change order status. Setting a status to Confirmed / Cancelled / Rejected / Delivered automatically sends the customer an in-app notification. |
 | **Reviews** | Moderate customer reviews — hide or unhide them. Hidden reviews disappear from the app and stop counting toward a plant's rating, but the text is kept and the author can still see it. Admins can't author or edit review text. The **Reports** column and the red badge in the sidebar count reviews customers have reported from the app; open one to see who reported it and why. |
-| **Users** | View registered customers and their order counts. Create a new admin, or grant/revoke admin access with the "Admin access" toggle. |
+| **Deliveries** | **Ready for delivery** on a confirmed order's page sends it out to the drivers (see below). Follow every order that was sent out: who has it, when it was ready, accepted, picked up and delivered, and the cash collected. The tabs show what is waiting for a driver, in progress or failed; the red badge in the sidebar counts failed ones. Below the list are totals per driver. |
+| **Users** | View customers, drivers and admins. Create a driver or another admin, or change what an account can do with its **Role**. |
 
 Uploaded product images are written to `public/uploads/plants/` and served at
 `/uploads/plants/<filename>`.
@@ -256,21 +257,67 @@ Uploaded product images are written to `public/uploads/plants/` and served at
 ### Managing your own admin account
 
 Click your avatar (top right) → **Profile** to change your own name, email, and
-password. Only accounts with `is_admin = 1` can sign in to the panel at all.
+password. Only accounts with the Admin role can sign in to the panel at all.
 
 To add another admin: **Users → New user**, fill in name/email/password and
-switch on **Admin access**.
+set **Role** to Admin.
+
+## Deliveries and the driver portal
+
+Drivers use a web page made for phones, at **http://localhost:8001/driver**. On
+their phone, open it with the Mac's address instead
+(`http://<YOUR_MAC>.local:8001/driver`). The phone has to be on the same Wi-Fi
+until the backend runs on a public HTTPS address.
+
+**Adding a driver.** In the dashboard: **Users → New user**, fill in
+name/email/password and set **Role** to Driver. They sign in at `/driver` with
+that email and password. A driver account can't open `/admin`, and an admin or
+customer account can't open `/driver`.
+
+**How a delivery goes:**
+
+1. The admin confirms the order and clicks **Ready for delivery**. Every driver
+   sees it under Available, or the admin picks one driver.
+2. The first driver to accept gets it. Only now do they see the customer's
+   name, phone number, address, notes and location.
+3. **Picked up** sets the order to In Transit and tells the customer it's on
+   the way.
+4. **Delivered** sets the order to Delivered. If it isn't paid yet, the driver
+   first confirms they collected the cash, which marks the order as paid. They
+   can add a photo, which the customer sees on the order.
+5. **Couldn't deliver** asks for a reason. The order stays In Transit and shows
+   up under Failed until the admin sends it out again with **Try again**, marks
+   it as delivered or cancels it.
+
+The admin can change the driver at any point, or use **Mark as delivered** for a
+customer who came to the shop. Once a delivery is finished, the driver no longer
+sees the customer's details.
+
+**Cash.** What a driver collected adds up under Cash to hand in, on their own
+dashboard and in the admin's driver totals. **Received** clears it. A driver who
+still has a delivery or cash can't be deleted.
+
+**Location.** An order to the address the app suggests carries the phone's
+position. For an address the customer types, the app looks it up on Apple Maps
+and saves the location only if they confirm it. Without a location, the
+driver's map buttons search for the typed address.
+
+The dashboard and the portal show times in `SHOP_TIMEZONE` (`Asia/Phnom_Penh`).
+The customer sees the driver's first name, the times and the photo in the app,
+but there are no push notifications yet: news about an order only shows once
+they open the app.
 
 ## Where data lives
 
-Two separate places — a backup needs **both**:
+Three separate places — a backup needs **all** of them:
 
 | What | Where | Notes |
 |---|---|---|
 | Database (users, plants, orders, notifications) | Docker volume `pp-backend_pp_mysql_data` | Managed by Docker, not a folder you can browse on macOS. Survives `docker compose down`, but **`docker compose down -v` deletes it permanently.** |
 | Images (plants, banners, categories, avatars) | `PP-Backend/public/uploads/` | Ordinary files on disk. Deleting the project folder deletes them. |
+| Delivery photos | `PP-Backend/storage/app/private/deliveries/` | Also ordinary files, but not public: the customer gets a link that expires. |
 
-Because the two are independent, restoring one without the other leaves broken
+Because they are independent, restoring one without the other leaves broken
 image links (a plant row pointing at a file that no longer exists, or vice versa).
 
 Back up the database:
@@ -318,7 +365,7 @@ and signs out when the server answers 401. After pulling this change run
 | `POST` | `/reviews/{id}/report`, `/reviews/{id}/block` | token | Report a review (`reason`: `spam`, `offensive`, `misleading`, `other`) / block its author |
 | `GET` `DELETE` | `/blocked_users`, `/blocked_users/{id}` | token | The reviewers you blocked / unblock one |
 | `GET` `POST` `DELETE` | `/my_plants` | token | Personal plant tracker |
-| `GET` `POST` | `/orders` | token | Order history, checkout (`payment_method`: `khqr`, `card` or `cod`) |
+| `GET` `POST` | `/orders` | token | Order history with its delivery, checkout (`payment_method`: `khqr`, `card` or `cod`; `contact_phone` is required, `delivery_notes`, `latitude` and `longitude` are optional) |
 | `POST` | `/orders/{id}/cancel` | token | Cancel your own order while it is still pending and unpaid |
 | `POST` | `/orders/{id}/payments` | token | Start paying an order with ABA PayWay (`method`: `khqr` or `card`) |
 | `GET` | `/orders/{id}/payment` | token | The latest payment attempt, re-checked with PayWay while it's open |
@@ -327,7 +374,7 @@ and signs out when the server answers 401. After pulling this change run
 | `GET` `PUT` `DELETE` | `/notifications` | token | Notifications, mark read, clear |
 
 Customers can only cancel a pending order; every other status change is made
-by an admin in the dashboard. The old `<name>.php` aliases were removed — those
+by an admin in the dashboard or a driver in the portal. The old `<name>.php` aliases were removed — those
 builds of the app never received a token, so they can't sign in any more.
 
 **Password reset.** `forgot_password` emails a 6-digit code (valid 60 minutes,
@@ -341,8 +388,9 @@ Set the `MAIL_*` values in `.env` to a real SMTP server to deliver it.
 **Placeholder code.** Until real delivery is set up, `OTP_PLACEHOLDER_CODE`
 makes every password code that fixed value and sends nothing. It defaults to
 `123456` when `APP_ENV=local` and is off otherwise. While it is on, anyone who
-knows an account's email can reset its password, so leave it empty on a public
-server. Changing the password from Profile uses the same codes
+knows a customer's email can reset their password, so leave it empty on a public
+server. It never works for driver and admin accounts, which always get a real
+code. Changing the password from Profile uses the same codes
 (`change_password_code`, then `change_password`) and signs out every other
 device.
 
@@ -351,7 +399,8 @@ user with their orders, saved plants, reviews, notifications, tokens and
 profile photo. Orders still pending and unpaid go with the account (an open
 PayWay transaction is closed first). An order that is paid, confirmed or on its
 way blocks the deletion until it is delivered, and admin accounts can only be
-removed in the dashboard.
+removed in the dashboard. A finished delivery stays for the driver's totals, but
+without the order, the photo or anything else about the customer.
 
 **Reported reviews and blocks.** A reported review disappears for the person
 who reported it and shows up under Reviews in the dashboard; everyone else
@@ -451,12 +500,14 @@ Plant_Farm/
 │       │   ├── Scan/            # Camera capture, Core ML plant identification, results
 │       │   └── Profile/         # Account, orders, wishlist, notifications
 │       └── Platform/        # Camera, photo library, location, MapKit wrappers
-└── PP-Backend/              # Laravel API + Filament admin
+└── PP-Backend/              # Laravel API + Filament admin + driver portal
     ├── app/
     │   ├── Http/Controllers/Api/   # API endpoints
     │   ├── Models/                 # Eloquent models
     │   ├── Observers/              # Order → notification rules
-    │   └── Filament/Resources/     # Admin dashboard
+    │   ├── Services/               # ABA PayWay payments, deliveries
+    │   ├── Filament/Resources/     # Admin dashboard
+    │   └── Filament/Driver/        # Driver portal
     ├── database/migrations/
     ├── public/uploads/             # Plant, banner, category, avatar images
     ├── routes/api.php
@@ -472,7 +523,7 @@ Plant_Farm/
   and that `.env` has `DB_PORT=3307`.
 - **Physical device can't connect** — the server must be started with
   `--host=0.0.0.0`, and the phone must be on the same Wi-Fi.
-- **Admin login says access denied** — the account needs `is_admin = 1`
-  (see step 3).
+- **Admin or driver login is refused** — the account needs the matching role:
+  admin for `/admin` (see step 3), driver for `/driver`.
 - **Images 404 after adding a product** — confirm the file landed in
   `PP-Backend/public/uploads/plants/`.

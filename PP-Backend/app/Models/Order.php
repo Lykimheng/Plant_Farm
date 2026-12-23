@@ -11,6 +11,7 @@ class Order extends Model
 {
     protected $fillable = [
         'user_id', 'order_number', 'status', 'total', 'delivery_address',
+        'contact_phone', 'delivery_notes', 'delivery_option', 'latitude', 'longitude',
         'payment_method', 'payment_status', 'paid_at',
     ];
 
@@ -21,6 +22,8 @@ class Order extends Model
         return [
             'total'      => 'float',
             'user_id'    => 'integer',
+            'latitude'   => 'float',
+            'longitude'  => 'float',
             'created_at' => 'datetime',
             'paid_at'    => 'datetime',
         ];
@@ -36,8 +39,24 @@ class Order extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function delivery()
+    {
+        return $this->hasOne(Delivery::class);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** What the driver has to collect at the door; nothing once the order is paid. */
+    public function amountToCollect(): float
+    {
+        return $this->payment_status === 'paid' ? 0.0 : $this->total;
+    }
+
+    public function hasLocation(): bool
+    {
+        return $this->latitude !== null && $this->longitude !== null;
     }
 }
