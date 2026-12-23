@@ -21,6 +21,11 @@ class PlantController extends Controller
             'counting'       => (int) $plant->counting,
             'is_popular'     => (bool) $plant->is_popular,
             'discount_price' => $plant->discount_price !== null ? (float) $plant->discount_price : null,
+            'watering'       => $plant->watering,
+            'sunlight'       => $plant->sunlight,
+            'care_level'     => $plant->care_level,
+            'watering_tip'   => $plant->watering_tip,
+            'in_stock'       => ! $plant->isSoldOut(),
         ]);
 
         return response()->json([

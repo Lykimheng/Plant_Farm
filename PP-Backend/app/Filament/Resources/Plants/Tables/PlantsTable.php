@@ -9,9 +9,12 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class PlantsTable
 {
@@ -43,6 +46,10 @@ class PlantsTable
                     ->placeholder('—')
                     ->sortable(),
 
+                ToggleColumn::make('in_stock')
+                    ->label('In stock')
+                    ->sortable(),
+
                 IconColumn::make('is_popular')
                     ->label('Popular')
                     ->boolean()
@@ -66,9 +73,20 @@ class PlantsTable
                 TernaryFilter::make('is_popular')
                     ->label('Popular'),
 
+                TernaryFilter::make('in_stock')
+                    ->label('In stock'),
+
                 TernaryFilter::make('discount_price')
                     ->label('On offer')
                     ->nullable(),
+
+                Filter::make('missing_care')
+                    ->label('No care info yet')
+                    ->query(fn (Builder $query) => $query
+                        ->whereNull('watering')
+                        ->whereNull('sunlight')
+                        ->whereNull('care_level')
+                        ->whereNull('watering_tip')),
             ])
             ->recordActions([
                 EditAction::make(),

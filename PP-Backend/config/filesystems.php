@@ -40,6 +40,14 @@ return [
             'throw' => false,
         ],
 
+        // same again for the Home banners
+        'banners' => [
+            'driver' => 'local',
+            'root' => public_path('uploads/banners'),
+            'url' => '/uploads/banners',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
 
         'local' => [
             'driver' => 'local',

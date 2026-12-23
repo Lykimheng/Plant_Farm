@@ -49,7 +49,7 @@ struct PlantDetailView: View {
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     infoBlock
-                    quantityBlock
+                    if plant.inStock { quantityBlock }
                     descriptionBlock
                     careBlock
                     ReviewsSection(plant: plant, store: reviews, showWriteSheet: $showWriteReview)
@@ -239,13 +239,50 @@ struct PlantDetailView: View {
 
     // MARK: - Care
 
+    private var hasCareTiles: Bool {
+        plant.watering != nil || plant.sunlight != nil || plant.careLevel != nil
+    }
+
+    @ViewBuilder
     private var careBlock: some View {
-        HStack(spacing: Theme.Spacing.md) {
-            careTile(icon: Icons.waterFilled, title: "Water", value: "Weekly")
-            careTile(icon: Icons.sun, title: "Light", value: "Bright")
-            careTile(icon: Icons.myPlants, title: "Care", value: "Easy")
+        if hasCareTiles || plant.wateringTip != nil {
+            VStack(spacing: Theme.Spacing.md) {
+                if hasCareTiles {
+                    HStack(spacing: Theme.Spacing.md) {
+                        if let watering = plant.watering {
+                            careTile(icon: Icons.waterFilled, title: "Water", value: watering.title)
+                        }
+                        if let sunlight = plant.sunlight {
+                            careTile(icon: Icons.sun, title: "Light", value: sunlight.title)
+                        }
+                        if let careLevel = plant.careLevel {
+                            careTile(icon: Icons.myPlants, title: "Care", value: careLevel.shortName)
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if let wateringTip = plant.wateringTip {
+                    careTip(wateringTip)
+                }
+            }
+            .padding(.horizontal, Theme.Spacing.lg)
         }
-        .padding(.horizontal, Theme.Spacing.lg)
+    }
+
+    private func careTip(_ tip: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+            Image(systemName: Icons.water)
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.brand)
+                .accessibilityHidden(true)
+            Text(tip)
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardSurface(radius: Theme.Radius.md, padding: Theme.Spacing.md)
     }
 
     private func careTile(icon: String, title: LocalizedStringResource, value: LocalizedStringResource) -> some View {
@@ -256,11 +293,13 @@ struct PlantDetailView: View {
             Text(value)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
+                .multilineTextAlignment(.center)
             Text(title)
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.textTertiary)
         }
-        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Theme.Spacing.xs)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, Theme.Spacing.md)
         .cardBackground(radius: Theme.Radius.md)
         .accessibilityElement(children: .combine)
@@ -285,10 +324,11 @@ struct PlantDetailView: View {
                 }
             }
 
-            Button("Add to Cart") {
+            Button(plant.inStock ? "Add to Cart" : "Out of stock") {
                 cart.add(listing.purchasable, quantity: quantity)
             }
             .buttonStyle(.primary)
+            .disabled(!plant.inStock)
         }
         .padding(.horizontal, Theme.Spacing.lg)
         .padding(.vertical, Theme.Spacing.md)

@@ -53,7 +53,7 @@ nonisolated struct MyPlantModel: Identifiable, Hashable {
         }
 
         /// For tight spots like a segmented control, where "care" is already implied.
-        var shortName: String {
+        var shortName: LocalizedStringResource {
             switch self {
             case .easy:     return "Easy"
             case .moderate: return "Moderate"

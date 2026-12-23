@@ -104,6 +104,13 @@ class OrderController extends Controller
                 ], 422);
             }
 
+            if ($plant->isSoldOut()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'An item in your cart is out of stock. Remove it to place your order.',
+                ], 422);
+            }
+
             $price = $plant->discount_price !== null && $plant->discount_price < $plant->price
                 ? $plant->discount_price
                 : $plant->price;

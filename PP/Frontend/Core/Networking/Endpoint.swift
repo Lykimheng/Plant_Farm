@@ -45,6 +45,7 @@ nonisolated enum API {
         static let updateProfile = "update_profile"
         static let uploadAvatar = "upload_avatar"
         static let plants = "plants"
+        static let banners = "banners"
         static let reviews = "reviews"
         static func reportReview(_ id: Int) -> String { "reviews/\(id)/report" }
         static func blockReviewAuthor(_ id: Int) -> String { "reviews/\(id)/block" }

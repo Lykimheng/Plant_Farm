@@ -9,6 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
+    @StateObject private var bannersStore = BannersStore()
     @EnvironmentObject private var catalog: PlantsStore
     @State private var scrollOffset: CGFloat = 0
     private var isHeaderCollapsed: Bool { scrollOffset > 40 }
@@ -34,6 +35,7 @@ struct HomeView: View {
             PlantDetailView(listing: listing)
         }
         .task { await catalog.loadIfNeeded() }
+        .task { await bannersStore.loadIfNeeded() }
     }
 
     private static let topAnchor = "home-top"
@@ -48,8 +50,8 @@ struct HomeView: View {
                 if viewModel.isSearching {
                     searchResults
                 } else {
-                    if viewModel.selectedCategory == .all {
-                        BannerCarousel()
+                    if viewModel.selectedCategory == .all, bannersStore.banners?.isEmpty != true {
+                        BannerCarousel(banners: bannersStore.banners ?? [])
                             .padding(.horizontal, Theme.Spacing.lg)
                     }
 
@@ -77,7 +79,14 @@ struct HomeView: View {
         } action: { _, newValue in
             scrollOffset = newValue
         }
-        .refreshable { await catalog.load() }
+        .refreshable {
+            // loading redraws this view, which cancels the refresh task, so the requests get their own
+            await Task {
+                async let banners: Void = bannersStore.load()
+                await catalog.load()
+                await banners
+            }.value
+        }
     }
 
     // MARK: - Sections

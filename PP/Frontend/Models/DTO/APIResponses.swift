@@ -74,19 +74,32 @@ nonisolated struct PlantDTO: Decodable {
     let counting: Int
     let isPopular: Bool
     let discountPrice: Double?
+    let watering: String?
+    let sunlight: String?
+    let careLevel: String?
+    let wateringTip: String?
+    let inStock: Bool?
 
     enum CodingKeys: String, CodingKey {
-        case id, image, name, type, price, description, rating, counting
+        case id, image, name, type, price, description, rating, counting, watering, sunlight
         case typePlant = "type_plant"
         case isPopular = "is_popular"
         case discountPrice = "discount_price"
+        case careLevel = "care_level"
+        case wateringTip = "watering_tip"
+        case inStock = "in_stock"
     }
 
     var plant: PlantModel {
         PlantModel(
             id: id, image: image, name: name, type: type,
             typePlant: typePlant, price: price,
-            description: description, rating: rating, counting: counting
+            description: description, rating: rating, counting: counting,
+            watering: watering.flatMap(WateringInterval.init(rawValue:)),
+            sunlight: sunlight.flatMap(SunlightNeed.init(rawValue:)),
+            careLevel: careLevel.flatMap(MyPlantModel.CareLevel.init(rawValue:)),
+            wateringTip: wateringTip,
+            inStock: inStock ?? true
         )
     }
 
@@ -94,6 +107,12 @@ nonisolated struct PlantDTO: Decodable {
         guard let discountPrice, discountPrice < price else { return nil }
         return PlantListing(plant, discountPrice: discountPrice)
     }
+}
+
+nonisolated struct BannersResponse: APIResponse {
+    let success: Bool
+    let message: String?
+    let banners: [BannerModel]
 }
 
 // MARK: - My plants

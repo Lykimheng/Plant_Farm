@@ -73,6 +73,25 @@ class PlaceOrderTest extends TestCase
         $this->assertSame(0, Order::count());
     }
 
+    public function test_an_order_with_a_sold_out_plant_is_refused(): void
+    {
+        $this->fig->update(['in_stock' => false]);
+
+        $this->placeOrder(total: 85.00, monsteraPrice: 18.00, figPrice: 47.50)
+            ->assertStatus(422)
+            ->assertJson([
+                'success' => false,
+                'message' => 'An item in your cart is out of stock. Remove it to place your order.',
+            ]);
+
+        // the monstera is still available, but half an order isn't what they asked for
+        $this->assertSame(0, Order::count());
+        $this->assertSame(0, $this->user->appNotifications()->count());
+
+        $this->fig->update(['in_stock' => true]);
+        $this->placeOrder(total: 85.00, monsteraPrice: 18.00, figPrice: 47.50)->assertOk();
+    }
+
     public function test_order_belongs_to_the_token_user_not_the_sent_user_id(): void
     {
         $other = User::forceCreate(['name' => 'Other', 'email' => 'other@example.test', 'password' => 'secret123']);

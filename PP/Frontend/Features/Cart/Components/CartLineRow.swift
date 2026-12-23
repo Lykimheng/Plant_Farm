@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CartLineRow: View {
     let item: CartItem
+    var isInStock = true
     var onIncrease: () -> Void
     var onDecrease: () -> Void
     var onDelete: () -> Void
@@ -42,9 +43,15 @@ struct CartLineRow: View {
                     .accessibilityLabel("Remove \(item.plant.name) from cart")
                 }
 
-                Text("\(item.plant.price.priceText) each")
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(Theme.textTertiary)
+                if isInStock {
+                    Text("\(item.plant.price.priceText) each")
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(Theme.textTertiary)
+                } else {
+                    Text("Out of stock")
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(Theme.danger)
+                }
 
                 Spacer(minLength: Theme.Spacing.xs)
 

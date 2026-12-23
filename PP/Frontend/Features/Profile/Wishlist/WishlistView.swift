@@ -31,7 +31,7 @@ struct WishlistView: View {
                             .padding(.horizontal, Theme.Spacing.lg)
 
                         LazyVGrid(columns: .plantGrid, spacing: Theme.Spacing.lg) {
-                            ForEach(wishlist.items) { plant in
+                            ForEach(wishlist.items.map(catalog.latest)) { plant in
                                 NavigationLink(value: catalog.listing(for: plant)) {
                                     WishlistCard(plant: plant)
                                 }

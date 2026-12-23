@@ -245,13 +245,21 @@ Open **http://localhost:8001/admin** and sign in with your admin account.
 | Section | What you can do |
 |---|---|
 | **Dashboard** | Revenue (total and this month), order count with pending backlog, customer count, catalog size and average rating. Plus a 30-day revenue line chart, an orders-by-status doughnut, and a best-sellers table. Cancelled and rejected orders are excluded from revenue. |
-| **Plants** | Add, edit, and delete catalog products. Upload a product image, pick a category, set price/discount, and toggle "Show in Popular". Changes appear in the app on next refresh. |
-| **Orders** | Review customer orders and their line items, and change order status. Setting a status to Confirmed / Cancelled / Rejected / Delivered automatically sends the customer an in-app notification. |
+| **Plants** | Add, edit, and delete catalog products. Upload a product image, pick a category, set price/discount, and toggle "Show in Popular". Switch **In stock** off (in the form or straight from the table) when a plant sells out: the app marks it "Out of stock" and orders for it are refused. The **Care** section fills the tiles on the plant's page and pre-fills Add a plant; the app hides whatever is left empty, and the "No care info yet" filter lists the plants still to do. Changes appear in the app on next refresh. |
+| **Orders** | Review customer orders and their line items, and change order status. Setting a status to Confirmed / Cancelled / Rejected / Delivered automatically sends the customer an in-app notification. The badge in the sidebar counts new orders nobody has confirmed yet. |
+| **Banners** | The slideshow at the top of the app's Home screen. Upload a 16:9 image, describe it for VoiceOver, drag to reorder, link it to a plant's page, or switch it off. With every banner off the app shows no slideshow; if the banners can't be loaded it falls back to `photo1`–`photo4`. |
 | **Reviews** | Moderate customer reviews — hide or unhide them. Hidden reviews disappear from the app and stop counting toward a plant's rating, but the text is kept and the author can still see it. Admins can't author or edit review text. The **Reports** column and the red badge in the sidebar count reviews customers have reported from the app; open one to see who reported it and why. |
 | **Users** | View registered customers and their order counts. Create a new admin, or grant/revoke admin access with the "Admin access" toggle. |
 
 Uploaded product images are written to `public/uploads/plants/` and served at
-`/uploads/plants/<filename>`.
+`/uploads/plants/<filename>`; banners go to `public/uploads/banners/`.
+
+After pulling the care, stock and banner changes run `php artisan migrate` once.
+Every existing plant starts in stock and without care info.
+
+The care options are listed in both `PlantForm.php` and the app (`PlantCare.swift`
+and `CareLevel` in `MyPlantModel.swift`). Change them together: the app hides an
+option it doesn't know, and `PlantCatalogTest` fails when the two lists differ.
 
 ### Managing your own admin account
 
@@ -312,7 +320,8 @@ and signs out when the server answers 401. After pulling this change run
 | `DELETE` | `/user` | token | Delete the account and everything it owns (`password` to confirm) |
 | `PUT` | `/update_profile` | token | Change display name |
 | `POST` | `/upload_avatar` | token | Upload profile photo (base64) |
-| `GET` | `/plants` | | Plant catalog |
+| `GET` | `/plants` | | Plant catalog, with care info and whether each plant is in stock |
+| `GET` | `/banners` | | Home screen banners that are switched on, in order |
 | `GET` | `/reviews` | optional | Plant reviews; with a token, also your own review |
 | `POST` `DELETE` | `/reviews` | token | Post/edit or delete your review |
 | `POST` | `/reviews/{id}/report`, `/reviews/{id}/block` | token | Report a review (`reason`: `spam`, `offensive`, `misleading`, `other`) / block its author |

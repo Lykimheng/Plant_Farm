@@ -34,6 +34,24 @@ class OrderResource extends Resource
         return false;   // orders originate from the mobile app
     }
 
+    /** New orders nobody has confirmed yet. */
+    public static function getNavigationBadge(): ?string
+    {
+        $pending = Order::where('status', 'pending')->count();
+
+        return $pending > 0 ? (string) $pending : null;
+    }
+
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'warning';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'Awaiting confirmation';
+    }
+
     public static function getRelations(): array
     {
         return [
