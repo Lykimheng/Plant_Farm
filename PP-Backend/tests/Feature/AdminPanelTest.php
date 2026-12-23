@@ -5,11 +5,15 @@ namespace Tests\Feature;
 use App\Filament\Resources\Banners\Pages\CreateBanner;
 use App\Filament\Resources\Banners\Pages\ListBanners;
 use App\Filament\Resources\Orders\OrderResource;
+use App\Filament\Resources\Perks\Pages\CreatePerk;
+use App\Filament\Resources\Perks\Pages\EditPerk;
+use App\Filament\Resources\Perks\Pages\ListPerks;
 use App\Filament\Resources\Plants\Pages\CreatePlant;
 use App\Filament\Resources\Plants\Pages\EditPlant;
 use App\Filament\Resources\Plants\Pages\ListPlants;
 use App\Models\Banner;
 use App\Models\Order;
+use App\Models\Perk;
 use App\Models\Plant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -128,6 +132,42 @@ class AdminPanelTest extends TestCase
         Livewire::test(CreateBanner::class)
             ->call('create')
             ->assertHasFormErrors(['image' => 'required', 'description' => 'required']);
+    }
+
+    public function test_perks_are_added_edited_hidden_and_reordered(): void
+    {
+        Livewire::test(CreatePerk::class)
+            ->fillForm(['icon' => 'gift', 'title' => 'Free pot', 'subtitle' => 'With every cactus.'])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $perk = Perk::where('title', 'Free pot')->sole();
+        $this->assertTrue($perk->is_active);
+        $this->assertSame(4, $perk->sort_order);
+
+        Livewire::test(EditPerk::class, ['record' => $perk->id])
+            ->fillForm(['title_km' => 'ផើងឥតគិតថ្លៃ', 'subtitle_km' => ''])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        // empty means empty: the app falls back to English for null
+        $this->assertSame(['ផើងឥតគិតថ្លៃ', null], [$perk->refresh()->title_km, $perk->subtitle_km]);
+
+        $others = Perk::whereKeyNot($perk->id)->orderBy('sort_order')->pluck('id')->all();
+
+        Livewire::test(ListPerks::class)
+            ->call('reorderTable', array_map('strval', [$perk->id, ...$others]))
+            ->call('updateTableColumnState', 'is_active', (string) $others[0], false);
+
+        $this->assertSame(['Free pot', 'Five free coupons', 'Free delivery'], $this->getJson('/api/perks')->json('perks.*.title'));
+    }
+
+    public function test_a_perk_needs_english_text_and_an_icon_from_the_list(): void
+    {
+        Livewire::test(CreatePerk::class)
+            ->fillForm(['icon' => 'dragon', 'title_km' => 'ផើងឥតគិតថ្លៃ'])
+            ->call('create')
+            ->assertHasFormErrors(['icon', 'title' => 'required', 'subtitle' => 'required']);
     }
 
     public function test_the_orders_menu_item_counts_pending_orders(): void

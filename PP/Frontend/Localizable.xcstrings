@@ -235,32 +235,12 @@
         }
       }
     },
-    "20% off every purchase." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "បញ្ចុះ 20% គ្រប់ការទិញ។"
-          }
-        }
-      }
-    },
     "A confirmation was sent to %@." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការបញ្ជាក់ត្រូវបានផ្ញើទៅ %@។"
-          }
-        }
-      }
-    },
-    "A welcome gift for new gardeners." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "អំណោយស្វាគមន៍សម្រាប់អ្នកដាំដុះថ្មី។"
           }
         }
       }
@@ -2007,32 +1987,12 @@
         }
       }
     },
-    "Five free coupons" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "គូប៉ុងឥតគិតថ្លៃ"
-          }
-        }
-      }
-    },
     "Forgot password?" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ភ្លេចពាក្យសម្ងាត់?"
-          }
-        }
-      }
-    },
-    "Free delivery" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ដឹកជញ្ជូនឥតគិតថ្លៃ"
           }
         }
       }
@@ -2703,16 +2663,6 @@
         }
       }
     },
-    "Membership" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "សមាជិកភាព"
-          }
-        }
-      }
-    },
     "Might be showing: %@" : {
       "localizations" : {
         "km" : {
@@ -3189,16 +3139,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ធម្មតា"
-          }
-        }
-      }
-    },
-    "On any address within 3 km." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "សម្រាប់អាសយដ្ឋានណាមួយក្នុងចម្ងាយ 3 គីឡូម៉ែត្រ។"
           }
         }
       }

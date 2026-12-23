@@ -115,6 +115,12 @@ nonisolated struct BannersResponse: APIResponse {
     let banners: [BannerModel]
 }
 
+nonisolated struct PerksResponse: APIResponse {
+    let success: Bool
+    let message: String?
+    let perks: [PerkModel]
+}
+
 // MARK: - My plants
 
 nonisolated struct MyPlantsResponse: APIResponse {
