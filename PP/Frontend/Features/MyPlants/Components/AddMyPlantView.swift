@@ -18,6 +18,7 @@ struct AddMyPlantView: View {
     @State private var wateringInterval = WateringInterval.weekly
     @State private var sunlight = SunlightNeed.partial
     @State private var isSaving = false
+    @State private var errorMessage: LocalizedStringResource?
     private var availablePlants: [PlantModel] {
         var seen = Set<String>()
         return catalog.plants.filter { seen.insert($0.name).inserted }
@@ -85,9 +86,9 @@ struct AddMyPlantView: View {
                     }
                 }
 
-                if myPlants.errorMessage != nil {
+                if errorMessage != nil {
                     Section {
-                        InlineError(message: myPlants.errorMessage)
+                        InlineError(message: errorMessage)
                     }
                 }
             }
@@ -115,20 +116,26 @@ struct AddMyPlantView: View {
     private func save() {
         guard let selectedPlant else { return }
         isSaving = true
+        errorMessage = nil
 
         Task {
-            let added = await myPlants.add(
-                MyPlantModel(
-                    image: selectedPlant.image,
-                    name: selectedPlant.name,
-                    species: species.trimmed,
-                    careLevel: careLevel,
-                    nextWatering: wateringInterval.label,
-                    sunlight: sunlight.label
+            do {
+                try await myPlants.add(
+                    MyPlantModel(
+                        image: selectedPlant.image,
+                        name: selectedPlant.name,
+                        species: species.trimmed,
+                        careLevel: careLevel,
+                        nextWatering: wateringInterval.label,
+                        sunlight: sunlight.label
+                    )
                 )
-            )
+                dismiss()
+            } catch {
+                errorMessage = error.userMessage
+                AppLog.network("add my plant", error)
+            }
             isSaving = false
-            if added { dismiss() }
         }
     }
 }

@@ -11,6 +11,7 @@ struct MyPlantsView: View {
     @EnvironmentObject private var myPlants: MyPlantsStore
     @EnvironmentObject private var user: UserStore
     @EnvironmentObject private var catalog: PlantsStore
+    @EnvironmentObject private var toast: ToastCenter
 
     @State private var selectedDate = Date()
     @State private var showAddPlant = false
@@ -97,12 +98,21 @@ struct MyPlantsView: View {
             // one column on phones; side by side on iPad instead of banner-wide cards
             LazyVGrid(columns: .cardGrid, spacing: Theme.Spacing.lg) {
                 ForEach(myPlants.plants) { plant in
-                    MyPlantCard(plant: plant) {
-                        Task { await myPlants.remove(plant) }
-                    }
+                    MyPlantCard(plant: plant) { remove(plant) }
                 }
             }
             .padding(.horizontal, Theme.Spacing.lg)
+        }
+    }
+
+    private func remove(_ plant: MyPlantModel) {
+        Task {
+            do {
+                try await myPlants.remove(plant)
+            } catch {
+                toast.show(error.userMessage, icon: Icons.warning, duration: 3)
+                AppLog.network("remove my plant", error)
+            }
         }
     }
 
@@ -219,5 +229,6 @@ struct WeekStrip: View {
             .environmentObject(MyPlantsStore())
             .environmentObject(UserStore())
             .environmentObject(PlantsStore())
+            .environmentObject(ToastCenter())
     }
 }

@@ -72,7 +72,7 @@ struct MainTabView: View {
         await router.clearScreen()
         if let order = orders.order(withNumber: number) {
             router.open(order)
-        } else if let problem = orders.errorMessage {
+        } else if let problem = orders.loadError {
             toast.show(problem, icon: Icons.warning)
         }
     }

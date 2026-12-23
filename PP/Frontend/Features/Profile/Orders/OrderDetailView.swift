@@ -15,6 +15,8 @@ struct OrderDetailView: View {
     @EnvironmentObject private var toast: ToastCenter
 
     @State private var showCancelAlert = false
+    @State private var isCancelling = false
+    @State private var cancelError: LocalizedStringResource?
     @State private var showPayment = false
     private var current: OrderModel {
         orders.latest(order)
@@ -35,7 +37,10 @@ struct OrderDetailView: View {
             .padding(.vertical, Theme.Spacing.lg)
             .readableWidth()
         }
-        .refreshable { await orders.load(userId: user.id) }
+        .refreshable {
+            await orders.load(userId: user.id)
+            if orders.loadError == nil { cancelError = nil }
+        }
         .background(Theme.background)
         .navigationTitle("Order #\(current.orderNumber)")
         .navigationBarTitleDisplayMode(.inline)
@@ -57,9 +62,7 @@ struct OrderDetailView: View {
             )
         }
         .alert("Cancel this order?", isPresented: $showCancelAlert) {
-            Button("Cancel order", role: .destructive) {
-                Task { await orders.cancel(current) }
-            }
+            Button("Cancel order", role: .destructive, action: cancel)
             Button("Keep order", role: .cancel) {}
         } message: {
             Text("Order #\(current.orderNumber) will be cancelled and won't be delivered.")
@@ -379,9 +382,18 @@ struct OrderDetailView: View {
     @ViewBuilder
     private var cancelSection: some View {
         if current.canCancel {
-            InlineError(message: orders.errorMessage)
-            Button("Cancel order") { showCancelAlert = true }
-                .buttonStyle(SecondaryButtonStyle(tint: Theme.danger))
+            InlineError(message: cancelError)
+            Button {
+                showCancelAlert = true
+            } label: {
+                if isCancelling {
+                    ProgressView().tint(Theme.danger)
+                } else {
+                    Text("Cancel order")
+                }
+            }
+            .buttonStyle(SecondaryButtonStyle(tint: Theme.danger))
+            .disabled(isCancelling)
         } else {
             Text(current.status.isTerminated ? terminationNote
                  : current.status.isCancellable ? "This order is already paid, so it can't be cancelled here. Contact us if you need to change it."
@@ -390,6 +402,21 @@ struct OrderDetailView: View {
                 .foregroundStyle(Theme.textTertiary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func cancel() {
+        isCancelling = true
+        cancelError = nil
+
+        Task {
+            do {
+                try await orders.cancel(current)
+            } catch {
+                cancelError = error.userMessage
+                AppLog.network("cancel order", error)
+            }
+            isCancelling = false
         }
     }
 }

@@ -538,6 +538,18 @@
         }
       }
     },
+    "An item in your cart is no longer available." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "របស់មួយនៅក្នុងកន្ត្រករបស់អ្នក លែងមានទៀតហើយ។"
+          }
+        }
+      }
+    },
     "An admin hid this review, so it isn't shown to others or counted in the rating." : {
       "localizations" : {
         "km" : {
@@ -1088,6 +1100,30 @@
         }
       }
     },
+    "Choose a reason for the report." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមជ្រើសរើសហេតុផលសម្រាប់របាយការណ៍។"
+          }
+        }
+      }
+    },
+    "Choose ABA KHQR or a card to pay online." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមជ្រើសរើស ABA KHQR ឬកាត ដើម្បីទូទាត់តាមអនឡាញ។"
+          }
+        }
+      }
+    },
     "Choose from library" : {
       "localizations" : {
         "km" : {
@@ -1168,6 +1204,18 @@
         }
       }
     },
+    "Code and new password are required." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "តម្រូវឲ្យមានលេខកូដ និងពាក្យសម្ងាត់ថ្មី។"
+          }
+        }
+      }
+    },
     "Collapse %@" : {
       "localizations" : {
         "km" : {
@@ -1234,6 +1282,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "លេខទូរស័ព្ទទំនាក់ទំនង"
+          }
+        }
+      }
+    },
+    "Content Too Large" : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទិន្នន័យធំពេក"
           }
         }
       }
@@ -1802,6 +1862,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "អ៊ីមែលទៅផ្នែកជំនួយ"
+          }
+        }
+      }
+    },
+    "Email, code and new password are required." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "តម្រូវឲ្យមានអ៊ីមែល លេខកូដ និងពាក្យសម្ងាត់ថ្មី។"
           }
         }
       }
@@ -2804,6 +2876,18 @@
         }
       }
     },
+    "Missing image." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ខ្វះរូបភាព។"
+          }
+        }
+      }
+    },
     "Missing required fields." : {
       "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
       "extractionState" : "manual",
@@ -3174,6 +3258,18 @@
         }
       }
     },
+    "Not found." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រកមិនឃើញ។"
+          }
+        }
+      }
+    },
     "Not great" : {
       "localizations" : {
         "km" : {
@@ -3314,6 +3410,18 @@
         }
       }
     },
+    "Online payment isn't available right now. Please choose cash on delivery." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការទូទាត់តាមអនឡាញមិនអាចប្រើបាននៅពេលនេះទេ។ សូមជ្រើសរើសការទូទាត់សាច់ប្រាក់ពេលទទួល។"
+          }
+        }
+      }
+    },
     "Online payments are processed by ABA Bank through ABA PayWay. Card details are entered on ABA's secure page and go directly to ABA; Plant Farm never sees or stores them. To take a payment we send ABA your name, email address, the items in the order and the amount." : {
       "localizations" : {
         "km" : {
@@ -3416,6 +3524,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការបញ្ជាទិញត្រូវបានដឹកដល់"
+          }
+        }
+      }
+    },
+    "Order not found." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រកមិនឃើញការបញ្ជាទិញ។"
           }
         }
       }
@@ -3912,6 +4032,18 @@
         }
       }
     },
+    "Please sign in again." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមចូលគណនីម្ដងទៀត។"
+          }
+        }
+      }
+    },
     "Poor" : {
       "localizations" : {
         "km" : {
@@ -4218,6 +4350,18 @@
         }
       }
     },
+    "Review not found." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រកមិនឃើញការវាយតម្លៃ។"
+          }
+        }
+      }
+    },
     "Reviews and community rules" : {
       "localizations" : {
         "km" : {
@@ -4434,6 +4578,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ផ្ញើរបាយការណ៍"
+          }
+        }
+      }
+    },
+    "Service Unavailable" : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សេវាកម្មមិនអាចប្រើបាននៅពេលនេះទេ"
           }
         }
       }
@@ -5115,12 +5271,36 @@
         }
       }
     },
+    "This order is already paid, so it can no longer be cancelled here. Please contact us." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញនេះបានបង់ប្រាក់រួចហើយ ដូច្នេះមិនអាចលុបចោលនៅទីនេះបានទៀតទេ។ សូមទាក់ទងមកយើង។"
+          }
+        }
+      }
+    },
     "This order is already paid, so it can't be cancelled here. Contact us if you need to change it." : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការបញ្ជាទិញនេះបានបង់ប្រាក់រួចហើយ ដូច្នេះមិនអាចលុបចោលនៅទីនេះបានទេ។ សូមទាក់ទងមកយើង ប្រសិនបើអ្នកត្រូវការផ្លាស់ប្ដូរវា។"
+          }
+        }
+      }
+    },
+    "This order was cancelled, so it can no longer be paid." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញនេះត្រូវបានលុបចោល ដូច្នេះមិនអាចបង់ប្រាក់បានទៀតទេ។"
           }
         }
       }
@@ -5329,6 +5509,30 @@
         }
       }
     },
+    "Unknown delivery option." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនស្គាល់ជម្រើសដឹកជញ្ជូននេះទេ។"
+          }
+        }
+      }
+    },
+    "Unknown payment method." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មិនស្គាល់វិធីទូទាត់នេះទេ។"
+          }
+        }
+      }
+    },
     "Unpaid" : {
       "localizations" : {
         "km" : {
@@ -5395,6 +5599,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "សូមប្រើយ៉ាងតិច %lld តួអក្សរ។"
+          }
+        }
+      }
+    },
+    "Use at least 6 characters." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "សូមប្រើយ៉ាងតិច 6 តួអក្សរ។"
           }
         }
       }
@@ -5489,6 +5705,18 @@
         }
       }
     },
+    "We couldn't cancel the payment with ABA PayWay. Please try again." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងមិនអាចបោះបង់ការទូទាត់ជាមួយ ABA PayWay បានទេ។ សូមព្យាយាមម្ដងទៀត។"
+          }
+        }
+      }
+    },
     "We couldn't cancel your open payment with ABA PayWay. Please try again." : {
       "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
       "extractionState" : "manual",
@@ -5531,6 +5759,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "យើងមិនអាចផ្ញើអ៊ីមែលកំណត់ឡើងវិញបានទេនៅពេលនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។"
+          }
+        }
+      }
+    },
+    "We couldn't start the payment with ABA PayWay. Please try again or choose another way to pay." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងមិនអាចចាប់ផ្ដើមការទូទាត់ជាមួយ ABA PayWay បានទេ។ សូមព្យាយាមម្ដងទៀត ឬជ្រើសរើសវិធីទូទាត់ផ្សេង។"
           }
         }
       }
@@ -5853,6 +6093,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "អ្នកអាចតាមដានការបញ្ជាទិញនេះពី ប្រវត្តិរូប → ការបញ្ជាទិញរបស់ខ្ញុំ។"
+          }
+        }
+      }
+    },
+    "You can't block yourself." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកមិនអាចប្លុកខ្លួនឯងបានទេ។"
+          }
+        }
+      }
+    },
+    "You can't report your own review." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកមិនអាចរាយការណ៍ការវាយតម្លៃរបស់ខ្លួនឯងបានទេ។"
+          }
+        }
+      }
+    },
+    "You cancelled order #%@." : {
+      "comment" : "Set by OrdersStore; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកបានលុបចោលការបញ្ជាទិញ #%@។"
+          }
+        }
+      }
+    },
+    "You don't have permission to do that." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អ្នកមិនមានសិទ្ធិធ្វើសកម្មភាពនេះទេ។"
           }
         }
       }

@@ -62,6 +62,7 @@ struct ProfileView: View {
         }
         .locationSettingsAlert(isPresented: $showLocationSettings, turningOff: location.isAuthorized)
         .task { await orders.load(userId: user.id) }
+        .task { await myPlants.loadIfNeeded(userId: user.id) }
     }
 
     // MARK: - Header
@@ -110,9 +111,9 @@ struct ProfileView: View {
 
     private var stats: some View {
         HStack(spacing: Theme.Spacing.md) {
-            StatCard(title: "My Plants", value: Text(myPlants.plants.count, format: .number))
-            StatCard(title: "Orders", value: Text(orders.orders.count, format: .number))
-            StatCard(title: "Care Level", value: Text("Lvl \(myPlants.careLevel)"))
+            StatCard(title: "My Plants", value: myPlants.hasLoaded ? Text(myPlants.plants.count, format: .number) : nil)
+            StatCard(title: "Orders", value: orders.hasLoaded ? Text(orders.orders.count, format: .number) : nil)
+            StatCard(title: "Care Level", value: myPlants.hasLoaded ? Text("Lvl \(myPlants.careLevel)") : nil)
         }
     }
 
@@ -252,11 +253,12 @@ struct ProfileView: View {
 
 struct StatCard: View {
     let title: LocalizedStringResource
-    let value: Text
+    // nil while the number isn't known
+    let value: Text?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            value
+            (value ?? Text(verbatim: "–"))
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(Theme.brand)
                 .contentTransition(.numericText())

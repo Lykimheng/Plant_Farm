@@ -13,7 +13,7 @@ import Combine
 final class OrdersStore: ObservableObject {
     @Published private(set) var orders: [OrderModel] = []
     @Published private(set) var isLoading = false
-    @Published private(set) var errorMessage: LocalizedStringResource?
+    @Published private(set) var hasLoaded = false
     @Published private(set) var loadError: LocalizedStringResource?
 
     private let client: APIClient
@@ -38,6 +38,7 @@ final class OrdersStore: ObservableObject {
 
     func clearLocally() {
         orders.removeAll()
+        hasLoaded = false
         loadError = nil
     }
 
@@ -52,10 +53,9 @@ final class OrdersStore: ObservableObject {
             // in its own task: isLoading redraws the page, which would cancel a pull to refresh
             let response: OrdersResponse = try await Task { try await client.get(API.Path.orders) }.value
             orders = response.orders.map(\.order)
-            errorMessage = nil
+            hasLoaded = true
             loadError = nil
         } catch {
-            errorMessage = error.userMessage
             loadError = error.userMessage
             AppLog.network("load orders", error)
         }
@@ -165,28 +165,18 @@ final class OrdersStore: ObservableObject {
         return update
     }
 
-    func cancel(_ order: OrderModel) async {
-        guard let index = orders.firstIndex(where: { $0.id == order.id }) else { return }
+    func cancel(_ order: OrderModel) async throws {
+        let _: StatusResponse = try await client.send(API.Path.cancelOrder(order.apiId), method: .post)
 
-        let previousStatus = orders[index].status
-        orders[index].status = .cancelled
-        errorMessage = nil
-
-        do {
-            let _: StatusResponse = try await client.send(API.Path.cancelOrder(order.apiId), method: .post)
-            notifications?.add(
-                NotificationModel(
-                    title: "Order Cancelled",
-                    message: "You cancelled order #\(order.orderNumber).",
-                    type: .orderCancelled
-                )
-            )
-        } catch {
-            if let index = orders.firstIndex(where: { $0.id == order.id }) {
-                orders[index].status = previousStatus
-            }
-            errorMessage = error.userMessage
-            AppLog.network("cancel order", error)
+        if let index = orders.firstIndex(where: { $0.apiId == order.apiId }) {
+            orders[index].status = .cancelled
         }
+        notifications?.add(
+            NotificationModel(
+                title: "Order Cancelled",
+                message: "You cancelled order #\(order.orderNumber).",
+                type: .orderCancelled
+            )
+        )
     }
 }
