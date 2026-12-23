@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct BannerCarousel: View {
-    private static let banners = ["photo1", "photo2", "photo3", "photo4"]
+    let banners: [BannerModel]
+
     private static let slideDuration: TimeInterval = 4
     // the artwork's own shape; its text runs to the edges, so it's never cropped
     private static let aspectRatio: CGFloat = 344 / 193
 
+    @EnvironmentObject private var catalog: PlantsStore
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var position: Int? = 0
@@ -20,36 +22,43 @@ struct BannerCarousel: View {
 
     // side by side on wide screens, so the row fills the width without cropping
     private var columns: Int {
-        horizontalSizeClass == .regular || verticalSizeClass == .compact ? 2 : 1
+        let isWide = horizontalSizeClass == .regular || verticalSizeClass == .compact
+        return isWide && banners.count != 1 ? 2 : 1
     }
 
-    private var lastPosition: Int { Self.banners.count - columns }
+    private var lastPosition: Int { max(banners.count - columns, 0) }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: Theme.Spacing.md) {
-                ForEach(Self.banners.indices, id: \.self) { index in
-                    RemoteImage(urlString: API.bannerURL(Self.banners[index]))
-                        .scaledToFill()
-                        .containerRelativeFrame(.horizontal, count: columns, spacing: Theme.Spacing.md)
-                        .frame(maxHeight: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous))
+                ForEach(banners.indices, id: \.self) { index in
+                    slide(banners[index])
                         .id(index)
-                        .accessibilityLabel("Promotion \(index + 1) of \(Self.banners.count)")
+                        .accessibilityLabel(
+                            banners[index].description.isBlank
+                            ? Text("Promotion \(index + 1) of \(banners.count)")
+                            : Text(banners[index].description)
+                        )
                 }
             }
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.viewAligned(limitBehavior: .always))
-        .scrollPosition(id: $position)
+        .scrollPosition(id: $position, anchor: .leading)
         .aspectRatio(Self.aspectRatio * CGFloat(columns), contentMode: .fit)
+        .background {
+            if banners.isEmpty {
+                RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous).fill(Theme.surfaceAlt)
+            }
+        }
         .overlay(alignment: .bottom) {
-            if columns == 1 { indicator }
+            if columns == 1 && banners.count > 1 { indicator }
         }
         .onAppear { isVisible = true }
         .onDisappear { isVisible = false }
-        .task(id: isVisible) {
-            guard isVisible else { return }
+        .onChange(of: banners) { position = 0 }
+        .task(id: isVisible ? lastPosition : 0) {
+            guard isVisible, lastPosition > 0 else { return }
             // one wake-up per slide instead of fifty per second
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(Self.slideDuration))
@@ -62,9 +71,25 @@ struct BannerCarousel: View {
         }
     }
 
+    @ViewBuilder
+    private func slide(_ banner: BannerModel) -> some View {
+        let image = RemoteImage(urlString: banner.image)
+            .scaledToFill()
+            .containerRelativeFrame(.horizontal, count: columns, spacing: Theme.Spacing.md)
+            .frame(maxHeight: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous))
+
+        if let plant = banner.plantId.flatMap(catalog.plant(withId:)) {
+            NavigationLink(value: catalog.listing(for: plant)) { image }
+                .buttonStyle(.plain)
+        } else {
+            image
+        }
+    }
+
     private var indicator: some View {
         HStack(spacing: 6) {
-            ForEach(Self.banners.indices, id: \.self) { index in
+            ForEach(banners.indices, id: \.self) { index in
                 Capsule()
                     .fill(Color.white.opacity(index == (position ?? 0) ? 1 : 0.45))
                     .frame(width: index == (position ?? 0) ? 22 : 7, height: 7)
@@ -80,7 +105,8 @@ struct BannerCarousel: View {
 }
 
 #Preview {
-    BannerCarousel()
+    BannerCarousel(banners: BannerModel.builtIn)
         .padding()
         .background(Theme.background)
+        .environmentObject(PlantsStore())
 }

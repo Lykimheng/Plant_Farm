@@ -9,6 +9,8 @@ import SwiftUI
 
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
+    @StateObject private var bannersStore = BannersStore()
+    @StateObject private var perksStore = PerksStore()
     @EnvironmentObject private var catalog: PlantsStore
     @State private var scrollOffset: CGFloat = 0
     private var isHeaderCollapsed: Bool { scrollOffset > 40 }
@@ -34,6 +36,8 @@ struct HomeView: View {
             PlantDetailView(listing: listing)
         }
         .task { await catalog.loadIfNeeded() }
+        .task { await bannersStore.loadIfNeeded() }
+        .task { await perksStore.loadIfNeeded() }
     }
 
     private static let topAnchor = "home-top"
@@ -48,8 +52,8 @@ struct HomeView: View {
                 if viewModel.isSearching {
                     searchResults
                 } else {
-                    if viewModel.selectedCategory == .all {
-                        BannerCarousel()
+                    if viewModel.selectedCategory == .all, bannersStore.banners?.isEmpty != true {
+                        BannerCarousel(banners: bannersStore.banners ?? [])
                             .padding(.horizontal, Theme.Spacing.lg)
                     }
 
@@ -77,7 +81,15 @@ struct HomeView: View {
         } action: { _, newValue in
             scrollOffset = newValue
         }
-        .refreshable { await catalog.load() }
+        .refreshable {
+            // loading redraws this view, which cancels the refresh task, so the requests get their own
+            await Task {
+                async let banners: Void = bannersStore.load()
+                async let perks: Void = perksStore.load()
+                await catalog.load()
+                _ = await (banners, perks)
+            }.value
+        }
     }
 
     // MARK: - Sections
@@ -123,12 +135,12 @@ struct HomeView: View {
 
         AboutUsSection()
 
-        VStack(spacing: Theme.Spacing.md) {
-            PerkCard(icon: Icons.verified, title: "Membership", subtitle: "20% off every purchase.")
-            PerkCard(icon: "ticket", title: "Five free coupons", subtitle: "A welcome gift for new gardeners.")
-            PerkCard(icon: Icons.truck, title: "Free delivery", subtitle: "On any address within 3 km.")
+        if !perksStore.perks.isEmpty {
+            VStack(spacing: Theme.Spacing.md) {
+                ForEach(perksStore.perks) { PerkCard(perk: $0) }
+            }
+            .padding(.horizontal, Theme.Spacing.lg)
         }
-        .padding(.horizontal, Theme.Spacing.lg)
     }
 
     @ViewBuilder

@@ -225,36 +225,6 @@
         }
       }
     },
-    "20% off every purchase." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "បញ្ចុះ 20% គ្រប់ការទិញ។"
-          }
-        }
-      }
-    },
-    "A confirmation was sent to %@." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ការបញ្ជាក់ត្រូវបានផ្ញើទៅ %@។"
-          }
-        }
-      }
-    },
-    "A welcome gift for new gardeners." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "អំណោយស្វាគមន៍សម្រាប់អ្នកដាំដុះថ្មី។"
-          }
-        }
-      }
-    },
     "A white, powdery fungus that thrives in warm, humid, still air." : {
       "localizations" : {
         "km" : {
@@ -538,6 +508,16 @@
         }
       }
     },
+    "An admin hid this review, so it isn't shown to others or counted in the rating." : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "អ្នកគ្រប់គ្រងបានលាក់ការវាយតម្លៃនេះ ដូច្នេះវាមិនត្រូវបានបង្ហាញដល់អ្នកដទៃ ឬរាប់បញ្ចូលក្នុងការវាយតម្លៃឡើយ។"
+          }
+        }
+      }
+    },
     "An item in your cart is no longer available." : {
       "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
       "extractionState" : "manual",
@@ -550,12 +530,13 @@
         }
       }
     },
-    "An admin hid this review, so it isn't shown to others or counted in the rating." : {
+    "An item in your cart is out of stock. Remove it to place your order." : {
+      "extractionState" : "manual",
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "អ្នកគ្រប់គ្រងបានលាក់ការវាយតម្លៃនេះ ដូច្នេះវាមិនត្រូវបានបង្ហាញដល់អ្នកដទៃ ឬរាប់បញ្ចូលក្នុងការវាយតម្លៃឡើយ។"
+            "state" : "needs_review",
+            "value" : "មានទំនិញក្នុងកន្ត្រករបស់អ្នកអស់ពីស្តុក។ សូមដកវាចេញ ដើម្បីបញ្ជាទិញ។"
           }
         }
       }
@@ -746,16 +727,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "បានប្លុក។ អ្នកនឹងមិនឃើញការវាយតម្លៃរបស់ពួកគេទៀតទេ។"
-          }
-        }
-      }
-    },
-    "Bright" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ភ្លឺ"
           }
         }
       }
@@ -2018,6 +1989,16 @@
         }
       }
     },
+    "Every day" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "រៀងរាល់ថ្ងៃ"
+          }
+        }
+      }
+    },
     "Every other day" : {
       "localizations" : {
         "km" : {
@@ -2044,6 +2025,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ល្អឥតខ្ចោះ"
+          }
+        }
+      }
+    },
+    "Expert" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "កម្រិតជំនាញ"
           }
         }
       }
@@ -2140,32 +2131,12 @@
         }
       }
     },
-    "Five free coupons" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "គូប៉ុងឥតគិតថ្លៃ"
-          }
-        }
-      }
-    },
     "Forgot password?" : {
       "localizations" : {
         "km" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ភ្លេចពាក្យសម្ងាត់?"
-          }
-        }
-      }
-    },
-    "Free delivery" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ដឹកជញ្ជូនឥតគិតថ្លៃ"
           }
         }
       }
@@ -2856,16 +2827,6 @@
         }
       }
     },
-    "Membership" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "សមាជិកភាព"
-          }
-        }
-      }
-    },
     "Might be showing: %@" : {
       "localizations" : {
         "km" : {
@@ -2896,6 +2857,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ខ្វះព័ត៌មានដែលត្រូវការ។"
+          }
+        }
+      }
+    },
+    "Moderate" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "មធ្យម"
           }
         }
       }
@@ -3380,16 +3351,6 @@
         }
       }
     },
-    "On any address within 3 km." : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "សម្រាប់អាសយដ្ឋានណាមួយក្នុងចម្ងាយ 3 គីឡូម៉ែត្រ។"
-          }
-        }
-      }
-    },
     "On the way" : {
       "localizations" : {
         "km" : {
@@ -3662,6 +3623,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ខ្លឹមសាររបស់យើង"
+          }
+        }
+      }
+    },
+    "Out of stock" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "អស់ពីស្តុក"
           }
         }
       }
@@ -5485,6 +5456,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "បើកការចូលប្រើរូបថត"
+          }
+        }
+      }
+    },
+    "Twice a day" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ពីរដងក្នុងមួយថ្ងៃ"
           }
         }
       }

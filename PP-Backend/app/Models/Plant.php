@@ -9,6 +9,7 @@ class Plant extends Model
     protected $fillable = [
         'image', 'name', 'type', 'type_plant', 'price',
         'description', 'rating', 'counting', 'is_popular', 'discount_price',
+        'watering', 'sunlight', 'care_level', 'watering_tip', 'in_stock',
     ];
 
     public $timestamps = false;
@@ -21,6 +22,7 @@ class Plant extends Model
             'counting'       => 'integer',
             'is_popular'     => 'boolean',
             'discount_price' => 'float',
+            'in_stock'       => 'boolean',
         ];
     }
 
@@ -32,6 +34,12 @@ class Plant extends Model
         }
 
         return url('uploads/plants/'.rawurlencode($this->image));
+    }
+
+    /** Only when an admin has said so: a database that isn't migrated yet has no in_stock. */
+    public function isSoldOut(): bool
+    {
+        return $this->in_stock === false;
     }
 
     public function reviews()

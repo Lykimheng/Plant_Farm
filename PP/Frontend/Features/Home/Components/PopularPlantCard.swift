@@ -19,6 +19,7 @@ struct PopularPlantCard: View {
                 .frame(width: 104, height: 104)
                 .clipped()
                 .background(Theme.surfaceAlt)
+                .soldOutOverlay(!plant.inStock)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
 
             VStack(alignment: .leading, spacing: 5) {
@@ -52,7 +53,7 @@ struct PopularPlantCard: View {
             VStack {
                 WishlistToggleButton(plant: plant, style: .inline)
                 Spacer(minLength: 0)
-                addButton
+                if plant.inStock { addButton }
             }
         }
         .padding(Theme.Spacing.md)

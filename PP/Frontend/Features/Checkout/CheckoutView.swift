@@ -14,6 +14,7 @@ struct CheckoutView: View {
     @EnvironmentObject private var user: UserStore
     @EnvironmentObject private var location: LocationManager
     @EnvironmentObject private var orders: OrdersStore
+    @EnvironmentObject private var catalog: PlantsStore
     @EnvironmentObject private var router: AppRouter
 
     @State private var isEditingAddress = false
@@ -81,8 +82,6 @@ struct CheckoutView: View {
                 paymentMethods
                 specialNotes
                 orderSummary
-
-                InlineError(message: viewModel.errorMessage)
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .padding(.vertical, Theme.Spacing.lg)
@@ -332,6 +331,8 @@ struct CheckoutView: View {
 
     private var confirmBar: some View {
         VStack(spacing: Theme.Spacing.sm) {
+            InlineError(message: viewModel.errorMessage)
+
             Button {
                 Task {
                     await viewModel.placeOrder(
@@ -340,6 +341,7 @@ struct CheckoutView: View {
                         address: resolvedAddress,
                         coordinate: suggestedCoordinate
                     )
+                    if viewModel.placedOrder == nil { await catalog.load() }
                 }
             } label: {
                 if viewModel.isPlacingOrder {
@@ -484,6 +486,7 @@ extension SectionCard where Accessory == EmptyView {
             .environmentObject(UserStore())
             .environmentObject(LocationManager())
             .environmentObject(OrdersStore())
+            .environmentObject(PlantsStore())
             .environmentObject(AppRouter())
     }
 }

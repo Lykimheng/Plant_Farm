@@ -36,14 +36,24 @@ struct WishlistCard: View {
                 Button {
                     cart.add(plant)
                 } label: {
-                    Label("Add to cart", systemImage: Icons.cart)
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundStyle(Theme.onBrand)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 36)
-                        .background(Theme.brand, in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous))
+                    Group {
+                        if plant.inStock {
+                            Label("Add to cart", systemImage: Icons.cart)
+                        } else {
+                            Text("Out of stock")
+                        }
+                    }
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundStyle(Theme.onBrand)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 36)
+                    .background(
+                        plant.inStock ? Theme.brand : Theme.textTertiary,
+                        in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                    )
                 }
                 .buttonStyle(.pressable)
+                .disabled(!plant.inStock)
             }
             .padding(Theme.Spacing.md)
         }

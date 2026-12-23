@@ -95,6 +95,11 @@ struct AddMyPlantView: View {
             .navigationTitle("Add a plant")
             .navigationBarTitleDisplayMode(.inline)
             .task { await catalog.loadIfNeeded() }
+            .onChange(of: selectedPlant) { old, new in
+                prefill(&wateringInterval, from: old?.watering, to: new?.watering, otherwise: .weekly)
+                prefill(&sunlight, from: old?.sunlight, to: new?.sunlight, otherwise: .partial)
+                prefill(&careLevel, from: old?.careLevel, to: new?.careLevel, otherwise: .easy)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") { dismiss() }
@@ -110,6 +115,14 @@ struct AddMyPlantView: View {
                     }
                 }
             }
+        }
+    }
+
+    private func prefill<Value: Equatable>(_ value: inout Value, from old: Value?, to new: Value?, otherwise fallback: Value) {
+        if let new {
+            value = new
+        } else if value == old {
+            value = fallback
         }
     }
 
@@ -204,42 +217,6 @@ private struct CatalogPlantPicker: View {
         }
         .contentShape(Rectangle())
     }
-}
-
-// MARK: - Options
-
-enum WateringInterval: String, CaseIterable, Identifiable {
-    case everyOtherDay, twiceWeekly, weekly, fortnightly, monthly
-
-    var id: String { rawValue }
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .everyOtherDay: return "Every other day"
-        case .twiceWeekly:   return "Twice a week"
-        case .weekly:        return "Weekly"
-        case .fortnightly:   return "Every two weeks"
-        case .monthly:       return "Monthly"
-        }
-    }
-    var label: String { title.string(in: Locale(identifier: "en")) }
-}
-
-enum SunlightNeed: String, CaseIterable, Identifiable {
-    case full, partial, shade, indirect
-
-    var id: String { rawValue }
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .full:     return "Full sun"
-        case .partial:  return "Partial sun"
-        case .shade:    return "Shade"
-        case .indirect: return "Bright indirect"
-        }
-    }
-
-    var label: String { title.string(in: Locale(identifier: "en")) }
 }
 
 #Preview {

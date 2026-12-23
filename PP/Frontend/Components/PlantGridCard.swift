@@ -22,7 +22,9 @@ struct PlantGridCard: View {
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous))
         .overlay(alignment: .topLeading) { discountBadge }
         .overlay(alignment: .topTrailing) { WishlistToggleButton(plant: listing.plant, style: .overlay).padding(9) }
-        .overlay(alignment: .bottomTrailing) { addButton.padding(11) }
+        .overlay(alignment: .bottomTrailing) {
+            if listing.plant.inStock { addButton.padding(11) }
+        }
         .contentShape(Rectangle())
         .accessibilityElement(children: .contain)
     }
@@ -36,6 +38,7 @@ struct PlantGridCard: View {
             .frame(height: imageHeight)
             .clipped()
             .background(Theme.surfaceAlt)
+            .soldOutOverlay(!listing.plant.inStock)
     }
 
     @ViewBuilder
@@ -127,6 +130,26 @@ struct PriceLabel: View {
             originalPrice.map { Text("\(price.priceText), reduced from \($0.priceText)") }
             ?? Text(price.priceText)
         )
+    }
+}
+
+// MARK: - Out of stock
+
+extension View {
+    func soldOutOverlay(_ isSoldOut: Bool) -> some View {
+        opacity(isSoldOut ? 0.45 : 1)
+            .overlay(alignment: .bottomLeading) {
+                if isSoldOut {
+                    Text("Out of stock")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(Theme.onBrand)
+                        .lineLimit(1)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 4)
+                        .background(Color.black.opacity(0.7), in: Capsule())
+                        .padding(8)
+                }
+            }
     }
 }
 

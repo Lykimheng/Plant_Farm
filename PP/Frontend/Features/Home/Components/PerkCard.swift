@@ -8,23 +8,24 @@
 import SwiftUI
 
 struct PerkCard: View {
-    let icon: String
-    let title: LocalizedStringResource
-    let subtitle: LocalizedStringResource
+    let perk: PerkModel
+
+    @Environment(\.locale) private var locale
 
     var body: some View {
         HStack(spacing: Theme.Spacing.lg) {
-            Image(systemName: icon)
+            Image(systemName: perk.icon)
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(Theme.brand)
                 .frame(width: 44, height: 44)
                 .background(Theme.brandTint, in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous))
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(title)
+                Text(perk.title(in: locale))
                     .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
-                Text(subtitle)
+                Text(perk.subtitle(in: locale))
                     .font(.system(size: 12.5))
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -39,8 +40,16 @@ struct PerkCard: View {
 
 #Preview {
     VStack(spacing: 12) {
-        PerkCard(icon: Icons.verified, title: "Membership", subtitle: "20% off every purchase.")
-        PerkCard(icon: Icons.truck, title: "Free delivery", subtitle: "On any address within 3 km.")
+        PerkCard(perk: PerkModel(
+            id: 1, icon: Icons.verified,
+            title: "Membership", titleKm: "សមាជិកភាព",
+            subtitle: "20% off every purchase.", subtitleKm: nil
+        ))
+        PerkCard(perk: PerkModel(
+            id: 2, icon: Icons.truck,
+            title: "Free delivery", titleKm: nil,
+            subtitle: "On any address within 3 km.", subtitleKm: nil
+        ))
     }
     .padding()
     .background(Theme.background)

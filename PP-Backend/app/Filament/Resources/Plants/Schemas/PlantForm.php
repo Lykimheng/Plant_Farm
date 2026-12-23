@@ -24,6 +24,34 @@ class PlantForm
         'bigTree'      => 'Big Tree',
     ];
 
+    /**
+     * Care options, shared with the app: the keys are the raw values of
+     * WateringInterval, SunlightNeed and CareLevel there, and the labels are
+     * what it shows. The app hides a key it doesn't know, so change both.
+     */
+    public const WATERING = [
+        'twiceDaily'    => 'Twice a day',
+        'daily'         => 'Every day',
+        'everyOtherDay' => 'Every other day',
+        'twiceWeekly'   => 'Twice a week',
+        'weekly'        => 'Weekly',
+        'fortnightly'   => 'Every two weeks',
+        'monthly'       => 'Monthly',
+    ];
+
+    public const SUNLIGHT = [
+        'full'     => 'Full sun',
+        'partial'  => 'Partial sun',
+        'shade'    => 'Shade',
+        'indirect' => 'Bright indirect',
+    ];
+
+    public const CARE_LEVELS = [
+        'easy'     => 'Easy',
+        'moderate' => 'Moderate',
+        'expert'   => 'Expert',
+    ];
+
     public static function configure(Schema $schema): Schema
     {
         return $schema
@@ -59,7 +87,7 @@ class PlantForm
                             ->columnSpanFull(),
                     ]),
 
-                Section::make('Pricing')
+                Section::make('Pricing and stock')
                     ->columns(2)
                     ->schema([
                         TextInput::make('price')
@@ -73,6 +101,35 @@ class PlantForm
                             ->minValue(0)
                             ->prefix('$')
                             ->helperText('Leave empty for no discount. Setting this puts the plant in "Special Offer".'),
+
+                        Toggle::make('in_stock')
+                            ->label('In stock')
+                            ->default(true)
+                            ->helperText('Turn this off when it sells out. The plant stays in the app, marked "Out of stock", and can\'t be ordered.')
+                            ->columnSpanFull(),
+                    ]),
+
+                Section::make('Care')
+                    ->description('Shown on the plant\'s page in the app, and filled in for customers who add it to My Plants. Anything left empty is hidden.')
+                    ->columns(3)
+                    ->schema([
+                        Select::make('watering')
+                            ->options(self::WATERING)
+                            ->placeholder('Not set'),
+
+                        Select::make('sunlight')
+                            ->options(self::SUNLIGHT)
+                            ->placeholder('Not set'),
+
+                        Select::make('care_level')
+                            ->options(self::CARE_LEVELS)
+                            ->placeholder('Not set'),
+
+                        TextInput::make('watering_tip')
+                            ->maxLength(150)
+                            ->placeholder('Let the soil dry out between waterings.')
+                            ->helperText('Optional. One short sentence under the care tiles.')
+                            ->columnSpanFull(),
                     ]),
 
                 Section::make('Image')

@@ -30,18 +30,9 @@ nonisolated struct PlantListing: Identifiable, Hashable {
     }
     
     var purchasable: PlantModel {
-        guard isDiscounted else { return plant }
-        return PlantModel(
-            id: plant.id,
-            image: plant.image,
-            name: plant.name,
-            type: plant.type,
-            typePlant: plant.typePlant,
-            price: price,
-            description: plant.description,
-            rating: plant.rating,
-            counting: plant.counting
-        )
+        var plant = self.plant
+        plant.price = price
+        return plant
     }
 
     var name: String { plant.name }

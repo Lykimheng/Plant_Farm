@@ -10,6 +10,7 @@ import SwiftUI
 struct CartView: View {
     @EnvironmentObject private var cart: CartStore
     @EnvironmentObject private var user: UserStore
+    @EnvironmentObject private var catalog: PlantsStore
     @EnvironmentObject private var router: AppRouter
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     private let estimatedDelivery = DeliveryOption.standard
@@ -46,6 +47,7 @@ struct CartView: View {
                 ForEach(cart.items) { item in
                     CartLineRow(
                         item: item,
+                        isInStock: catalog.latest(item.plant).inStock,
                         onIncrease: { cart.increase(item.plant) },
                         onDecrease: { withAnimation { cart.decrease(item.plant) } },
                         onDelete: { withAnimation { cart.remove(item.plant) } }
@@ -144,6 +146,7 @@ struct CartView: View {
         CartView()
             .environmentObject(CartStore())
             .environmentObject(UserStore())
+            .environmentObject(PlantsStore())
             .environmentObject(AppRouter())
     }
 }

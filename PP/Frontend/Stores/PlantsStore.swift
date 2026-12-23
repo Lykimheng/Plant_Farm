@@ -30,6 +30,15 @@ final class PlantsStore: ObservableObject {
         category == .all ? plants : (byCategory[category] ?? [])
     }
     
+    func plant(withId id: Int) -> PlantModel? {
+        plants.first { $0.id == id }
+    }
+
+    // the wishlist and cart keep their own copies, which can be out of date
+    func latest(_ plant: PlantModel) -> PlantModel {
+        self.plant(withId: plant.id) ?? plant
+    }
+
     func listing(for plant: PlantModel) -> PlantListing {
         PlantListing(plant, discountPrice: discounts[plant.id])
     }

@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\BlockedUserController;
 use App\Http\Controllers\Api\MyPlantController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\PerkController;
 use App\Http\Controllers\Api\PlantController;
 use App\Http\Controllers\Api\PushDeviceController;
 use App\Http\Controllers\Api\ReviewController;
@@ -31,6 +33,8 @@ Route::middleware('throttle:10,1,password-reset')->group(function () {
 
 // public
 Route::get('plants', [PlantController::class, 'index']);
+Route::get('banners', [BannerController::class, 'index']);
+Route::get('perks', [PerkController::class, 'index']);
 Route::get('reviews', [ReviewController::class, 'index']);
 
 // ABA PayWay's pushback; the controller re-checks every claim with PayWay itself
