@@ -50,7 +50,8 @@ final class MyPlantsStore: ObservableObject {
         defer { isLoading = false }
 
         do {
-            let response: MyPlantsResponse = try await client.get(API.Path.myPlants)
+            // in its own task: isLoading redraws the page, which would cancel a pull to refresh
+            let response: MyPlantsResponse = try await Task { try await client.get(API.Path.myPlants) }.value
             plants = response.plants.map(\.myPlant)
             loadedForUser = userId
             errorMessage = nil

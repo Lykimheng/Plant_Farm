@@ -10,7 +10,6 @@ import SwiftUI
 struct OrderSuccessView: View {
     let order: OrderModel
 
-    @EnvironmentObject private var user: UserStore
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var push: PushNotifications
 
@@ -36,7 +35,7 @@ struct OrderSuccessView: View {
                 headline
                 details
                 actions
-                confirmationNote
+                followNote
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .padding(.bottom, Theme.Spacing.xxl)
@@ -105,7 +104,7 @@ struct OrderSuccessView: View {
     private var details: some View {
         VStack(spacing: Theme.Spacing.md) {
             infoRow(icon: "number", label: Text("Order number"), value: Text(verbatim: "#\(order.orderNumber)"))
-            infoRow(icon: Icons.truck, label: Text("Estimated delivery"), value: Text("2–3 business days"))
+            infoRow(icon: Icons.truck, label: Text("Estimated delivery"), value: Text(order.deliveryOption.duration))
             infoRow(icon: Icons.bag, label: shipmentDescription, value: Text(order.total.priceText))
             infoRow(icon: Icons.card, label: Text("Payment"), value: paymentDescription)
         }
@@ -150,10 +149,8 @@ struct OrderSuccessView: View {
         .opacity(animateContent ? 1 : 0)
     }
 
-    private var confirmationNote: some View {
-        Text(user.email.isBlank
-             ? "You can follow this order from Profile → My Orders."
-             : "A confirmation was sent to \(user.email).")
+    private var followNote: some View {
+        Text("You can follow this order from Profile → My Orders.")
             .font(.system(size: 12))
             .foregroundStyle(Theme.textTertiary)
             .multilineTextAlignment(.center)
@@ -175,7 +172,6 @@ struct OrderSuccessView: View {
             )
         )
         .environmentObject(OrdersStore())
-        .environmentObject(UserStore())
         .environmentObject(LocationManager())
         .environmentObject(AppRouter())
         .environmentObject(PushNotifications())

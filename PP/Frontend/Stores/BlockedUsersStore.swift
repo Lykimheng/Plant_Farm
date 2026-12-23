@@ -26,7 +26,8 @@ final class BlockedUsersStore: ObservableObject {
         defer { isLoading = false }
 
         do {
-            let response: BlockedUsersResponse = try await client.get(API.Path.blockedUsers)
+            // in its own task: isLoading redraws the page, which would cancel a pull to refresh
+            let response: BlockedUsersResponse = try await Task { try await client.get(API.Path.blockedUsers) }.value
             users = response.users
             errorMessage = nil
         } catch {

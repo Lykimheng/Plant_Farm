@@ -19,6 +19,10 @@ nonisolated struct DeliveryOption: Identifiable, Hashable {
     static let express = DeliveryOption(id: "express", name: "Express", fee: 2.00, duration: "Next day")
 
     static let all: [DeliveryOption] = [.standard, .express]
+
+    static func with(id: String) -> DeliveryOption {
+        all.first { $0.id == id } ?? .standard
+    }
 }
 
 nonisolated struct PaymentMethod: Identifiable, Hashable {

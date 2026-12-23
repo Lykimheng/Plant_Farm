@@ -165,6 +165,7 @@ nonisolated struct OrderDTO: Decodable {
     let deliveryNotes: String?
     let latitude: Double?
     let longitude: Double?
+    let deliveryOption: String?
     let delivery: DeliveryDTO?
     let items: [OrderItemDTO]
 
@@ -174,6 +175,7 @@ nonisolated struct OrderDTO: Decodable {
         case contactPhone = "contact_phone"
         case deliveryNotes = "delivery_notes"
         case deliveryAddress = "delivery_address"
+        case deliveryOption = "delivery_option"
         case paymentMethod = "payment_method"
         case paymentStatus = "payment_status"
         case createdAt = "created_at"
@@ -191,6 +193,7 @@ nonisolated struct OrderDTO: Decodable {
             contactPhone: contactPhone ?? "",
             deliveryNotes: deliveryNotes ?? "",
             coordinate: coordinate,
+            deliveryOption: DeliveryOption.with(id: deliveryOption ?? ""),
             delivery: delivery?.delivery,
             paymentMethod: PaymentMethod.with(id: paymentMethod ?? ""),
             paymentStatus: OrderModel.PaymentStatus(apiValue: paymentStatus)

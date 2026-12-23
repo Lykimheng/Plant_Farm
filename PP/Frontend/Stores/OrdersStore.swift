@@ -66,7 +66,7 @@ final class OrdersStore: ObservableObject {
         contactPhone: String,
         deliveryNotes: String,
         coordinate: CLLocationCoordinate2D?,
-        deliveryOption: String,
+        deliveryOption: DeliveryOption,
         paymentMethod: PaymentMethod
     ) async throws -> OrderModel {
         let response: PlaceOrderResponse = try await client.send(
@@ -80,7 +80,7 @@ final class OrdersStore: ObservableObject {
                 deliveryNotes: deliveryNotes,
                 latitude: coordinate?.latitude,
                 longitude: coordinate?.longitude,
-                deliveryOption: deliveryOption,
+                deliveryOption: deliveryOption.id,
                 paymentMethod: paymentMethod.id,
                 items: items.map {
                     .init(
@@ -104,6 +104,7 @@ final class OrdersStore: ObservableObject {
             contactPhone: contactPhone,
             deliveryNotes: deliveryNotes,
             coordinate: coordinate,
+            deliveryOption: deliveryOption,
             paymentMethod: paymentMethod
         )
 

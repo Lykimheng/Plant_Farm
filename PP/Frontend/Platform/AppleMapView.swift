@@ -26,14 +26,16 @@ struct AppleMapView: UIViewRepresentable {
         // add marker
         let annotation = MKPointAnnotation()
         annotation.coordinate = coordinate
-        annotation.title = "Delivery Location"
         mapView.addAnnotation(annotation)
 
         return mapView
     }
 
     func updateUIView(_ mapView: MKMapView, context: Context) {
-        mapView.annotations.lazy.compactMap { $0 as? MKPointAnnotation }.first?.coordinate = coordinate
+        let pin = mapView.annotations.lazy.compactMap { $0 as? MKPointAnnotation }.first
+        pin?.coordinate = coordinate
+        pin?.title = LocalizedStringResource("Delivery Location").string(in: context.environment.locale)
+
         let region = MKCoordinateRegion(
             center: coordinate,
             span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)

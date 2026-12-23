@@ -125,7 +125,7 @@ final class CheckoutViewModel: ObservableObject {
                 contactPhone: phone,
                 deliveryNotes: specialNotes.trimmed,
                 coordinate: coordinate ?? confirmedCoordinate(of: deliveryTo),
-                deliveryOption: selectedDelivery.id,
+                deliveryOption: selectedDelivery,
                 paymentMethod: selectedPayment
             )
             cart.clear()

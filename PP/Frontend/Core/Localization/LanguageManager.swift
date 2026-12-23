@@ -61,6 +61,15 @@ nonisolated extension LocalizedStringResource {
 
 nonisolated extension LocalizedStringResource {
     static func dynamic(_ text: String) -> LocalizedStringResource {
-        LocalizedStringResource(String.LocalizationValue(text))
+        // the string catalog has "Your order #%@ is…", so the order number has to be put in separately
+        guard let number = text.firstMatch(of: #/#([\w-]+)/#)?.1 else {
+            return LocalizedStringResource(String.LocalizationValue(text))
+        }
+
+        var sentence = String.LocalizationValue.StringInterpolation(literalCapacity: text.count, interpolationCount: 1)
+        sentence.appendLiteral(String(text[..<number.startIndex]))
+        sentence.appendInterpolation(String(number))
+        sentence.appendLiteral(String(text[number.endIndex...]))
+        return LocalizedStringResource(String.LocalizationValue(stringInterpolation: sentence))
     }
 }

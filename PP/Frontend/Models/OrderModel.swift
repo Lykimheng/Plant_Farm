@@ -20,6 +20,7 @@ nonisolated struct OrderModel: Identifiable, Hashable {
     var contactPhone = ""
     var deliveryNotes = ""
     var coordinate: CLLocationCoordinate2D?
+    var deliveryOption: DeliveryOption = .standard
     var delivery: Delivery?
     var paymentMethod: PaymentMethod = .cashOnDelivery
     var paymentStatus: PaymentStatus = .unpaid

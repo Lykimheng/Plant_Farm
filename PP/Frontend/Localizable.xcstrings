@@ -205,16 +205,6 @@
         }
       }
     },
-    "2–3 business days" : {
-      "localizations" : {
-        "km" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2–3 ថ្ងៃធ្វើការ"
-          }
-        }
-      }
-    },
     "3–5 days" : {
       "localizations" : {
         "km" : {
@@ -1514,6 +1504,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "អាសយដ្ឋានដឹកជញ្ជូន"
+          }
+        }
+      }
+    },
+    "Delivery Location" : {
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ទីតាំងដឹកជញ្ជូន"
           }
         }
       }
@@ -5511,6 +5511,18 @@
         }
       }
     },
+    "We received your payment for order #%@." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "យើងបានទទួលការទូទាត់របស់អ្នកសម្រាប់ការបញ្ជាទិញ #%@។"
+          }
+        }
+      }
+    },
     "We use your information to run your account, deliver your orders, show your reviews, send you updates about your orders and answer your questions. We don't sell your information, show ads or track you across other apps and websites." : {
       "localizations" : {
         "km" : {
@@ -6001,6 +6013,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ការបញ្ជាទិញរបស់អ្នក"
+          }
+        }
+      }
+    },
+    "Your order #%@ is pending confirmation." : {
+      "comment" : "Sent by the Laravel backend; displayed via LocalizedStringResource.dynamic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "km" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ការបញ្ជាទិញ #%@ របស់អ្នកកំពុងរង់ចាំការបញ្ជាក់។"
           }
         }
       }
