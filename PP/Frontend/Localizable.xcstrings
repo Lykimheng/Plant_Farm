@@ -299,7 +299,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "អំពី"
           }
         }
@@ -329,7 +329,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "គណនីត្រូវបានលុប"
           }
         }
@@ -411,8 +411,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "គណនីអ្នកគ្រប់គ្រងអាចលុបបានតែពីផ្ទាំងគ្រប់គ្រងប៉ុណ្ណោះ។"
+            "state" : "translated",
+            "value" : "គណនីអ្នកគ្រប់គ្រងអាចលុបបានតែពីផ្ទាំងគ្រប់គ្រងប៉ុណ្ណោះ។ "
           }
         }
       }
@@ -682,8 +682,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ទប់ស្កាត់"
+            "state" : "translated",
+            "value" : "ប្លុក"
           }
         }
       }
@@ -692,8 +692,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ទប់ស្កាត់អ្នកប្រើនេះ?"
+            "state" : "translated",
+            "value" : "ប្លុកអ្នកប្រើនេះ?"
           }
         }
       }
@@ -702,8 +702,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ទប់ស្កាត់អ្នកប្រើ"
+            "state" : "translated",
+            "value" : "ប្លុកអ្នកប្រើ"
           }
         }
       }
@@ -712,8 +712,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "អ្នកប្រើដែលបានទប់ស្កាត់"
+            "state" : "translated",
+            "value" : "អ្នកប្រើដែលបានប្លុក"
           }
         }
       }
@@ -722,8 +722,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "បានទប់ស្កាត់។ អ្នកនឹងមិនឃើញការវាយតម្លៃរបស់ពួកគេទៀតទេ។"
+            "state" : "translated",
+            "value" : "បានប្លុក។ អ្នកនឹងមិនឃើញការវាយតម្លៃរបស់ពួកគេទៀតទេ។"
           }
         }
       }
@@ -772,7 +772,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "តាមរយៈការបង្កើតគណនី អ្នកយល់ព្រមនឹង[លក្ខខណ្ឌប្រើប្រាស់](plantfarm-legal:terms) និង[គោលការណ៍ឯកជនភាព](plantfarm-legal:privacy)របស់យើង។"
           }
         }
@@ -982,7 +982,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្ដូរពាក្យសម្ងាត់"
           }
         }
@@ -992,7 +992,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្ដូរពាក្យសម្ងាត់"
           }
         }
@@ -1012,7 +1012,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការផ្លាស់ប្ដូរ និងទំនាក់ទំនង"
           }
         }
@@ -1042,7 +1042,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "កុមារ"
           }
         }
@@ -1382,7 +1382,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លុបគណនី"
           }
         }
@@ -1392,7 +1392,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លុបគណនី"
           }
         }
@@ -1402,7 +1402,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លុបគណនីរបស់ខ្ញុំ"
           }
         }
@@ -1422,7 +1422,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លុបគណនីរបស់អ្នក"
           }
         }
@@ -1432,7 +1432,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លុបគណនីរបស់អ្នកជាអចិន្ត្រៃយ៍?"
           }
         }
@@ -1512,7 +1512,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ពេលវេលាដឹកជញ្ជូនគឺជាការប៉ាន់ស្មាន។ រុក្ខជាតិជាវត្ថុមានជីវិត ហើយអាចមើលទៅខុសពីរូបថតបន្តិចបន្តួច។ ប្រសិនបើរុក្ខជាតិមកដល់ដោយខូចខាត សូមផ្ញើរូបថតមកយើងក្នុងរយៈពេល 48 ម៉ោងបន្ទាប់ពីទទួលបាន ហើយយើងនឹងប្ដូរជូនថ្មី។"
           }
         }
@@ -1738,8 +1738,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ការបញ្ចប់គណនីរបស់អ្នក"
+            "state" : "translated",
+            "value" : "បញ្ចប់គណនីរបស់អ្នក"
           }
         }
       }
@@ -1798,7 +1798,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "បញ្ចូលពាក្យសម្ងាត់របស់អ្នកដើម្បីបញ្ជាក់"
           }
         }
@@ -1950,7 +1950,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "មិនពិត ឬបំភាន់"
           }
         }
@@ -2050,7 +2050,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "សូមផ្ដល់ព័ត៌មានត្រឹមត្រូវពេលចុះឈ្មោះ ហើយរក្សាពាក្យសម្ងាត់របស់អ្នកជាសម្ងាត់ អ្នកជាអ្នកទទួលខុសត្រូវចំពោះអ្វីដែលកើតឡើងក្នុងគណនីរបស់អ្នក។ ប្រសិនបើអ្នកមានអាយុក្រោម 18 ឆ្នាំ សូមប្រើ Plant Farm ដោយមានការអនុញ្ញាតពីឪពុកម្ដាយ ឬអាណាព្យាបាល។"
           }
         }
@@ -2170,7 +2170,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "របៀបដែលយើងប្រើព័ត៌មានរបស់អ្នក"
           }
         }
@@ -2210,7 +2210,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្រសិនបើគោលការណ៍នេះផ្លាស់ប្ដូរ យើងនឹងធ្វើបច្ចុប្បន្នភាពទំព័រនេះ និងកាលបរិច្ឆេទខាងលើ។ សម្រាប់សំណួរ ឬសំណើណាមួយអំពីព័ត៌មានរបស់អ្នក សូមទាក់ទងមកយើងតាម %@។"
           }
         }
@@ -2220,7 +2220,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្រសិនបើអ្នកអនុញ្ញាតឱ្យចូលប្រើទីតាំង យើងប្រើវាដើម្បីស្នើអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នកនៅពេលទូទាត់ប្រាក់។ មានតែអាសយដ្ឋានដែលអ្នកបញ្ជាក់ប៉ុណ្ណោះ ដែលត្រូវបានរក្សាទុកជាមួយការបញ្ជាទិញរបស់អ្នក ហើយយើងមិនដែលតាមដានទីតាំងរបស់អ្នកនៅផ្ទៃខាងក្រោយឡើយ។ កាមេរ៉ា និងបណ្ណាល័យរូបថតត្រូវបានប្រើដើម្បីកំណត់ប្រភេទរុក្ខជាតិ និងដាក់រូបប្រវត្តិរូប មានតែរូបប្រវត្តិរូបដែលអ្នកជ្រើសរើសប៉ុណ្ណោះ ដែលត្រូវបានបង្ហោះឡើង។"
           }
         }
@@ -2280,7 +2280,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ព័ត៌មានដែលនៅលើឧបករណ៍របស់អ្នក"
           }
         }
@@ -2290,7 +2290,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ព័ត៌មានដែលអ្នកផ្ដល់ឱ្យយើង"
           }
         }
@@ -2406,7 +2406,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "រក្សាគណនីរបស់ខ្ញុំ"
           }
         }
@@ -2446,7 +2446,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការរក្សាទុក និងការលុបព័ត៌មានរបស់អ្នក"
           }
         }
@@ -2486,7 +2486,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ %@"
           }
         }
@@ -2506,7 +2506,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការទទួលខុសត្រូវ"
           }
         }
@@ -2566,7 +2566,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ទីតាំង កាមេរ៉ា និងរូបថត"
           }
         }
@@ -2854,7 +2854,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ឈ្មោះ អ៊ីមែល ឬទីក្រុង វែងពេក។"
           }
         }
@@ -2926,8 +2926,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "មិនមានអ្នកប្រើដែលបានទប់ស្កាត់"
+            "state" : "translated",
+            "value" : "មិនមានអ្នកប្រើដែលបានប្លុក"
           }
         }
       }
@@ -3136,7 +3136,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្រមាថ ឬរំលោភបំពាន"
           }
         }
@@ -3146,7 +3146,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យល់ព្រម"
           }
         }
@@ -3186,7 +3186,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការទូទាត់តាមអនឡាញត្រូវបានដំណើរការដោយធនាគារ ABA តាមរយៈ ABA PayWay។ ព័ត៌មានកាតត្រូវបានបញ្ចូលនៅលើទំព័រសុវត្ថិភាពរបស់ ABA ហើយទៅដល់ ABA ដោយផ្ទាល់ Plant Farm មិនដែលឃើញ ឬរក្សាទុកព័ត៌មាននោះទេ។ ដើម្បីទទួលការទូទាត់ យើងផ្ញើឈ្មោះ អាសយដ្ឋានអ៊ីមែល ទំនិញក្នុងការបញ្ជាទិញ និងចំនួនទឹកប្រាក់របស់អ្នកទៅ ABA។"
           }
         }
@@ -3356,7 +3356,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការបញ្ជាទិញ និងការទូទាត់"
           }
         }
@@ -3366,7 +3366,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការបញ្ជាទិញដែលកំពុងរង់ចាំការបញ្ជាក់ នឹងត្រូវបោះបង់ចោល។ ការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន ត្រូវតែដឹកដល់ជាមុនសិន។"
           }
         }
@@ -3396,7 +3396,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ខ្លឹមសាររបស់យើង"
           }
         }
@@ -3566,8 +3566,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ការទូទាត់"
+            "state" : "translated",
+            "value" : "ការទូទាត់ប្រាក់"
           }
         }
       }
@@ -3606,8 +3606,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "រូបថតដែលអ្នកថត ឬជ្រើសរើសសម្រាប់កំណត់ប្រភេទរុក្ខជាតិ ត្រូវបានវិភាគនៅលើឧបករណ៍របស់អ្នក ហើយមិនដែលត្រូវបានបង្ហោះឡើងទេ។ ប្រវត្តិស្កេន កន្ត្រក បញ្ជីចំណូលចិត្ត និងការកំណត់កម្មវិធីរបស់អ្នក ត្រូវបានរក្សាទុកតែនៅលើឧបករណ៍របស់អ្នកប៉ុណ្ណោះ។"
+            "state" : "translated",
+            "value" : "រូបថតដែលអ្នកថត ឬជ្រើសរើសសម្រាប់កំណត់ប្រភេទរុក្ខជាតិ ត្រូវបានវិភាគនៅលើឧបករណ៍របស់អ្នក ហើយមិនដែលត្រូវបានបង្ហោះឡើងទេ។ ប្រវត្តិស្កេន កន្ត្រក បញ្ជីចំណូលចិត្ត និងការកំណត់កម្មវិធីរបស់អ្នក ត្រូវបានរក្សាទុកតែនៅលើឧបករណ៍របស់អ្នកប៉ុណ្ណោះ។​"
           }
         }
       }
@@ -3688,7 +3688,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Plant Farm ជាកម្មវិធីហាងលក់រុក្ខជាតិ និងថែទាំរុក្ខជាតិ។ គោលការណ៍នេះពន្យល់ពីព័ត៌មានដែលយើងប្រមូលនៅពេលអ្នកប្រើវា មូលហេតុ និងជម្រើសដែលអ្នកមាន។"
           }
         }
@@ -3698,7 +3698,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Plant Farm មិនមែនសម្រាប់កុមារអាយុក្រោម 13 ឆ្នាំទេ ហើយយើងមិនប្រមូលព័ត៌មានពីពួកគេដោយចេតនាឡើយ។"
           }
         }
@@ -3718,7 +3718,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការកំណត់ប្រភេទរុក្ខជាតិ"
           }
         }
@@ -3840,7 +3840,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "តម្លៃគិតជាដុល្លារអាមេរិក ហើយថ្លៃដឹកជញ្ជូនត្រូវបានបង្ហាញនៅពេលទូទាត់ប្រាក់ មុនពេលអ្នកបញ្ជាទិញ។ អ្នកអាចបង់ប្រាក់តាម ABA KHQR តាមកាតតាមរយៈ ABA PayWay ឬទូទាត់សាច់ប្រាក់ពេលទទួល។ ការបញ្ជាទិញត្រូវបានទទួលយក នៅពេលហាងបញ្ជាក់។ អ្នកអាចបោះបង់ចោលការបញ្ជាទិញដោយខ្លួនឯង ខណៈពេលដែលវានៅរង់ចាំ និងមិនទាន់បង់ប្រាក់ បន្ទាប់ពីនោះ សូមទាក់ទងមកយើង យើងនឹងជួយ។"
           }
         }
@@ -3850,7 +3850,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "គោលការណ៍ឯកជនភាព"
           }
         }
@@ -4026,8 +4026,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "រាយការណ៍ ឬទប់ស្កាត់"
+            "state" : "translated",
+            "value" : "រាយការណ៍ ឬប្លុក"
           }
         }
       }
@@ -4036,7 +4036,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "រាយការណ៍ការវាយតម្លៃ"
           }
         }
@@ -4066,7 +4066,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការវាយតម្លៃ និងវិធានសហគមន៍"
           }
         }
@@ -4076,7 +4076,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការវាយតម្លៃត្រូវតែស្មោះត្រង់ និងនិយាយអំពីរុក្ខជាតិ។ យើងមិនអត់ឱនចំពោះខ្លឹមសារមិនសមរម្យ ឬអាកប្បកិរិយារំលោភបំពានឡើយ៖ គ្មានពាក្យសម្ដីស្អប់ខ្ពើម ការបៀតបៀន ការគំរាមកំហែង ខ្លឹមសារផ្លូវភេទ សារឥតបានការ ឬអ្វីដែលខុសច្បាប់។ អ្នកអាចរាយការណ៍ការវាយតម្លៃ ឬទប់ស្កាត់អ្នកសរសេរ ពីម៉ឺនុយនៅលើការវាយតម្លៃនោះ។ យើងពិនិត្យរបាយការណ៍ក្នុងរយៈពេល 24 ម៉ោង លុបការវាយតម្លៃដែលបំពានវិធានទាំងនេះ ហើយអាចផ្អាក ឬលុបគណនីដែលពាក់ព័ន្ធ។"
           }
         }
@@ -4146,7 +4146,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "មុខងារស្កេនផ្ដល់ការប៉ាន់ស្មានល្អបំផុតអំពីឈ្មោះ និងសុខភាពរបស់រុក្ខជាតិពីរូបថត។ វាអាចខុស ដូច្នេះសូមកុំពឹងផ្អែកលើវា ដើម្បីសម្រេចថារុក្ខជាតិមួយមានសុវត្ថិភាពសម្រាប់បរិភោគ ឬមានសុវត្ថិភាពចំពោះកុមារ និងសត្វចិញ្ចឹម។"
           }
         }
@@ -4216,7 +4216,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "សុវត្ថិភាព"
           }
         }
@@ -4276,7 +4276,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ផ្ញើរបាយការណ៍"
           }
         }
@@ -4434,8 +4434,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ចូលគណនី ដើម្បីរាយការណ៍ការវាយតម្លៃ ឬទប់ស្កាត់អ្នកសរសេរ។"
+            "state" : "translated",
+            "value" : "ចូលគណនី ដើម្បីរាយការណ៍ការវាយតម្លៃ ឬប្លុកអ្នកសរសេរ។"
           }
         }
       }
@@ -4494,7 +4494,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ផ្សេងទៀត"
           }
         }
@@ -4536,7 +4536,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "សារឥតបានការ ឬការផ្សាយពាណិជ្ជកម្ម"
           }
         }
@@ -4722,7 +4722,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លក្ខខណ្ឌប្រើប្រាស់"
           }
         }
@@ -4732,7 +4732,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "សូមអរគុណ។ យើងនឹងពិនិត្យការវាយតម្លៃនេះក្នុងរយៈពេល 24 ម៉ោង។"
           }
         }
@@ -4744,7 +4744,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លេខកូដនោះមិនត្រឹមត្រូវ ឬផុតកំណត់ហើយ។"
           }
         }
@@ -4766,7 +4766,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ឈ្មោះនោះវែងពេក។"
           }
         }
@@ -4778,7 +4778,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ពាក្យសម្ងាត់នោះមិនត្រឹមត្រូវទេ។"
           }
         }
@@ -4790,7 +4790,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ពាក្យសម្ងាត់នោះវែងពេក។"
           }
         }
@@ -4810,7 +4810,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "កម្មវិធី ការរចនា និងខ្លឹមសាររបស់វា ជាកម្មសិទ្ធិរបស់ Plant Farm។ អ្នកអាចប្រើវាសម្រាប់គោលបំណងផ្ទាល់ខ្លួន ដែលមិនមែនជាពាណិជ្ជកម្ម។"
           }
         }
@@ -4887,7 +4887,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "លក្ខខណ្ឌទាំងនេះអនុវត្តនៅពេលអ្នកប្រើ Plant Farm។ តាមរយៈការបង្កើតគណនី ឬការបញ្ជាទិញ អ្នកយល់ព្រមនឹងលក្ខខណ្ឌទាំងនេះ។"
           }
         }
@@ -4937,7 +4937,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "វានឹងលុបគណនីរបស់អ្នកចេញពី Plant Farm ជារៀងរហូត។ មិនអាចត្រឡប់វិញបានទេ។"
           }
         }
@@ -4957,8 +4957,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ដើម្បីទប់ស្កាត់នរណាម្នាក់ សូមបើកម៉ឺនុយនៅលើការវាយតម្លៃណាមួយរបស់ពួកគេ។ បន្ទាប់មក ការវាយតម្លៃរបស់ពួកគេនឹងត្រូវលាក់ពីអ្នក។"
+            "state" : "translated",
+            "value" : "ដើម្បីប្លុកនរណាម្នាក់ សូមបើកម៉ឺនុយនៅលើការវាយតម្លៃណាមួយរបស់ពួកគេ។ បន្ទាប់មក ការវាយតម្លៃរបស់ពួកគេនឹងត្រូវលាក់ពីអ្នក។"
           }
         }
       }
@@ -4979,7 +4979,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំមួយនាទី រួចព្យាយាមម្ដងទៀត។"
           }
         }
@@ -4991,7 +4991,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "បញ្ចូលលេខកូដខុសច្រើនដងពេក។ សូមស្នើលេខកូដថ្មីនៅពេលក្រោយ។"
           }
         }
@@ -5111,8 +5111,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ឈប់ទប់ស្កាត់"
+            "state" : "translated",
+            "value" : "ឈប់ប្លុក"
           }
         }
       }
@@ -5283,7 +5283,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងមិនអាចបោះបង់ការទូទាត់ដែលកំពុងបើករបស់អ្នកជាមួយ ABA PayWay បានទេ។ សូមព្យាយាមម្ដងទៀត។"
           }
         }
@@ -5307,7 +5307,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងមិនអាចផ្ញើអ៊ីមែលកំណត់ឡើងវិញបានទេនៅពេលនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។"
           }
         }
@@ -5327,7 +5327,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងរក្សាទុកព័ត៌មានរបស់អ្នក ដរាបណាអ្នកនៅមានគណនី។ អ្នកអាចលុបគណនីរបស់អ្នកបានគ្រប់ពេលពី ប្រវត្តិរូប → លុបគណនី។ វានឹងលុបប្រវត្តិរូប រូបថត ការបញ្ជាទិញ ការវាយតម្លៃ រុក្ខជាតិដែលបានរក្សាទុក និងការជូនដំណឹងរបស់អ្នក ចេញពីម៉ាស៊ីនមេរបស់យើងជាអចិន្ត្រៃយ៍។ ការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន ត្រូវតែដឹកដល់ជាមុនសិន។"
           }
         }
@@ -5337,7 +5337,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងអាចធ្វើបច្ចុប្បន្នភាពលក្ខខណ្ឌទាំងនេះពីពេលមួយទៅពេលមួយ កាលបរិច្ឆេទខាងលើបង្ហាញពីកំណែចុងក្រោយ។ មានសំណួរ? សូមទាក់ទងមកយើងតាម %@។"
           }
         }
@@ -5347,7 +5347,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងប្រើព័ត៌មានរបស់អ្នក ដើម្បីដំណើរការគណនីរបស់អ្នក ដឹកជញ្ជូនការបញ្ជាទិញ បង្ហាញការវាយតម្លៃរបស់អ្នក ផ្ញើព័ត៌មានថ្មីៗអំពីការបញ្ជាទិញ និងឆ្លើយសំណួររបស់អ្នក។ យើងមិនលក់ព័ត៌មានរបស់អ្នក មិនបង្ហាញការផ្សាយពាណិជ្ជកម្ម និងមិនតាមដានអ្នកនៅលើកម្មវិធី និងគេហទំព័រផ្សេងទៀតឡើយ។"
           }
         }
@@ -5357,7 +5357,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងខិតខំរក្សា Plant Farm ឱ្យត្រឹមត្រូវ និងអាចប្រើបាន ប៉ុន្តែវាត្រូវបានផ្ដល់ជូនតាមស្ថានភាពជាក់ស្ដែង ដោយគ្មានការធានា។ ក្នុងកម្រិតដែលច្បាប់អនុញ្ញាត Plant Farm មិនទទួលខុសត្រូវចំពោះការខាតបង់ដោយប្រយោល ដែលកើតចេញពីការប្រើកម្មវិធីនេះទេ។"
           }
         }
@@ -5367,7 +5367,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "យើងនឹងផ្ញើលេខកូដ 6 ខ្ទង់ទៅ %@ ដើម្បីបញ្ជាក់ថាជាអ្នក។"
           }
         }
@@ -5467,7 +5467,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "អ្វីដែលនឹងត្រូវលុប"
           }
         }
@@ -5487,7 +5487,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "តើការវាយតម្លៃនេះរបស់ %@ មានបញ្ហាអ្វី? យើងពិនិត្យរាល់របាយការណ៍ក្នុងរយៈពេល 24 ម៉ោង ហើយអ្នកនឹងមិនឃើញការវាយតម្លៃនេះទៀតទេ។"
           }
         }
@@ -5497,7 +5497,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "នៅពេលអ្នកបង្កើតគណនី យើងរក្សាទុកឈ្មោះ អាសយដ្ឋានអ៊ីមែល ទីក្រុង និងរូបប្រវត្តិរូបរបស់អ្នក ប្រសិនបើអ្នកបានដាក់។ ពាក្យសម្ងាត់របស់អ្នកត្រូវបានរក្សាទុកតែក្នុងទម្រង់បំប្លែងកូដ ដែលគ្មាននរណាអាចអានបានឡើយ។ នៅពេលអ្នកបញ្ជាទិញ យើងរក្សាទុករុក្ខជាតិដែលអ្នកបានទិញ អាសយដ្ឋានដឹកជញ្ជូន វិធីទូទាត់ដែលអ្នកជ្រើសរើស និងថាតើការបញ្ជាទិញបានបង់ប្រាក់ហើយឬនៅ។ យើងក៏រក្សាទុកការវាយតម្លៃ និងពិន្ទុដែលអ្នកបង្ហោះ ព្រមទាំងរុក្ខជាតិដែលអ្នករក្សាទុកក្នុង រុក្ខជាតិរបស់ខ្ញុំ ផងដែរ។"
           }
         }
@@ -5517,7 +5517,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "អ្នកណាអាចមើលឃើញ"
           }
         }
@@ -5597,7 +5597,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "អ្នកអាចលុបគណនីរបស់អ្នកបានគ្រប់ពេលពី ប្រវត្តិរូប → លុបគណនី។ យើងអាចផ្អាក ឬបិទគណនីដែលបំពានលក្ខខណ្ឌទាំងនេះ។"
           }
         }
@@ -5617,7 +5617,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "អ្នកមិនឃើញការវាយតម្លៃពីអ្នកដែលអ្នកបានទប់ស្កាត់ទេ។ ពួកគេមិនត្រូវបានជូនដំណឹងឡើយ។"
           }
         }
@@ -5629,7 +5629,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "អ្នកមានការបញ្ជាទិញដែលបានបង់ប្រាក់ ឬកំពុងដឹកជញ្ជូន។ អ្នកអាចលុបគណនីបាន នៅពេលវាត្រូវបានដឹកដល់ ឬទាក់ទងមកយើង យើងនឹងជួយ។"
           }
         }
@@ -5659,8 +5659,8 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "អ្នកនឹងមិនឃើញការវាយតម្លៃពី %@ ទៀតទេ។ អ្នកអាចឈប់ទប់ស្កាត់ពួកគេបាននៅក្នុង ប្រវត្តិរូប → អ្នកប្រើដែលបានទប់ស្កាត់។"
+            "state" : "translated",
+            "value" : "អ្នកនឹងមិនឃើញការវាយតម្លៃពី %@ ទៀតទេ។ អ្នកអាចឈប់ប្លុកពួកគេបាននៅក្នុង ប្រវត្តិរូប → អ្នកប្រើដែលបានទប់ស្កាត់។"
           }
         }
       }
@@ -5689,7 +5689,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "គណនីរបស់អ្នក"
           }
         }
@@ -5699,7 +5699,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "គណនីរបស់អ្នក និងអ្វីៗទាំងអស់នៅក្នុងនោះ ត្រូវបានលុបជាអចិន្ត្រៃយ៍។"
           }
         }
@@ -5759,7 +5759,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ព័ត៌មានរបស់អ្នកត្រូវបានបញ្ជូនតាមការតភ្ជាប់ដែលបានអ៊ិនគ្រីប ពាក្យសម្ងាត់ត្រូវបានបំប្លែងកូដ ហើយការចូលគណនីរបស់អ្នកត្រូវបានរក្សាទុកក្នុង Keychain នៃឧបករណ៍របស់អ្នក។ គ្មានប្រព័ន្ធណាមានសុវត្ថិភាពឥតខ្ចោះទេ ដូច្នេះសូមប្រើពាក្យសម្ងាត់ដែលអ្នកមិនប្រើនៅកន្លែងផ្សេង។"
           }
         }
@@ -5779,7 +5779,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ឈ្មោះ រូបប្រវត្តិរូប និងការវាយតម្លៃរបស់អ្នក អាចមើលឃើញដោយអ្នកផ្សេងទៀតដែលប្រើកម្មវិធីនេះ។ បុគ្គលិកហាងអាចមើលឃើញការបញ្ជាទិញ និងអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នក ដើម្បីរៀបចំដឹកជញ្ជូន។ ក្រៅពីធនាគារ ABA សម្រាប់ការទូទាត់ យើងមិនចែករំលែកព័ត៌មានរបស់អ្នកជាមួយនរណាឡើយ លើកលែងតែច្បាប់តម្រូវ ហើយយើងធ្វើការតែជាមួយដៃគូដែលការពារព័ត៌មាននោះ យ៉ាងហោចណាស់ស្មើនឹងគោលការណ៍នេះ។"
           }
         }
@@ -5789,7 +5789,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការជូនដំណឹងរបស់អ្នក"
           }
         }
@@ -5865,7 +5865,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ការបញ្ជាទិញ និងកំណត់ត្រាទូទាត់របស់អ្នក"
           }
         }
@@ -5875,7 +5875,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ពាក្យសម្ងាត់របស់អ្នកត្រូវបានប្ដូរ។"
           }
         }
@@ -5885,7 +5885,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្រវត្តិរូប ការបញ្ជាទិញ រុក្ខជាតិដែលបានរក្សាទុក និងការវាយតម្លៃរបស់អ្នក នឹងត្រូវលុបភ្លាមៗ។"
           }
         }
@@ -5895,7 +5895,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ប្រវត្តិរូប រូបថត និងការចូលគណនីរបស់អ្នក"
           }
         }
@@ -5925,7 +5925,7 @@
       "localizations" : {
         "km" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "រុក្ខជាតិដែលបានរក្សាទុក និងការវាយតម្លៃរបស់អ្នក"
           }
         }
